@@ -1,1 +1,0 @@
-Layover is done. RDP foothold, cleartext login on open WiFi, Craft CMS RCE (CVE-2026-44011), decrypted SSH secret, CUPS LPE (CVE-2026-34990), root. The first break was a credential in cleartext, not a zero day. Writeup: [PORTFOLIO URL]

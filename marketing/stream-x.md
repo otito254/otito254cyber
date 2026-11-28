@@ -1,1 +1,0 @@
-Stream is done. Exposed Actuator heapdump, AIDX XXE, Kafka credential reuse for SSH, then a root timer running a writable formatter. Root achieved and artifacts restored. Five boxes and ten flags in the portfolio: [PORTFOLIO URL]
