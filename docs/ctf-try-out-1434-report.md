@@ -1,0 +1,49 @@
+# CTF Engagement Report: Try Out 1434
+
+**Classification:** Internal, Portfolio Use  
+**Event:** Hack The Box CTF Try Out 1434  
+**Team:** xforge, 1 player  
+**Format:** Jeopardy, 38 scenarios across 11 categories  
+**Result:** 5250 points, 6 of 38 flags, rank 748
+
+## Executive Summary
+
+I joined the public try-out arena as a solo team and worked through six scenarios spanning hardware, crypto, web, and misc categories. The approach favored challenges with verifiable local artifacts or deterministic service behavior. All six flags were accepted.
+
+The exercise reinforced that CTF scoring rewards breadth as much as depth. The six solved scenarios cover five distinct primitive classes: hardcoded logic constants, hidden data in fabrication files, classical substitution, per-character oracle abuse, and serial debug leakage.
+
+## Scenario Summary
+
+| Scenario | Category | Points | Primitive |
+|---|---|---|---|
+| Welcome to CTF | Warmup | 725 | Plaintext in HTTP response |
+| It's Oops PM | Hardware | 850 | Hardcoded HDL comparison |
+| Critical Flight | Hardware | 875 | Hidden text in Gerber layers |
+| Dynastic | Crypto | 925 | Position-dependent Caesar cipher |
+| Character | Misc | 950 | Per-character read oracle |
+| Debug | Hardware | 925 | UART boot-log disclosure |
+
+## Strengths Demonstrated
+
+- Read and interpreted VHDL well enough to isolate a backdoor trigger.
+- Built a small Gerber renderer to inspect non-obvious fabrication layers.
+- Reversed a classical cipher from its implementation rather than guessing.
+- Scripted a networked oracle reliably, including prompt interleaving.
+- Used the official Saleae automation API to convert a proprietary capture into a clean UART log.
+
+## Gaps and Next Steps
+
+- Hardware tooling is a bottleneck. The Logic 2 automation workflow worked, but a repeatable harness should be saved for future captures.
+- The remaining 32 scenarios skew toward web, pwn, and reversing, which need more time per flag.
+- A team of up to five players would allow parallel work and a much higher final rank.
+
+## Recommendations for Future Runs
+
+1. Triage all challenges by asset type and expected effort before spending time.
+2. Keep a reusable toolchain for Gerber rendering, UART decoding, and service oracles.
+3. Use a team to cover categories in parallel.
+4. Record sanitized writeups after each solve, not at the end of the event.
+
+## Artifact Handling
+
+Flags are stored only in local workspace files and were submitted through the CTF platform. This report contains no flag values.

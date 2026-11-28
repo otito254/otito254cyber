@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DoubleTake (Hack The Box, Easy Linux) case study: musl/OpenSSH auth bypass, saved browser credentials, and Docker archive decompression container escape.">
+  <title>DoubleTake: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="doubletake.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../design-system/htb-portfolio/preview.html">Design system</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / DoubleTake</p>
+        <p class="eyebrow">Hack The Box · authorized lab engagement</p>
+        <h1>DoubleTake <span class="glow">/ Easy Linux</span></h1>
+        <p class="lede">A chain across three trust boundaries: an OpenSSH/musl authentication bypass into a container, saved browser credentials reused for a shell, and a Docker archive decompression flaw that turned an application deploy feature into host-root code execution.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/doubletake-writeup.md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>
+            Technical writeup
+          </a>
+          <a class="btn btn-secondary" href="../docs/doubletake-poc.py">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>
+            Proof-of-concept script
+          </a>
+          <a class="btn btn-secondary" href="../docs/doubletake-assessment-report.md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg>
+            Stakeholder report
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 / Result</p>
+          <h2>What was achieved</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card"><h3>Initial access</h3><p>Verified a musl/OpenSSH authentication bypass on a single SSH connection, landing a shell as <code>alpine</code> inside the workspace container.</p><span class="tag good">container shell</span></article>
+          <article class="card"><h3>Lateral movement</h3><p>Recovered base64-encoded browser credentials from a Firefox profile (<code>encType 0</code>) and reused them for SSH as <code>bob</code>.</p><span class="tag good">user flag</span></article>
+          <article class="card"><h3>Host root</h3><p>Abused an unvalidated deploy workspace path plus Docker's decompression helper resolution to execute a planted binary as host root.</p><span class="tag hot">root flag</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 / Attack chain</p>
+          <h2>How the box fell</h2>
+          <p>Every step was re-executed against the assigned lab host. Public writeups were used only as hypotheses, never as evidence.</p>
+        </div>
+        <ol class="steps">
+          <li class="step"><strong>Enumerate the surface</strong><span>Full TCP scan: only SSH (22, OpenSSH 10.6) and HTTP (80, nginx). HTTP returned 401 with Basic realm “Zentara”, so it was a dead end without credentials.</span></li>
+          <li class="step"><strong>Verify the SSH bypass</strong><span>Two oversized-password attempts on one SSH transport authenticated as <code>alpine</code> (uid 1000), the musl <code>crypt()</code> failure-path bug, CVE-2026-123158.</span></li>
+          <li class="step"><strong>Harvest the browser profile</strong><span><code>~/.mozilla/firefox/zentara.default/logins.json</code> stored <code>encryptedUsername</code>/<code>encryptedPassword</code> as base64 with <code>encType 0</code>. Decoding yielded a username and password for the Zentara web app.</span></li>
+          <li class="step"><strong>Reuse the password</strong><span>The same pair worked for HTTP Basic auth (200 OK, Zentara dashboard) and for SSH as <code>bob</code> (uid 1001). The user proof file was readable and captured.</span></li>
+          <li class="step"><strong>Inspect the platform</strong><span>The authenticated <code>/status</code> page disclosed Docker 29.5.0, API 1.54, and workspace container <code>zentara-alpine</code>. The <code>/deploy</code> form accepted an archive plus a user-controlled absolute <code>workspace</code> path.</span></li>
+          <li class="step"><strong>Escape the container</strong><span>Uploaded a tar containing <code>usr/bin/xz</code> with <code>workspace=/</code> to overwrite the container's xz helper, then triggered decompression with a <code>.tar.xz</code> upload. Docker resolved the trojan from the container overlay and ran it as host root; the payload mounted <code>/proc</code>, chrooted to <code>/proc/1/root</code>, and returned a reverse shell to the tunnel address.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 / Findings</p>
+          <h2>Weaknesses and fixes</h2>
+        </div>
+        <table>
+          <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
+          <tbody>
+            <tr><td>musl/OpenSSH password bypass for locked accounts (CVE-2026-123158)</td><td class="sev critical">Critical</td><td>Patch OpenSSH/musl; lock accounts with <code>!</code> rather than <code>*</code>; prefer key-only auth; restrict password auth for service accounts.</td></tr>
+            <tr><td>Saved browser credentials with <code>encType 0</code></td><td class="sev high">High</td><td>Do not persist application logins on service hosts; set a Firefox primary password; use a secrets manager.</td></tr>
+            <tr><td>Password reused across web app and SSH</td><td class="sev high">High</td><td>Unique credentials per service, MFA, rotation on exposure.</td></tr>
+            <tr><td>Unvalidated absolute workspace path on <code>/deploy</code></td><td class="sev critical">Critical</td><td>Constrain extraction to a fixed workspace and reject absolute or traversal paths.</td></tr>
+            <tr><td>Docker decompression helper resolved from container overlay (CVE-2026-41567)</td><td class="sev critical">Critical</td><td>Patch Docker; resolve helpers from a trusted host path; drop <code>CAP_SYS_ADMIN</code>; run rootless; never expose the Docker socket to application input.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout"><p>Defensive lesson: a container boundary is not a security boundary when a privileged daemon can be tricked into executing binaries from inside it. Decompression helpers are code execution.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 / Evidence</p>
+          <h2>Key commands</h2>
+        </div>
+        <pre><code># SSH bypass: two long-password attempts on ONE transport
+python3 ssh_bypass.py 'id; cat ~/.mozilla/firefox/zentara.default/logins.json'
+
+# Decode saved credentials (encType 0, values from logins.json)
+echo '<base64 username>' | base64 -d
+echo '<base64 password>' | base64 -d
+
+# Authenticated surface
+curl -u &lt;user&gt;:&lt;password&gt; http://&lt;target&gt;/status
+curl -u &lt;user&gt;:&lt;password&gt; http://&lt;target&gt;/deploy
+
+# Plant xz replacement, then trigger decompression
+curl -u &lt;user&gt;:&lt;password&gt; -F 'archive=@plant.tar' -F 'workspace=/' http://&lt;target&gt;/deploy
+curl -u &lt;user&gt;:&lt;password&gt; -F 'archive=@trigger.tar.xz' -F 'workspace=/workspace' http://&lt;target&gt;/deploy</code></pre>
+        <p class="lede" style="margin-top:1.5rem">The full command-by-command account is in the <a href="../docs/doubletake-writeup.md">technical writeup</a>; the reproduction script is <a href="../docs/doubletake-poc.py">doubletake-poc.py</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>DoubleTake case study · ktito254</span>
+      <span>Authorized lab work only · © <span id="year">2026</span></span>
+    </div>
+  </footer>
+</body>
+</html>

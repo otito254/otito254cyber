@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stream (Hack The Box, Medium Linux) case study: Spring Boot heapdump, ClickHouse, AIDX XXE and a root timer hijack.">
+  <title>Stream case study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="stream.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../design-system/htb-portfolio/preview.html">Design system</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / Stream</p>
+        <p class="eyebrow">Hack The Box, authorized lab engagement</p>
+        <h1>Stream <span class="glow">/ Medium Linux</span></h1>
+        <p class="lede">An exposed Spring Boot heapdump gave access to an internal analytics service. A permissive XML parser turned a data feed into a file read, and a root timer that executed a writable script completed the chain.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/stream-writeup.md">Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/stream-poc.md">Proof of concept</a>
+          <a class="btn btn-secondary" href="../docs/stream-assessment-report.md">Stakeholder report</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 / Result</p>
+          <h2>What was achieved</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card"><h3>Data layer access</h3><p>Recovered ClickHouse credentials from an unauthenticated JVM heapdump and verified them against the internal analytics service.</p><span class="tag good">user + root</span></article>
+          <article class="card"><h3>In-band file read</h3><p>Used external entity resolution in the AIDX parser to read local files through rows stored in ClickHouse.</p><span class="tag">XXE</span></article>
+          <article class="card"><h3>Root execution</h3><p>Hijacked a root systemd timer by replacing the Python formatter it executes, then restored the original file and removed artifacts.</p><span class="tag hot">root</span></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 / Attack chain</p>
+          <h2>How the box fell</h2>
+          <p>Public writeups supplied hypotheses. Every step was re-executed and verified against the assigned lab host.</p>
+        </div>
+        <ol class="steps">
+          <li class="step"><strong>Map the service</strong><span>Two ports were exposed. Port 80 redirected to an API host that identified a Spring Boot gateway, and a second host exposed ClickHouse HTTP.</span></li>
+          <li class="step"><strong>Read the heap</strong><span>The Actuator heapdump was reachable without authentication. Configuration objects inside it held ClickHouse service credentials.</span></li>
+          <li class="step"><strong>Abuse the parser</strong><span>A benign AIDX record confirmed that inserts into the raw Kafka table reached a downstream parser and produced rows in a JSON table. An external entity placed in element text was resolved and stored.</span></li>
+          <li class="step"><strong>Reuse a credential</strong><span>The Kafka broker configuration contained a service credential. It matched a local account and was verified over SSH.</span></li>
+          <li class="step"><strong>Capture a short-lived secret</strong><span>A root timer called ClickHouse with a password on the command line. A high-frequency process reader captured the value before the client scrubbed its arguments.</span></li>
+          <li class="step"><strong>Hijack the formatter</strong><span>The default ClickHouse account had the FILE privilege. The root-executed formatter was replaced, a malformed record triggered the DLQ path, and a SUID shell produced root proof.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 / Findings</p>
+          <h2>Weaknesses and fixes</h2>
+        </div>
+        <table>
+          <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
+          <tbody>
+            <tr><td>Actuator heapdump exposed</td><td class="sev critical">Critical</td><td>Restrict management endpoints and require authentication.</td></tr>
+            <tr><td>XML external entity resolution enabled</td><td class="sev critical">Critical</td><td>Disable DTD and entity resolution, reject DOCTYPE.</td></tr>
+            <tr><td>Kafka credential stored in plaintext and reused for SSH</td><td class="sev critical">Critical</td><td>Use a secrets manager and forbid reuse across services.</td></tr>
+            <tr><td>Secret passed as a command-line argument</td><td class="sev high">High</td><td>Use restricted files, environment, or stdin.</td></tr>
+            <tr><td>Root timer executes a writable Python formatter</td><td class="sev critical">Critical</td><td>Root-own the file and run the service unprivileged.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout"><p>Defensive lesson: each layer trusted the previous one to validate its input. The heapdump exposed a secret, the parser exposed a file, and the root service exposed a writable execution path.</p></div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 / Evidence</p>
+          <h2>Key commands</h2>
+        </div>
+        <pre><code>curl -s -H 'Host: api.htb-airport.htb' \
+  http://&lt;target&gt;/actuator/heapdump -o heapdump.hprof
+strings -a -n 6 heapdump.hprof | grep -A3 -B3 setPassword
+
+curl -sS -G -H 'Host: db.htb-airport.htb' \
+  --data-urlencode 'user=&lt;user&gt;' \
+  --data-urlencode 'password=&lt;password&gt;' \
+  --data-urlencode 'query=SELECT currentUser()' http://&lt;target&gt;/
+
+# XXE entity in element text
+&lt;!DOCTYPE R [&lt;!ENTITY xxe SYSTEM "file:///etc/hostname"&gt;]&gt;
+
+# Formatter overwrite through ClickHouse FILE
+INSERT INTO TABLE FUNCTION file('aidx_quarantine.py','LineAsString')
+SETTINGS engine_file_truncate_on_insert=1 VALUES ('&lt;payload&gt;')</code></pre>
+        <p class="lede" style="margin-top:1.5rem">Full detail is in the <a href="../docs/stream-writeup.md">technical writeup</a> and <a href="../docs/stream-poc.md">PoC</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Stream case study, ktito254</span><span>Authorized lab work only</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+# CTF Try Out 1434: Proof of Concept
+
+**Scope:** Authorized HTB CTF arena only. Replace placeholders with values from your own spawned instance. No flag values are embedded.
+
+## 1. Welcome to CTF
+
+```bash
+curl -s http://<instance-ip>:<port>/ | grep -o 'HTB{[^}]*}'
+```
+
+## 2. It's Oops PM
+
+Read the constant from `backdoor.vhdl`, then send it to the service:
+
+```python
+import re, socket
+from pathlib import Path
+src = Path("backdoor.vhdl").read_text()
+pattern = re.search(r'"([01]{16})"', src).group(1)
+s = socket.create_connection(("<ip>", <port>), timeout=10)
+s.sendall((pattern + "\n").encode())
+print(s.recv(4096).decode(errors="replace"))
+```
+
+## 3. Critical Flight
+
+Parse Gerber draw commands, render each layer, and inspect copper layers:
+
+```python
+import re
+from pathlib import Path
+from PIL import Image, ImageDraw
+text = Path("HadesMicro-In1_Cu.gbr").read_text()
+segments = re.findall(r"X(-?\d+)Y(-?\d+)D0([123])", text)
+# Scale coordinates by 1e6, draw D01 line segments, then view the PNG
+```
+
+The same rendering applied to `HadesMicro-B_Cu.gbr` recovers the first segment.
+
+## 4. Dynastic
+
+```python
+ct = open("output.txt").read().splitlines()[1]
+pt = "".join(
+    chr((ord(c) - 0x41 - i) % 26 + 0x41) if c.isalpha() else c
+    for i, c in enumerate(ct)
+)
+print("HTB{" + pt + "}")
+```
+
+## 5. Character
+
+```python
+import re, socket
+s = socket.create_connection(("<ip>", <port>), timeout=10)
+buf = b""
+chars = {}
+for i in range(120):
+    s.sendall(f"{i}\n".encode())
+    while f"Character at Index {i}:".encode() not in buf:
+        buf += s.recv(4096)
+    m = re.search(rb"Character at Index "+str(i).encode()+rb":\s*(.)", buf)
+    if not m:
+        break
+    chars[i] = m.group(1).decode()
+    buf = buf[m.end():]
+print("".join(chars[k] for k in sorted(chars)))
+```
+
+## 6. Debug
+
+```python
+from saleae import automation
+settings = {
+    "Input Channel": 1,
+    "Bit Rate (Bits/s)": 115200,
+    "Bits per Frame": "8 Bits per Transfer (Standard)",
+    "Stop Bits": "1 Stop Bit (Standard)",
+    "Parity Bit": "No Parity Bit (Standard)",
+    "Significant Bit": "Least Significant Bit Sent First (Standard)",
+    "Signal inversion": "Non Inverted (Standard)",
+    "Mode": "Normal",
+}
+with automation.Manager.connect(port=10430) as m:
+    with m.load_capture("hw_debug.sal") as cap:
+        a = cap.add_analyzer("Async Serial", label="UART RX", settings=settings)
+        conf = automation.DataTableExportConfiguration(
+            analyzer=a, radix=automation.RadixType.ASCII)
+        cap.export_data_table(filepath="uart.csv", analyzers=(a, conf))
+```
+
+Launch Logic 2 first with:
+
+```bash
+Logic-2.4.50-linux-x64.AppImage --automation --automationPort 10430
+```
+
+Then concatenate the three reference codes found in the warning lines of `uart.csv`.
+
+## Verification
+
+All six scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.

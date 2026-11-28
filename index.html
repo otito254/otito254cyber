@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offensive security lab portfolio by ktito254: authorized Hack The Box practice, documented writeups and proof-of-concept code.">
+  <title>ktito254: Offensive Security Lab Portfolio</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="case-studies/cap.html">Case studies</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="design-system/htb-portfolio/preview.html">Design system</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Authorized lab practice · Hack The Box</p>
+          <h1>Learning by breaking.<br><span class="glow">Documenting by design.</span></h1>
+          <p class="lede">I'm ktito254. I practice offensive security in authorized lab environments, then turn every box into a structured case study: how I found the weakness, how I validated it, and how it should be fixed. This portfolio is the public record of that work.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="case-studies/cap.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              View the Cap case study
+            </a>
+            <a class="btn btn-secondary" href="design-system/htb-portfolio/MASTER.md">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg>
+              Read the design system
+            </a>
+          </div>
+        </div>
+        <aside class="status-panel" aria-label="Portfolio status">
+          <div class="status-row"><span>operator</span><span>ktito254</span></div>
+          <div class="status-row"><span>machines pwned</span><span>05</span></div>
+          <div class="status-row"><span>flags captured</span><span>10</span></div>
+          <div class="status-row"><span>current focus</span><span>Data pipeline</span></div>
+          <div class="status-row"><span>scope</span><span>lab only</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 / Featured work</p>
+          <h2>Case studies</h2>
+          <p>Each writeup follows the same structure: scope, reconnaissance, the path to access, proof of compromise, and remediation. Nothing here was tested against a system without authorization.</p>
+        </div>
+        <div class="grid">
+          <article class="card case-card">
+            <div>
+              <h3>Cap: Easy Linux</h3>
+              <p>An unauthenticated packet-capture download leaked FTP credentials in clear text. Those credentials worked on SSH, and a Linux capability on Python turned a user shell into root.</p>
+              <span class="tag good">user + root</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Wireshark</span><span class="tag">Linux capabilities</span>
+              <div><a class="card-link" href="case-studies/cap.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-27<br>Easy / Linux</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>DoubleTake: Easy Linux</h3>
+              <p>A musl/OpenSSH authentication bypass gave a container shell. Saved browser credentials opened SSH as another user, and a Docker archive decompression flaw turned a deploy feature into host-root execution.</p>
+              <span class="tag good">user + root</span><span class="tag">CVE-2026-123158</span><span class="tag">Docker escape</span><span class="tag">CVE-2026-41567</span>
+              <div><a class="card-link" href="case-studies/doubletake.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-27<br>Easy / Linux</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>DutyBound: Medium Linux</h3>
+              <p>A forged boarding-pass string carried SQL injection into a sales audit insert. A privileged PostgreSQL role, a shared X11 desktop, and a root service evaluating a writable CSV turned that into host root.</p>
+              <span class="tag good">user + root</span><span class="tag">BCBP</span><span class="tag">SQL injection</span><span class="tag">X11</span>
+              <div><a class="card-link" href="case-studies/dutybound.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-27<br>Medium / Linux</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>Layover: Medium Linux</h3>
+              <p>An open passenger Wi‑Fi network leaked a portal login. Craft CMS behavior injection gave a shell, a stored secret unlocked SSH, and a root CUPS daemon provided the final escalation.</p>
+              <span class="tag good">user + root</span><span class="tag">WiFi sniffing</span><span class="tag">Craft CMS RCE</span><span class="tag">CUPS</span>
+              <div><a class="card-link" href="case-studies/layover.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-27<br>Medium / Linux</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>Stream: Medium Linux</h3>
+              <p>An exposed Spring Boot heapdump revealed analytics credentials. An AIDX parser with external entities enabled read local files, a reused Kafka credential opened SSH, and a root timer executing a writable formatter completed the chain.</p>
+              <span class="tag good">user + root</span><span class="tag">Spring Boot</span><span class="tag">XXE</span><span class="tag">ClickHouse</span>
+              <div><a class="card-link" href="case-studies/stream.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-27<br>Medium / Linux</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ctf">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01b / CTF arena</p>
+          <h2>CTF Try Out 1434</h2>
+          <p>Six scenarios solved as a solo team: 5250 points, rank 748, 6 of 38 flags. This track is separate from the machine portfolio.</p>
+        </div>
+        <article class="card case-card">
+          <div>
+            <h3>CTF Try Out 1434: Hardware, Crypto, Misc</h3>
+            <p>A jeopardy arena run covering VHDL backdoors, Gerber layer inspection, classical ciphers, per-character service oracles and UART boot-log decoding with Logic 2 automation.</p>
+            <span class="tag good">6 flags</span><span class="tag">5250 points</span><span class="tag">rank 748</span><span class="tag">solo</span>
+            <div><a class="card-link" href="case-studies/ctf-try-out-1434.html">Read the CTF case study</a></div>
+          </div>
+          <div class="case-meta">HTB CTF<br>2026-11-28<br>6 / 38 scenarios</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 / Method</p>
+          <h2>How I work</h2>
+          <p>A repeatable process matters more than a single clever command. Every engagement, even a lab box, ends with evidence and a remediation plan.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <h3>Reconnaissance</h3>
+            <p>Verify reachability, enumerate services, and map the application surface before touching anything.</p>
+          </article>
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 12 4l7 7M7 10v10h10V10"/></svg>
+            <h3>Foothold</h3>
+            <p>Use only validated weaknesses. Document the exact evidence that proves access, not assumptions.</p>
+          </article>
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M5 12h14"/></svg>
+            <h3>Escalation</h3>
+            <p>Check permissions, capabilities and configuration before reaching for exploits. Least privilege is the real target.</p>
+          </article>
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>
+            <h3>Reporting</h3>
+            <p>Translate technical findings into business impact with prioritized remediation and detection ideas.</p>
+          </article>
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>
+            <h3>Proof of concept</h3>
+            <p>Reproduce the chain in a script so findings are verifiable and regressions are obvious.</p>
+          </article>
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/></svg>
+            <h3>Scope discipline</h3>
+            <p>Authorized ranges only. No destructive actions, no credential handling outside the lab, no surprises.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 / Toolkit</p>
+          <h2>Tools &amp; techniques</h2>
+        </div>
+        <div class="prose">
+          <span class="tag">Nmap</span><span class="tag">Wireshark / tshark</span><span class="tag">cURL</span>
+          <span class="tag">Paramiko</span><span class="tag">Linux capabilities</span><span class="tag">Nikto / ffuf</span>
+          <span class="tag">OpenVPN</span><span class="tag">Markdown reporting</span><span class="tag">Python PoC</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>ktito254 // offensive security lab portfolio</span>
+      <span>Authorized lab work only · © <span id="year">2026</span></span>
+    </div>
+  </footer>
+</body>
+</html>

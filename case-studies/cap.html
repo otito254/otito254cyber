@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cap (Hack The Box, Easy Linux): authorized penetration test case study: pcap disclosure, credential reuse, and cap_setuid privilege escalation.">
+  <title>Cap: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="cap.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../design-system/htb-portfolio/preview.html">Design system</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / Cap</p>
+        <p class="eyebrow">Hack The Box · authorized lab engagement</p>
+        <h1>Cap <span class="glow">/ Easy Linux</span></h1>
+        <p class="lede">Four ordinary misconfigurations combined into a full compromise: an unauthenticated download endpoint, cleartext FTP credentials, password reuse, and an excessive Linux capability on the Python interpreter. No exploit code was required.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/cap-writeup.md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>
+            Technical writeup
+          </a>
+          <a class="btn btn-secondary" href="../docs/cap-poc.py">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>
+            Proof-of-concept script
+          </a>
+          <a class="btn btn-secondary" href="../docs/cap-assessment-report.md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg>
+            Stakeholder report
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 / Result</p>
+          <h2>What was achieved</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card"><h3>Initial access</h3><p>Recovered valid credentials from a public packet capture and authenticated to the host over SSH as a standard user.</p><span class="tag good">user flag</span></article>
+          <article class="card"><h3>Privilege escalation</h3><p>Used <code>cap_setuid</code> on <code>/usr/bin/python3.8</code> to change the effective UID to root and read the root-owned proof file.</p><span class="tag hot">root flag</span></article>
+          <article class="card"><h3>Documentation</h3><p>Recorded commands, evidence and screenshots, then produced a prioritized remediation plan for each finding.</p><span class="tag">4 findings</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 / Attack chain</p>
+          <h2>How the box fell</h2>
+          <p>Each step used legitimate functionality that was configured too permissively. The chain is more instructive than any single exploit.</p>
+        </div>
+        <ol class="steps">
+          <li class="step"><strong>Verify reachability</strong><span>Established the correct HTB Machines VPN tunnel and confirmed the assigned IP responded over the tunnel before scanning.</span></li>
+          <li class="step"><strong>Enumerate services</strong><span>Full TCP scan found only FTP (21), SSH (22) and HTTP (80). UDP/SNMP was a dead end on this instance.</span></li>
+          <li class="step"><strong>Map the web app</strong><span>The Security Dashboard exposed <code>/capture</code>, which redirects to <code>/data/1</code>, plus <code>/download/&lt;id&gt;</code>, <code>/ip</code> and <code>/netstat</code>. IDs were sequential and required no authentication.</span></li>
+          <li class="step"><strong>Read the packet capture</strong><span><code>/download/0</code> returned a 9.9 KB pcap. tshark showed HTTP and FTP traffic; the FTP control stream contained a username and password in clear text.</span></li>
+          <li class="step"><strong>Reuse the credentials</strong><span>The same pair authenticated over SSH, giving a low-privileged shell and the user proof file.</span></li>
+          <li class="step"><strong>Abuse Linux capabilities</strong><span><code>getcap -r /</code> revealed <code>cap_setuid</code> on Python 3.8. Calling <code>os.setuid(0)</code> produced a root shell. Both flags were captured and submitted through the lab UI.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 / Findings</p>
+          <h2>Weaknesses and fixes</h2>
+        </div>
+        <table>
+          <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
+          <tbody>
+            <tr><td>Unauthenticated capture download with guessable IDs</td><td class="sev high">High</td><td>Authenticate and authorize every object; store captures outside the web root.</td></tr>
+            <tr><td>Cleartext FTP credentials in captured traffic</td><td class="sev high">High</td><td>Disable FTP in favour of SFTP/FTPS; rotate the exposed credential.</td></tr>
+            <tr><td>Password reused across FTP and SSH</td><td class="sev high">High</td><td>Unique credentials per service, SSH keys and MFA, centralized rotation.</td></tr>
+            <tr><td><code>cap_setuid</code> on a Python interpreter</td><td class="sev critical">Critical</td><td>Remove the capability with <code>setcap -r</code> and audit all hosts for excessive capabilities.</td></tr>
+            <tr><td>Public <code>/ip</code> and <code>/netstat</code> diagnostics</td><td class="sev medium">Medium</td><td>Remove or protect diagnostic endpoints; expose only sanitized status.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout"><p>Defensive lesson: a vulnerability scanner would not necessarily flag this chain. Capability audits, access-control reviews and protocol enforcement matter more than another CVE feed.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 / Evidence</p>
+          <h2>Key commands</h2>
+        </div>
+        <pre><code># Service discovery
+nmap -Pn -sT --open -T4 -p 1,21,22,80,443,8080 10.129.185.215
+
+# Redirect and capture retrieval
+curl -i http://10.129.185.215/capture        # 302 -&gt; /data/1
+curl -sS http://10.129.185.215/download/0 -o cap0.pcap
+
+# Find the secret in the pcap
+tshark -r cap0.pcap -q -z io,phs
+strings -n 5 cap0.pcap | grep -iE 'USER|PASS|230'
+
+# Local privilege escalation path
+getcap -r / 2&gt;/dev/null
+/usr/bin/python3.8 -c 'import os; os.setuid(0); os.system("id")'</code></pre>
+        <p class="lede" style="margin-top:1.5rem">Full command-by-command detail, including the VPN troubleshooting, is in the <a href="../docs/cap-writeup.md">technical writeup</a>. The end-to-end reproduction is in the <a href="../docs/cap-poc.py">PoC script</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Cap case study · ktito254</span>
+      <span>Authorized lab work only · © <span id="year">2026</span></span>
+    </div>
+  </footer>
+</body>
+</html>

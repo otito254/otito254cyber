@@ -1,0 +1,83 @@
+# Offensive Security Lab Portfolio
+
+A static, dependency-free portfolio for documenting authorized Hack The Box practice. Built from the `ui-ux-pro-max` design system generated in `design-system/htb-portfolio/`.
+
+## Structure
+
+```
+index.html                     Landing page
+case-studies/cap.html           Cap case study
+case-studies/doubletake.html    DoubleTake case study
+assets/css/styles.css           Styles consuming design-system tokens
+assets/js/main.js               Mobile nav + reduced-motion-aware reveal
+docs/cap-writeup.md             Sanitized technical writeup (credentials redacted)
+docs/cap-poc.py                 End-to-end reproduction script (no hardcoded secrets)
+docs/cap-assessment-report.md   Stakeholder-style report
+docs/doubletake-writeup.md      Sanitized technical writeup (credentials redacted)
+docs/doubletake-poc.py          End-to-end reproduction script (no hardcoded secrets)
+docs/doubletake-assessment-report.md  Stakeholder-style report
+case-studies/dutybound.html     DutyBound case study
+docs/dutybound-writeup.md       Sanitized technical writeup
+docs/dutybound-poc.md           Proof of concept (Markdown)
+docs/dutybound-assessment-report.md  Stakeholder-style report
+case-studies/layover.html       Layover case study
+docs/layover-writeup.md         Sanitized technical writeup
+docs/layover-poc.md             Proof of concept (Markdown)
+docs/layover-assessment-report.md  Stakeholder-style report
+case-studies/stream.html        Stream case study
+docs/stream-writeup.md          Sanitized technical writeup
+docs/stream-poc.md              Proof of concept (Markdown)
+docs/stream-assessment-report.md  Stakeholder-style report
+case-studies/ctf-try-out-1434.html  CTF arena case study
+docs/ctf-try-out-1434-writeup.md  Sanitized CTF technical writeup
+docs/ctf-try-out-1434-poc.md     CTF proof of concept
+docs/ctf-try-out-1434-report.md  CTF engagement report
+marketing/README.md             Social post starter pack and usage rules
+marketing/ctf-try-out-1434-linkedin.md  LinkedIn post for the CTF run
+marketing/layover-linkedin.md   LinkedIn post for Layover
+marketing/layover-facebook.md   Facebook post for Layover
+marketing/layover-x.md          X post for Layover, under 280 chars
+marketing/layover-resume-bullets.md  Resume lines under lab projects
+career/linkedin-profile.md      LinkedIn headline, About draft, skills and keywords
+DESIGN.md                       Antislop direction and decision log
+design-system/htb-portfolio/   Generated MASTER.md, tokens, preview
+```
+
+## Preview locally
+
+```bash
+cd /home/scop/Documents/htb-portfolio
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## CTF arena track
+
+The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. They record six solved scenarios: 5250 points, rank 748, 6 of 38 flags. Machine counters do not include CTF flags.
+
+## Adding a new box
+
+1. **Generate or confirm the design system** (new project only):
+
+   ```bash
+   python3 /home/scop/.hermes/skills/creative/ui-ux-pro-max/scripts/search.py \
+     "cybersecurity portfolio dark technical minimal" --design-system \
+     -p "HTB Portfolio" --persist --preview --tokens css \
+     --output-dir /home/scop/Documents/htb-portfolio
+   ```
+
+   For a page-specific override, add `--page <page-name>`; that file overrides `MASTER.md` for that page.
+
+2. **Add a case study**: copy `case-studies/cap.html` to `case-studies/<box>.html`, replace the content, keep the structure (result to attack chain to findings to evidence to links).
+
+3. **Add docs**: put the sanitized writeup, PoC and report in `docs/`. Redact all credentials, tokens and flag values in public copies.
+
+4. **Update the landing page**: add a card in the `#work` grid and bump the counters in the status panel.
+
+5. **Verify**: check every relative link, keyboard focus, 375/768/1024/1440 widths, and `prefers-reduced-motion`.
+
+## Rules
+
+- Authorized lab ranges only. No production or third-party systems.
+- No secrets, flags or personal data in public files.
+- Every claim in a case study must be backed by recorded evidence.

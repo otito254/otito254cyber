@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CTF Try Out 1434 case study: six solved scenarios across hardware, crypto, warmup and misc, with 5250 points.">
+  <title>CTF Try Out 1434 case study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="ctf-try-out-1434.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../design-system/htb-portfolio/preview.html">Design system</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / CTF Try Out 1434</p>
+        <p class="eyebrow">Hack The Box CTF, authorized public arena</p>
+        <h1>CTF Try Out 1434 <span class="glow">/ 6 flags</span></h1>
+        <p class="lede">A solo run through a 38-scenario jeopardy arena. Six flags across hardware, crypto, warmup and misc, reached by reading source, rendering fabrication files and scripting service oracles.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/ctf-try-out-1434-writeup.md">Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/ctf-try-out-1434-poc.md">Proof of concept</a>
+          <a class="btn btn-secondary" href="../docs/ctf-try-out-1434-report.md">Engagement report</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 / Result</p>
+          <h2>Scoreboard snapshot</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card"><h3>5250 points</h3><p>Earned from six accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
+          <article class="card"><h3>Rank 748</h3><p>Position after the sixth solve, with 32 scenarios still open.</p><span class="tag">jeopardy</span></article>
+          <article class="card"><h3>4 categories</h3><p>Hardware, warmup, crypto and misc completed at the easier levels.</p><span class="tag">5 primitives</span></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 / Solved scenarios</p>
+          <h2>Six flags, five ideas</h2>
+        </div>
+        <div class="grid grid-2">
+          <article class="card"><h3>Welcome to CTF</h3><p>Warmup, 725 points. The onboarding page served by the spawned instance contained the flag in plain HTML.</p><span class="tag">web</span></article>
+          <article class="card"><h3>It's Oops PM</h3><p>Hardware, 850 points. A VHDL comparator held a fixed 16-bit trigger. Sending that pattern to the service activated the backdoor.</p><span class="tag">VHDL</span></article>
+          <article class="card"><h3>Critical Flight</h3><p>Hardware, 875 points. I rendered KiCad Gerber layers and found the flag split between the bottom copper and one inner copper layer.</p><span class="tag">Gerber</span></article>
+          <article class="card"><h3>Dynastic</h3><p>Crypto, 925 points. The cipher shifted each letter by its position. Subtracting the index modulo 26 recovered the plaintext.</p><span class="tag">Trithemius</span></article>
+          <article class="card"><h3>Character</h3><p>Misc, 950 points. A service returned one flag character per requested index. I scripted 104 requests and reassembled the value.</p><span class="tag">oracle</span></article>
+          <article class="card"><h3>Debug</h3><p>Hardware, 925 points. Logic 2 automation decoded the Saleae capture as 115200 baud UART. Three warning lines held the flag segments.</p><span class="tag">UART</span></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 / Technique</p>
+          <h2>How each one was approached</h2>
+        </div>
+        <ol class="steps">
+          <li class="step"><strong>Read the source</strong><span>For Dynastic and It's Oops PM, the answer was in the supplied code. The work was to identify the exact constant or inverse operation.</span></li>
+          <li class="step"><strong>Render the artifact</strong><span>For Critical Flight, a small Python Gerber renderer turned four copper layers into inspectable images. The hidden text was not visible in the silkscreen.</span></li>
+          <li class="step"><strong>Script the oracle</strong><span>Character required a socket client that followed an interleaved prompt stream and stopped on the out-of-range response.</span></li>
+          <li class="step"><strong>Use the vendor tool</strong><span>Debug needed Logic 2 to decode the proprietary capture. Its automation API added a UART analyzer and exported a clean table.</span></li>
+        </ol>
+        <div class="callout"><p>Defensive thread: every solve came from data the application or build pipeline already exposed. Source constants, fabrication files, per-character reads and boot logs are all reviewable surfaces.</p></div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 / Artifacts</p>
+          <h2>Full documentation</h2>
+        </div>
+        <pre><code>docs/ctf-try-out-1434-writeup.md
+docs/ctf-try-out-1434-poc.md
+docs/ctf-try-out-1434-report.md</code></pre>
+        <p class="lede" style="margin-top:1.5rem">Flag values are withheld. PoC files use placeholders for instance addresses and credentials.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>CTF Try Out 1434 case study, ktito254</span><span>Authorized CTF arena only</span></div></footer>
+</body>
+</html>
