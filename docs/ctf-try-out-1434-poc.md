@@ -141,6 +141,17 @@ r = requests.post("<base>/api/update", data=xml.encode(),
 print(re.search(r"HTB\{[^}]+\}", r.text).group(0))
 ```
 
+## 10. Stop Drop and Roll
+
+```python
+import socket
+M = {"GORGE": "STOP", "PHREAK": "DROP", "FIRE": "ROLL"}
+s = socket.create_connection(("<ip>", <port>), timeout=10)
+s.sendall(b"y\n")
+# On each "What do you do?" prompt, parse the preceding line,
+# split on commas, map each word, and send the answers joined by '-'.
+```
+
 ## Verification
 
-All nine scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.
+All ten scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.

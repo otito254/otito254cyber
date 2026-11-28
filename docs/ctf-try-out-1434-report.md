@@ -4,11 +4,11 @@
 **Event:** Hack The Box CTF Try Out 1434  
 **Team:** xforge, 1 player  
 **Format:** Jeopardy, 38 scenarios across 11 categories  
-**Result:** 7100 points, 9 of 38 flags, rank 570
+**Result:** 7975 points, 10 of 38 flags, rank 527
 
 ## Executive Summary
 
-I joined the public try-out arena as a solo team and worked through nine scenarios spanning hardware, crypto, web, and misc categories. The approach favored challenges with verifiable local artifacts or deterministic service behavior. All nine flags were accepted.
+I joined the public try-out arena as a solo team and worked through ten scenarios spanning hardware, crypto, web, and misc categories. The approach favored challenges with verifiable local artifacts or deterministic service behavior. All ten flags were accepted.
 
 The exercise reinforced that CTF scoring rewards breadth as much as depth. The six solved scenarios cover five distinct primitive classes: hardcoded logic constants, hidden data in fabrication files, classical substitution, per-character oracle abuse, and serial debug leakage.
 
@@ -25,6 +25,7 @@ The exercise reinforced that CTF scoring rewards breadth as much as depth. The s
 | Flag Command | Web | 925 | Hidden command in client-side API data |
 | TimeKORP | Web | 925 | Shell command injection |
 | Jailbreak | Web | 875 | XML external entity with reflected output |
+| Stop Drop and Roll | Misc | 950 | Deterministic response oracle |
 
 ## Strengths Demonstrated
 
@@ -37,7 +38,7 @@ The exercise reinforced that CTF scoring rewards breadth as much as depth. The s
 ## Gaps and Next Steps
 
 - Hardware tooling is a bottleneck. The Logic 2 automation workflow worked, but a repeatable harness should be saved for future captures.
-- The remaining 29 scenarios skew toward web, pwn, and reversing, which need more time per flag.
+- The remaining 28 scenarios skew toward web, pwn, and reversing, which need more time per flag.
 - A team of up to five players would allow parallel work and a much higher final rank.
 
 ## Recommendations for Future Runs
