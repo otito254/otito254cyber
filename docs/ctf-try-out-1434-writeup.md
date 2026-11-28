@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 5250 points, 6 of 38 flags, rank 748
+**Result at time of writing:** 7100 points, 9 of 38 flags, rank 570
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All six solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All nine solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -65,6 +65,27 @@ Near the end of the log, three warning lines contained reference codes. Concaten
 | Dynastic | Crypto | 925 |
 | Character | Misc | 950 |
 | Debug | Hardware | 925 |
+| Flag Command | Web | 925 |
+| TimeKORP | Web | 925 |
+| Jailbreak | Web | 875 |
+
+## 7. Flag Command (Web, 925 points)
+
+The spawned service was a terminal-style web game. `main.js` referenced an `availableOptions['secret']` entry, and `/api/options` exposed that hidden command in its JSON response. Posting the secret command to `/api/monitor` returned the flag.
+
+**Defensive lesson:** do not ship hidden commands or flags in client-side JavaScript or unauthenticated API responses. Anything delivered to the browser is public.
+
+## 8. TimeKORP (Web, 925 points)
+
+`TimeModel.php` built a shell command from the `format` GET parameter and passed it to `exec`. The value was inserted inside single quotes, so closing the quote and appending a command gave direct command execution. A payload of `'; cat /flag; #` in the `format` parameter returned the flag.
+
+**Defensive lesson:** never build shell commands from user input. Use language-level date formatting instead of invoking `date`, and apply strict allowlists if a subprocess is unavoidable.
+
+## 9. Jailbreak (Web, 875 points)
+
+The Pip-Boy firmware page posted XML to `/api/update`. The parser resolved external entities, and the `Version` field was reflected in the response message. Placing an external entity that read `/flag.txt` into `Version` returned the flag in the confirmation text.
+
+**Defensive lesson:** disable DTD and external entity resolution in XML parsers. Reflecting parsed values into responses turns a blind parse into an in-band disclosure.
 
 ## Handling
 

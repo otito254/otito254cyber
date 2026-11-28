@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CTF Try Out 1434 case study: six solved scenarios across hardware, crypto, warmup and misc, with 5250 points.">
+  <meta name="description" content="CTF Try Out 1434 case study: nine solved scenarios across hardware, crypto, warmup, misc and web, with 7100 points.">
   <title>CTF Try Out 1434 case study | ktito254</title>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
@@ -29,8 +29,8 @@
       <div class="wrap">
         <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / CTF Try Out 1434</p>
         <p class="eyebrow">Hack The Box CTF, authorized public arena</p>
-        <h1>CTF Try Out 1434 <span class="glow">/ 6 flags</span></h1>
-        <p class="lede">A solo run through a 38-scenario jeopardy arena. Six flags across hardware, crypto, warmup and misc, reached by reading source, rendering fabrication files and scripting service oracles.</p>
+        <h1>CTF Try Out 1434 <span class="glow">/ 9 flags</span></h1>
+        <p class="lede">A solo run through a 38-scenario jeopardy arena. Nine flags across hardware, crypto, warmup, misc and web, reached by reading source, rendering fabrication files, exploiting command injection and scripting service oracles.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="../docs/ctf-try-out-1434-writeup.md">Technical writeup</a>
           <a class="btn btn-secondary" href="../docs/ctf-try-out-1434-poc.md">Proof of concept</a>
@@ -45,9 +45,9 @@
           <h2>Scoreboard snapshot</h2>
         </div>
         <div class="grid grid-3">
-          <article class="card"><h3>5250 points</h3><p>Earned from six accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
-          <article class="card"><h3>Rank 748</h3><p>Position after the sixth solve, with 32 scenarios still open.</p><span class="tag">jeopardy</span></article>
-          <article class="card"><h3>4 categories</h3><p>Hardware, warmup, crypto and misc completed at the easier levels.</p><span class="tag">5 primitives</span></article>
+          <article class="card"><h3>7100 points</h3><p>Earned from nine accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
+          <article class="card"><h3>Rank 570</h3><p>Position after the ninth solve, with 29 scenarios still open.</p><span class="tag">jeopardy</span></article>
+          <article class="card"><h3>5 categories</h3><p>Hardware, warmup, crypto, misc and web covered at the easier levels.</p><span class="tag">8 primitives</span></article>
         </div>
       </div>
     </section>
@@ -64,6 +64,9 @@
           <article class="card"><h3>Dynastic</h3><p>Crypto, 925 points. The cipher shifted each letter by its position. Subtracting the index modulo 26 recovered the plaintext.</p><span class="tag">Trithemius</span></article>
           <article class="card"><h3>Character</h3><p>Misc, 950 points. A service returned one flag character per requested index. I scripted 104 requests and reassembled the value.</p><span class="tag">oracle</span></article>
           <article class="card"><h3>Debug</h3><p>Hardware, 925 points. Logic 2 automation decoded the Saleae capture as 115200 baud UART. Three warning lines held the flag segments.</p><span class="tag">UART</span></article>
+          <article class="card"><h3>Flag Command</h3><p>Web, 925 points. A hidden command was exposed by the client API and returned the flag when posted to the monitor endpoint.</p><span class="tag">client API</span></article>
+          <article class="card"><h3>TimeKORP</h3><p>Web, 925 points. The format parameter was concatenated into a shell command. A quote break read the flag file.</p><span class="tag">command injection</span></article>
+          <article class="card"><h3>Jailbreak</h3><p>Web, 875 points. XML external entity resolution in the firmware update endpoint reflected the flag through the version field.</p><span class="tag">XXE</span></article>
         </div>
       </div>
     </section>
