@@ -10,5 +10,6 @@ __pycache__/
 final_check.txt
 
 marketing/
-
 design-system/htb-portfolio
+*.swp
+.*.swp
