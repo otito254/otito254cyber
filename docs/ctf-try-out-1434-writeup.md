@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 8925 points, 11 of 38 flags, rank 483
+**Result at time of writing:** 9900 points, 12 of 38 flags, rank 431
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All eleven solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twelve solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 

