@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 18650 points, 21 of 38 flags, rank 239
+**Result at time of writing:** 19550 points, 22 of 38 flags, rank 227
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-one solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-two solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -150,6 +150,14 @@ The registry was exposed through nginx when the Host header was `registry.prison
 The capture contained Modbus/TCP traffic. Extracting printable strings from the pcap revealed the flag directly, a result of the protocol carrying data in cleartext.
 
 **Defensive lesson:** segment ICS networks, use authenticated protocols where possible, and monitor for plaintext credentials on industrial channels.
+
+## 22. Dynamic Paths (Coding, 950 points)
+
+The service presented 100 independent grid pathfinding puzzles. Each grid gave dimensions `i x j` followed by `i*j` cell costs, and asked for the minimum sum from the top-left to the bottom-right when only down and right moves are allowed.
+
+I solved each puzzle with standard dynamic programming: `dp[r][c] = cost[r][c] + min(dp[r-1][c], dp[r][c-1])`, seeded with the top-left cell. Sending all 100 answers returned the flag.
+
+**Defensive lesson:** this is a programming exercise rather than a vulnerability. The practical takeaway is to parse untrusted input strictly and bound grid dimensions to avoid denial of service in real services.
 
 ## Handling
 

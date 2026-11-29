@@ -275,6 +275,22 @@ requests.put(base+'/prisoner-db', json=publish_body,
 strings -a traffic.pcapng | grep HTB
 ```
 
+## 22. Dynamic Paths
+
+```python
+def solve(i,j,nums):
+    g=[nums[r*j:(r+1)*j] for r in range(i)]
+    dp=[[0]*j for _ in range(i)]
+    dp[0][0]=g[0][0]
+    for r in range(i):
+        for c in range(j):
+            if r==0 and c==0: continue
+            up=dp[r-1][c] if r>0 else 10**9
+            left=dp[r][c-1] if c>0 else 10**9
+            dp[r][c]=g[r][c]+min(up,left)
+    return dp[i-1][j-1]
+```
+
 ## Verification
 
 All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.
