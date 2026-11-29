@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 22425 points, 25 of 38 flags, rank 203
+**Result at time of writing:** 23400 points, 26 of 38 flags, rank 198
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-five solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-six solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -182,6 +182,14 @@ I sent 32 bytes of `A`, 8 bytes of `I` for the alignment slot, and 8 bytes of `B
 I used a two-stage chain. Stage A overflowed the saved RBP to a writable `.bss` address and used `__libc_csu_init` gadgets to call `read(0, stage, stage_len)`, then `leave; ret` pivoted the stack there. Stage B used ret2dlresolve to resolve `open`, `read`, and `write` by name. The first stage had to leave roughly a page of writable stack below the resolver frame, so the pivot target was near the top of the `.bss` page. The resolved `open("flag.txt")` returned descriptor 5 on the server; `read(5, buf, 0x60)` and `write(1, buf, 0x60)` sent the flag before the process crashed.
 
 **Defensive lesson:** bound reads to buffer size, enable a canary and PIE, and prefer full RELRO so GOT-based resolver techniques fail.
+
+## 26. Phreaky (Forensics, 975 points)
+
+The capture contained ordinary DNS and HTTP noise plus SMTP traffic on port 25. Fifteen messages from `caleb@thephreaks.com` each carried a password in the text body and a password-protected zip attachment. The attachment names were split across RFC 2231 `filename*0` and `filename*1` headers.
+
+I reassembled the SMTP streams in TCP sequence order, parsed each MIME message, read the password, and extracted `phreaks_plan.pdf.part1` through `part15`. Joining the parts produced a valid PDF whose FlateDecode streams contained the flag.
+
+**Defensive lesson:** encrypted attachments with passwords in the same message provide little confidentiality, and splitting one file across many emails is a detectable exfiltration pattern.
 
 ## Handling
 

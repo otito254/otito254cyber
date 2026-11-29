@@ -319,6 +319,14 @@ print(r.recvline_contains(b'HTB').decode())
 solve('154.57.164.71', port, fd=5)
 ```
 
+## 26. Phreaky
+
+```bash
+python3 solve.py phreaky.pcap out
+# Reassembles SMTP DATA, reads each password from the MIME text part,
+# unzips part1..part15, joins them, inflates PDF streams, prints the flag.
+```
+
 ## Verification
 
 All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.
