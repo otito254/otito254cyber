@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 20500 points, 23 of 38 flags, rank 218
+**Result at time of writing:** 21450 points, 24 of 38 flags, rank 208
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-three solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-four solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -166,6 +166,14 @@ The archive contained SSH logs and a timestamped bash history. Most logins came 
 The bash history timestamps immediately after that session showed reconnaissance (`whoami`, `uname -a`, `/etc/passwd`, `/etc/shadow`), download of a trojanized `iproute2` tarball, shredding of the archive, and a final `./setup`. The service asked for the server address, first successful login, unusual login time, and attacker commands; those correlated answers produced the flag.
 
 **Defensive lesson:** correlate authentication logs with command history and alert on off-hours logins from new source addresses, especially when followed by package downloads and binary setup scripts.
+
+## 24. Getting Started (Pwn, 975 points)
+
+The guided binary printed its own stack layout. The 32-byte buffer was followed by an 8-byte alignment slot, then an 8-byte target initialized to `0xdeadbeef`. Disassembly of `main` showed that any value other than `0xdeadbeef` in the target calls the `win` function.
+
+I sent 32 bytes of `A`, 8 bytes of `I` for the alignment slot, and 8 bytes of `B` for the target. The stack dump confirmed the overwrite and `win` printed the flag.
+
+**Defensive lesson:** stack canaries and bounds checking would prevent this overwrite. Guided challenges are useful for building intuition about frame layout before moving to real exploitation.
 
 ## Handling
 

