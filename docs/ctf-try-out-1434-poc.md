@@ -291,6 +291,15 @@ def solve(i,j,nums):
     return dp[i-1][j-1]
 ```
 
+## 23. An unusual sighting
+
+```bash
+grep -E 'Accepted password|Connection from' sshd.log
+grep '2024-02-19 04:0' bash_history.txt
+# Answers: 100.107.36.130:2221, 2024-02-13 11:29:50,
+#          2024-02-19 04:00:14, whoami, ./setup
+```
+
 ## Verification
 
 All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.

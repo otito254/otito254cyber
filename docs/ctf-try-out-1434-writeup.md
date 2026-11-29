@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 19550 points, 22 of 38 flags, rank 227
+**Result at time of writing:** 20500 points, 23 of 38 flags, rank 218
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-two solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-three solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -158,6 +158,14 @@ The service presented 100 independent grid pathfinding puzzles. Each grid gave d
 I solved each puzzle with standard dynamic programming: `dp[r][c] = cost[r][c] + min(dp[r-1][c], dp[r][c-1])`, seeded with the top-left cell. Sending all 100 answers returned the flag.
 
 **Defensive lesson:** this is a programming exercise rather than a vulnerability. The practical takeaway is to parse untrusted input strictly and bound grid dimensions to avoid denial of service in real services.
+
+## 23. An unusual sighting (Forensics, 950 points)
+
+The archive contained SSH logs and a timestamped bash history. Most logins came from a small set of familiar source addresses during the VPLC operating window. One root login stood out: `2.67.182.119` at `2024-02-19 04:00:14`, outside normal hours.
+
+The bash history timestamps immediately after that session showed reconnaissance (`whoami`, `uname -a`, `/etc/passwd`, `/etc/shadow`), download of a trojanized `iproute2` tarball, shredding of the archive, and a final `./setup`. The service asked for the server address, first successful login, unusual login time, and attacker commands; those correlated answers produced the flag.
+
+**Defensive lesson:** correlate authentication logs with command history and alert on off-hours logins from new source addresses, especially when followed by package downloads and binary setup scripts.
 
 ## Handling
 
