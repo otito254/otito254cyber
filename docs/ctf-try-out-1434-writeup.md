@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 10875 points, 13 of 38 flags, rank 400
+**Result at time of writing:** 13750 points, 16 of 38 flags, rank 321
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All thirteen solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All sixteen solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -86,6 +86,28 @@ The spawned service was a terminal-style web game. `main.js` referenced an `avai
 The Pip-Boy firmware page posted XML to `/api/update`. The parser resolved external entities, and the `Version` field was reflected in the response message. Placing an external entity that read `/flag.txt` into `Version` returned the flag in the confirmation text.
 
 **Defensive lesson:** disable DTD and external entity resolution in XML parsers. Reflecting parsed values into responses turns a blind parse into an in-band disclosure.
+
+## 14. Guild (Web, 950 points)
+
+The Flask app required a verification upload before the bio field became writable. Uploading a badge created a Verification row, which unlocked a bio field guarded by a substring blacklist. `{{ 7/7 }}` evaluated to `1.0`, confirming Jinja SSTI despite the filter.
+
+The filtered SSTI still allowed `User.query.filter_by(username="admin").first().email`, which leaked the admin email. The password reset link is SHA-256 of that email, so requesting a reset and posting to `/changepasswd/<hash>` reset the admin password. As admin, the `/verify` endpoint rendered EXIF Artist metadata with `render_template_string` and no filter. An Artist field containing a classic `Popen` chain executed `cat /app/flag.txt`.
+
+**Defensive lesson:** keep user text out of template source, never derive credentials from public identifiers, and treat metadata as untrusted input.
+
+## 15. Labyrinth Linguist (Web, 950 points)
+
+The translator echoed input into an Apache Velocity template. `#set($x=7)$x` rendered `7`, confirming Velocity SSTI. Reflection through `java.lang.Runtime` reached `exec`, and the command output was read with `readAllBytes()` and Base64-encoded with `java.util.Base64` before being rendered back.
+
+**Defensive lesson:** use a template engine in its data-only mode, or pass user input as context rather than compiling it as template source.
+
+## 16. Uplinks (Web, 1000 points)
+
+A support portal sanitized message bodies with sanitize-html, allowing only a few tags but leaving text intact. The agent view mounted Vue on a container whose innerHTML included those sanitized messages. A message containing `{{ ... }}` was therefore compiled as a Vue expression in the agent's browser.
+
+The headless agent bot viewed each new ticket with an `agent_access` cookie and a `session_token` cookie whose value was the flag. The injected Vue expression called the agent reply endpoint with `document.cookie`, adding a new message to the same ticket. Reading the ticket as the customer exposed the flag.
+
+**Defensive lesson:** sanitizers are not template engines. Mount frameworks on empty containers and populate them through data bindings, not by compiling existing DOM that contains user text.
 
 ## Handling
 

@@ -4,11 +4,11 @@
 **Event:** Hack The Box CTF Try Out 1434  
 **Team:** xforge, 1 player  
 **Format:** Jeopardy, 38 scenarios across 11 categories  
-**Result:** 10875 points, 13 of 38 flags, rank 400
+**Result:** 13750 points, 16 of 38 flags, rank 321
 
 ## Executive Summary
 
-I joined the public try-out arena as a solo team and worked through thirteen scenarios spanning hardware, crypto, web, and misc categories. The approach favored challenges with verifiable local artifacts or deterministic service behavior. All thirteen flags were accepted.
+I joined the public try-out arena as a solo team and worked through sixteen scenarios spanning hardware, crypto, web, and misc categories. The approach favored challenges with verifiable local artifacts or deterministic service behavior. All sixteen flags were accepted.
 
 The exercise reinforced that CTF scoring rewards breadth as much as depth. The six solved scenarios cover five distinct primitive classes: hardcoded logic constants, hidden data in fabrication files, classical substitution, per-character oracle abuse, and serial debug leakage.
 
@@ -29,6 +29,9 @@ The exercise reinforced that CTF scoring rewards breadth as much as depth. The s
 | Chrono Mind | Misc | 975 | Path traversal, prompt injection and code execution |
 | Locked Away | Misc | 975 | Python jail substring bypass |
 | Hidden Path | Misc | 975 | Invisible Unicode command injection |
+| Guild | Web | 950 | Filtered Jinja SSTI to EXIF SSTI to admin reset |
+| Labyrinth Linguist | Web | 950 | Apache Velocity SSTI to RCE |
+| Uplinks | Web | 1000 | Sanitized Vue template injection to agent cookie theft |
 
 ## Strengths Demonstrated
 
@@ -41,7 +44,7 @@ The exercise reinforced that CTF scoring rewards breadth as much as depth. The s
 ## Gaps and Next Steps
 
 - Hardware tooling is a bottleneck. The Logic 2 automation workflow worked, but a repeatable harness should be saved for future captures.
-- The remaining 25 scenarios skew toward web, pwn, and reversing, which need more time per flag.
+- The remaining 22 scenarios skew toward web, pwn, and reversing, which need more time per flag.
 - A team of up to five players would allow parallel work and a much higher final rank.
 
 ## Recommendations for Future Runs
