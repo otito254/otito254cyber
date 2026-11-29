@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 21450 points, 24 of 38 flags, rank 208
+**Result at time of writing:** 22425 points, 25 of 38 flags, rank 203
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-four solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-five solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -174,6 +174,14 @@ The guided binary printed its own stack layout. The 32-byte buffer was followed 
 I sent 32 bytes of `A`, 8 bytes of `I` for the alignment slot, and 8 bytes of `B` for the target. The stack dump confirmed the overwrite and `win` printed the flag.
 
 **Defensive lesson:** stack canaries and bounds checking would prevent this overwrite. Guided challenges are useful for building intuition about frame layout before moving to real exploitation.
+
+## 25. Void (Pwn, 975 points)
+
+`vuln` read 200 bytes into a 64-byte stack buffer. The binary had no canary, no PIE, and only one imported function, `read`. With no output function and no libc leak, the exploit was blind.
+
+I used a two-stage chain. Stage A overflowed the saved RBP to a writable `.bss` address and used `__libc_csu_init` gadgets to call `read(0, stage, stage_len)`, then `leave; ret` pivoted the stack there. Stage B used ret2dlresolve to resolve `open`, `read`, and `write` by name. The first stage had to leave roughly a page of writable stack below the resolver frame, so the pivot target was near the top of the `.bss` page. The resolved `open("flag.txt")` returned descriptor 5 on the server; `read(5, buf, 0x60)` and `write(1, buf, 0x60)` sent the flag before the process crashed.
+
+**Defensive lesson:** bound reads to buffer size, enable a canary and PIE, and prefer full RELRO so GOT-based resolver techniques fail.
 
 ## Handling
 
