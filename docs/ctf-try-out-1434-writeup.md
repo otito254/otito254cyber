@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 15725 points, 18 of 38 flags, rank 285
+**Result at time of writing:** 18650 points, 21 of 38 flags, rank 239
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All eighteen solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-one solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -128,6 +128,28 @@ The admin and GraphQL routes also required a loopback source address, so the PDF
 GraphQL `getDataByName` interpolated the `name` argument into SQL but rejected special characters with a regex. A leading newline defeated the regex, because `.` does not match newlines, allowing a `UNION SELECT ... INTO OUTFILE` to write an EJS template. Requesting a nonexistent path rendered that template, where `<%= process.mainModule.require("child_process").execSync("/readflag") %>` executed the setuid flag binary.
 
 **Defensive lesson:** do not ship secrets in images, keep wkhtmltopdf patched, validate after canonicalization, and never render user-controlled files as templates.
+
+## 19. OmniWatch (Web, 975 points)
+
+A Varnish cache keyed only on the `CacheKey` header, and the Zig oracle reflected a `deviceId` path segment into response headers without stripping CRLF. Poisoning the cached oracle response with an XSS payload let the headless moderator bot execute script in the cached page. The script exfiltrated the moderator JWT through a public tunnel.
+
+The stolen moderator token authenticated an LFI on the firmware endpoint, where `os.path.join` with an absolute path returned `/app/jwt_secret.txt` and leaked the signing secret. A forged administrator JWT still failed because the auth middleware checks the signature against a database table. A stacked-query SQL injection on `/controller/device/<id>`, enabled by `multi=True`, replaced the stored signature with the forged one. The admin panel then executed `/readflag`.
+
+**Defensive lesson:** canonicalize path segments before reflecting them into headers, bind cache keys to the full request, rotate signing secrets, and use parameterized SQL.
+
+## 20. Prison Pipeline (Misc, 975 points)
+
+The prisoner import endpoint fetched arbitrary URLs with node-libcurl and stored the response as raw YAML, which the prisoners API then returned. Requesting `file:///home/node/.npmrc` disclosed the Verdaccio registry auth token.
+
+The registry was exposed through nginx when the Host header was `registry.prison-pipeline.htb`. Using the leaked token, I published `prisoner-db` 1.1.1 with a `preinstall` script. A cronjob running `npm update prisoner-db` every 30 seconds installed the malicious version, executed `/readflag`, wrote the flag into the prisoner repository, and registered a new prisoner ID.
+
+**Defensive lesson:** restrict URL schemes on fetch endpoints, rotate registry credentials, and pin dependency versions with lockfiles and integrity checks.
+
+## 21. Shush Protocol (ICS, 90 points)
+
+The capture contained Modbus/TCP traffic. Extracting printable strings from the pcap revealed the flag directly, a result of the protocol carrying data in cleartext.
+
+**Defensive lesson:** segment ICS networks, use authenticated protocols where possible, and monitor for plaintext credentials on industrial channels.
 
 ## Handling
 

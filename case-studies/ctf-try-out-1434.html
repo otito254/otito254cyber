@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CTF Try Out 1434 case study: eighteen solved scenarios across hardware, crypto, warmup, misc and web, with 15725 points.">
+  <meta name="description" content="CTF Try Out 1434 case study: twenty-one solved scenarios across hardware, crypto, warmup, misc, ICS and web, with 18650 points.">
   <title>CTF Try Out 1434 case study | ktito254</title>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
@@ -29,8 +29,8 @@
       <div class="wrap">
         <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / CTF Try Out 1434</p>
         <p class="eyebrow">Hack The Box CTF, authorized public arena</p>
-        <h1>CTF Try Out 1434 <span class="glow">/ 18 flags</span></h1>
-        <p class="lede">A solo run through a 38-scenario jeopardy arena. Eighteen flags across hardware, crypto, warmup, misc and web, reached by reading source, rendering fabrication files, exploiting command injection and scripting service oracles.</p>
+        <h1>CTF Try Out 1434 <span class="glow">/ 21 flags</span></h1>
+        <p class="lede">A solo run through a 38-scenario jeopardy arena. Twenty-one flags across hardware, crypto, warmup, misc, ICS and web, reached by reading source, rendering fabrication files, exploiting command injection and scripting service oracles.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="../docs/ctf-try-out-1434-writeup.md">Technical writeup</a>
           <a class="btn btn-secondary" href="../docs/ctf-try-out-1434-poc.md">Proof of concept</a>
@@ -45,9 +45,9 @@
           <h2>Scoreboard snapshot</h2>
         </div>
         <div class="grid grid-3">
-          <article class="card"><h3>15725 points</h3><p>Earned from eighteen accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
-          <article class="card"><h3>Rank 285</h3><p>Position after the eighteenth solve, with 20 scenarios still open.</p><span class="tag">jeopardy</span></article>
-          <article class="card"><h3>5 categories</h3><p>Hardware, warmup, crypto, misc and web covered at the easier levels.</p><span class="tag">17 primitives</span></article>
+          <article class="card"><h3>18650 points</h3><p>Earned from twenty-one accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
+          <article class="card"><h3>Rank 239</h3><p>Position after the twenty-first solve, with 17 scenarios still open.</p><span class="tag">jeopardy</span></article>
+          <article class="card"><h3>5 categories</h3><p>Hardware, warmup, crypto, misc and web covered at the easier levels.</p><span class="tag">20 primitives</span></article>
         </div>
       </div>
     </section>
@@ -76,6 +76,9 @@
           <article class="card"><h3>Uplinks</h3><p>Web, 1000 points. A sanitizer left Vue mustaches intact in agent-facing messages. The injected expression posted the agent cookie back into the ticket.</p><span class="tag">Vue injection</span></article>
           <article class="card"><h3>HTB Proxy</h3><p>Web, 975 points. A dashed nip.io hostname and request smuggling reached a blocked internal route, where command injection wrote the flag into the proxy index.</p><span class="tag">SSRF and smuggling</span></article>
           <article class="card"><h3>Blueprint Heist</h3><p>Web, 975 points. wkhtmltopdf leaked the JWT secret, SSRF reached the internal GraphQL API, and a newline SQL injection wrote an EJS template that ran the flag binary.</p><span class="tag">Chained RCE</span></article>
+          <article class="card"><h3>OmniWatch</h3><p>Web, 975 points. Cache poisoning and XSS stole a moderator token, LFI leaked the signing secret, and stacked SQLi bypassed signature tamper protection.</p><span class="tag">Cache to RCE</span></article>
+          <article class="card"><h3>Prison Pipeline</h3><p>Misc, 975 points. A file-read primitive leaked the npm token, a malicious package was published, and the cronjob executed the flag binary.</p><span class="tag">Supply chain</span></article>
+          <article class="card"><h3>Shush Protocol</h3><p>ICS, 90 points. A Modbus pcap carried the flag in cleartext, recoverable with a simple strings scan.</p><span class="tag">Protocol analysis</span></article>
         </div>
       </div>
     </section>
