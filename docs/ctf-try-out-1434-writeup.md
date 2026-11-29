@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 13750 points, 16 of 38 flags, rank 321
+**Result at time of writing:** 15725 points, 18 of 38 flags, rank 285
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All sixteen solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All eighteen solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -108,6 +108,26 @@ A support portal sanitized message bodies with sanitize-html, allowing only a fe
 The headless agent bot viewed each new ticket with an `agent_access` cookie and a `session_token` cookie whose value was the flag. The injected Vue expression called the agent reply endpoint with `document.cookie`, adding a new message to the same ticket. Reading the ticket as the customer exposed the flag.
 
 **Defensive lesson:** sanitizers are not template engines. Mount frameworks on empty containers and populate them through data bindings, not by compiling existing DOM that contains user text.
+
+## 17. HTB Proxy (Web, 975 points)
+
+The Go proxy exposed `/server-status`, which revealed the container's internal address. A dotted private IP was rejected by the blacklist, but a dashed nip.io hostname such as `10-244-20-133.nip.io` encoded the same address without a dotted private prefix, resolved back to the container, and reached the internal Express API on port 5000.
+
+The proxy also blocked any URL containing `flushinterface`. Request smuggling bypassed that check: a first POST to `/getAddresses` declared `Content-Length: 4` with body `abcd`, and the remaining bytes formed a second POST to `/flushInterface`. The proxy's parser only inspected the first body segment, then forwarded the whole byte stream to Express, which processed both requests.
+
+The backend passed the `interface` value into `ip-wrapper`, which interpolated it into a shell command. Injecting `x;cat${IFS}/flag*.txt>/app/proxy/includes/index.html;#` wrote the flag into the proxy's index page, which was then read with a plain GET to `/`.
+
+**Defensive lesson:** validate the entire request stream, avoid forwarding raw bytes after inspection, use parameterized process execution, and do not derive access control from string blacklists.
+
+## 18. Blueprint Heist (Web, 975 points)
+
+The PDF download endpoint passed a URL to wkhtmltopdf 0.12.5. A redirect from an attacker-controlled page to `file:///app/.env` leaked the production JWT secret. Forging an admin token was then straightforward.
+
+The admin and GraphQL routes also required a loopback source address, so the PDF generator was used as an SSRF client to fetch `http://localhost:1337/graphql?token=<admin>` from the server itself.
+
+GraphQL `getDataByName` interpolated the `name` argument into SQL but rejected special characters with a regex. A leading newline defeated the regex, because `.` does not match newlines, allowing a `UNION SELECT ... INTO OUTFILE` to write an EJS template. Requesting a nonexistent path rendered that template, where `<%= process.mainModule.require("child_process").execSync("/readflag") %>` executed the setuid flag binary.
+
+**Defensive lesson:** do not ship secrets in images, keep wkhtmltopdf patched, validate after canonicalization, and never render user-controlled files as templates.
 
 ## Handling
 
