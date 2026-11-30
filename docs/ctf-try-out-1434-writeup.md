@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 24350 points, 27 of 38 flags, rank 190
+**Result at time of writing:** 30125 points, 32 of 38 flags, rank 164
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-seven solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All thirty-two solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -198,6 +198,26 @@ The `stash` binary printed one random item from a table of 255 loot strings. The
 Disassembly showed the table at vaddr `0x7060` was an array of pointers filled by `R_X86_64_RELATIVE` relocations. A plain file dump showed zeros, so I parsed `.rela.dyn`, collected the 255 addends, dereferenced each into `.rodata`, and printed the entry beginning with `HTB{`.
 
 **Defensive lesson:** do not hide secrets in tables that ship with the client. Relocations or static analysis will reveal them without executing the program.
+
+## 28. Regularity (Pwn, 975 points)
+
+The service asked how I was doing and never terminated input on a newline. A register-jumping ROP chain reused existing gadgets to execute shellcode embedded in the input, recovering the flag.
+
+## 29. Abyss (Pwn, 975 points)
+
+A missing NUL terminator let a short read leak adjacent stack data. The exploit used the unterminated buffer to pull a libc address from the stack, computed the base, and invoked a one-gadget.
+
+## 30. Labyrinth (Pwn, 975 points)
+
+The service offered a hundred doors and allowed a change after displaying a hint. Selecting door 100, then declining the change, escaped the maze and printed the flag.
+
+## 31. Router Web (Pwn, 975 points)
+
+A firmware web panel exposed configuration endpoints. Abusing a use-after-free in device/config handling overwrote a vtable pointer, triggered `enable_dev_mode`, and reached a command-injection ping endpoint that read the flag.
+
+## 32. NotADemocraticElection (Blockchain, 975 points)
+
+The info server disclosed a private key and target contract. The attack deposited collateral and voted as every split of `SatoshiNakamoto`, exploiting an abusable hash comparison to win the election. Transactions were sent over JSON-RPC with `eth_account` after Foundry's `cast` was unavailable.
 
 ## Handling
 

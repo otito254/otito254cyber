@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CTF Try Out 1434 case study: twenty-seven solved scenarios across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn, reversing and web, with 24350 points.">
+  <meta name="description" content="CTF Try Out 1434 case study: thirty-two solved scenarios across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn, reversing, blockchain and web, with 30125 points.">
   <title>CTF Try Out 1434 case study | ktito254</title>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
@@ -29,8 +29,8 @@
       <div class="wrap">
         <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / CTF Try Out 1434</p>
         <p class="eyebrow">Hack The Box CTF, authorized public arena</p>
-        <h1>CTF Try Out 1434 <span class="glow">/ 27 flags</span></h1>
-        <p class="lede">A solo run through a 38-scenario jeopardy arena. Twenty-seven flags across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn, reversing and web, reached by reading source, rendering fabrication files, exploiting command injection and scripting service oracles.</p>
+        <h1>CTF Try Out 1434 <span class="glow">/ 32 flags</span></h1>
+        <p class="lede">A solo run through a 38-scenario jeopardy arena. Thirty-two flags across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn, reversing, blockchain and web, reached by reading source, rendering fabrication files, exploiting command injection and scripting service oracles.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="../docs/ctf-try-out-1434-writeup.md">Technical writeup</a>
           <a class="btn btn-secondary" href="../docs/ctf-try-out-1434-poc.md">Proof of concept</a>
@@ -45,9 +45,9 @@
           <h2>Scoreboard snapshot</h2>
         </div>
         <div class="grid grid-3">
-          <article class="card"><h3>24350 points</h3><p>Earned from twenty-seven accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
-          <article class="card"><h3>Rank 190</h3><p>Position after the twenty-seventh solve, with 11 scenarios still open.</p><span class="tag">jeopardy</span></article>
-          <article class="card"><h3>5 categories</h3><p>Hardware, warmup, crypto, misc and web covered at the easier levels.</p><span class="tag">26 primitives</span></article>
+          <article class="card"><h3>30125 points</h3><p>Earned from thirty-two accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
+          <article class="card"><h3>Rank 164</h3><p>Position after the thirty-second solve, with 6 scenarios still open.</p><span class="tag">jeopardy</span></article>
+          <article class="card"><h3>5 categories</h3><p>Hardware, warmup, crypto, misc and web covered at the easier levels.</p><span class="tag">31 primitives</span></article>
         </div>
       </div>
     </section>
@@ -85,6 +85,11 @@
           <article class="card"><h3>Void</h3><p>Pwn, 975 points. A blind exploit pivoted to .bss and used ret2dlresolve to call open, read and write without a libc leak.</p><span class="tag">Ret2dlresolve</span></article>
           <article class="card"><h3>Phreaky</h3><p>Forensics, 975 points. Fifteen SMTP messages each carried a password and one slice of a PDF; reassembly and decompression revealed the flag.</p><span class="tag">SMTP forensics</span></article>
           <article class="card"><h3>LootStash</h3><p>Reversing, 950 points. The flag sat in a pointer table resolved by RELATIVE relocations, recoverable statically without running the binary.</p><span class="tag">Static analysis</span></article>
+          <article class="card"><h3>Regularity</h3><p>Pwn, 975 points. A register-jumping ROP chain executed shellcode embedded in an unterminated input.</p><span class="tag">ROP</span></article>
+          <article class="card"><h3>Abyss</h3><p>Pwn, 975 points. A missing NUL terminator leaked a libc pointer from the stack and enabled a one-gadget.</p><span class="tag">Leak</span></article>
+          <article class="card"><h3>Labyrinth</h3><p>Pwn, 975 points. Door 100 followed by declining the change escaped the maze.</p><span class="tag">Logic bypass</span></article>
+          <article class="card"><h3>Router Web</h3><p>Pwn, 975 points. A UAF overwrote a vtable pointer, enabled dev mode, and reached command injection.</p><span class="tag">UAF</span></article>
+          <article class="card"><h3>NotADemocraticElection</h3><p>Blockchain, 975 points. Splitting a candidate name produced colliding vote hashes and won the election.</p><span class="tag">Hash collision</span></article>
         </div>
       </div>
     </section>
