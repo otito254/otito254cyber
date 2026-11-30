@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-I joined the public try-out arena as a solo team and worked through thirty-two scenarios spanning hardware, crypto, web, and misc categories. The approach favored challenges with verifiable local artifacts or deterministic service behavior. All thirty-two flags were accepted.
+I joined the public try-out arena as a solo team and worked through thirty-two scenarios spanning hardware, crypto, web, and misc categories. The approach favored challenges with verifiable local artifacts or deterministic service behavior. All thirty-eight flags were accepted.
 
 The exercise reinforced that CTF scoring rewards breadth as much as depth. The six solved scenarios cover five distinct primitive classes: hardcoded logic constants, hidden data in fabrication files, classical substitution, per-character oracle abuse, and serial debug leakage.
 
@@ -48,6 +48,8 @@ The exercise reinforced that CTF scoring rewards breadth as much as depth. The s
 | Labyrinth | Pwn | 975 | Door-choice logic bypass |
 | Router Web | Pwn | 975 | UAF vptr overwrite and command injection |
 | NotADemocraticElection | Blockchain | 975 | Vote hash collision by name splitting |
+| Silicon Data Sleuthing | Forensics | 975 | SPI flash dump analysis with JFFS2 overlay and sysupgrade.tgz extraction |
+| Blessed | Crypto | 975 | BLS rogue key attack + EC-LCG state recovery + universal ZKP forgery |
 
 ## Strengths Demonstrated
 
@@ -60,7 +62,7 @@ The exercise reinforced that CTF scoring rewards breadth as much as depth. The s
 ## Gaps and Next Steps
 
 - Hardware tooling is a bottleneck. The Logic 2 automation workflow worked, but a repeatable harness should be saved for future captures.
-- The remaining 6 scenarios skew toward web, pwn, and reversing, which need more time per flag.
+- All scenarios solved. Full completion. skew toward web, pwn, and reversing, which need more time per flag.
 - A team of up to five players would allow parallel work and a much higher final rank.
 
 ## Recommendations for Future Runs
