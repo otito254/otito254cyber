@@ -47,8 +47,8 @@
         </div>
         <aside class="status-panel" aria-label="Portfolio status">
           <div class="status-row"><span>operator</span><span>ktito254</span></div>
-          <div class="status-row"><span>machines pwned</span><span>05</span></div>
-          <div class="status-row"><span>flags captured</span><span>10</span></div>
+          <div class="status-row"><span>machines pwned</span><span>08</span></div>
+          <div class="status-row"><span>flags captured</span><span>16</span></div>
           <div class="status-row"><span>current focus</span><span>Data pipeline</span></div>
           <div class="status-row"><span>scope</span><span>lab only</span></div>
         </aside>
@@ -98,6 +98,33 @@
               <div><a class="card-link" href="case-studies/layover.html">Read the full case study</a></div>
             </div>
             <div class="case-meta">HTB<br>2026-11-27<br>Medium / Linux</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>TwoMillion: Linux</h3>
+              <p>An invite-code generator allowed registration, a broken admin API granted privileges, and VPN command injection gave a shell. Two separate kernel flaws each delivered root.</p>
+              <span class="tag good">user + root</span><span class="tag">Broken access control</span><span class="tag">Command injection</span><span class="tag">LPE</span>
+              <div><a class="card-link" href="case-studies/two-million.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-29<br>Linux</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>Touch: Windows</h3>
+              <p>An exposed device API leaked the default password, dashboard HTML leaked RDP credentials, a kiosk error dialog broke isolation, and a writable service plugin folder delivered SYSTEM.</p>
+              <span class="tag good">user + root</span><span class="tag">Default credentials</span><span class="tag">Kiosk escape</span><span class="tag">Plugin abuse</span>
+              <div><a class="card-link" href="case-studies/touch.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-29<br>Windows</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>Management: Linux</h3>
+              <p>A client-side encrypted bundle leaked the SSO host, an incomplete deserialization patch gave pre-auth RCE, and a sudo wildcard around a backup tool exposed root files.</p>
+              <span class="tag good">user + root</span><span class="tag">Deserialization</span><span class="tag">Credential reuse</span><span class="tag">Sudo wildcard</span>
+              <div><a class="card-link" href="case-studies/management.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-11-29<br>Linux</div>
           </article>
           <article class="card case-card">
             <div>

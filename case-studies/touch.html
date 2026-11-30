@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Touch (Hack The Box, Windows) case study: An unauthenticated device API exposed the default password, dashboard HTML leaked RDP credentials, a kiosk error dialog broke isolation, and a writable service plugin folder delivered SYSTEM.">
+  <title>Touch: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="touch.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../design-system/htb-portfolio/preview.html">Design system</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / Touch</p>
+        <p class="eyebrow">Hack The Box · authorized lab engagement</p>
+        <h1>Touch <span class="glow">/ Windows</span></h1>
+        <p class="lede">An unauthenticated device API exposed the default password, dashboard HTML leaked RDP credentials, a kiosk error dialog broke isolation, and a writable service plugin folder delivered SYSTEM.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/touch-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/touch-poc.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+          <a class="btn btn-secondary" href="../docs/touch-assessment-report.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg>Stakeholder report</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>Credential disclosure</h3><p>A status API returned the serial used as the default portal password; dashboard HTML contained the RDP credentials.</p><span class="tag good">user flag</span></article><article class="card"><h3>Kiosk escape</h3><p>A failed scanner test produced a support link that opened a full browser and a command shell.</p><span class="tag good">sandbox break</span></article><article class="card"><h3>SYSTEM via plugin</h3><p>A writable printer-service plugin directory loaded an attacker-compiled DLL as SYSTEM.</p><span class="tag good">root flag</span></article></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the box fell</h2><p>Every step was re-executed against the assigned lab host; public writeups were used only as hypotheses.</p></div>
+      <ol class="steps"><li class="step"><strong>Recover default credentials</strong><span>Queried the unauthenticated device status endpoint and used the serial as the portal password.</span></li><li class="step"><strong>Read embedded RDP credentials</strong><span>Parsed the dashboard markup to recover the kiosk account password.</span></li><li class="step"><strong>Break kiosk mode</strong><span>Disabled the scanner through the management API, triggered a test scan, and followed the support link into a full browser.</span></li><li class="step"><strong>Launch a shell</strong><span>Opened the browser file handler to reach a command prompt as the kiosk user.</span></li><li class="step"><strong>Abuse the plugin service</strong><span>Placed a compiled plugin in a writable directory monitored by a SYSTEM service and triggered a reload.</span></li></ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Default credentials derived from hardware serial</td><td class="sev high">High</td><td>Remove default passwords and derive authentication from unique secrets.</td></tr><tr><td>Credentials rendered in dashboard HTML</td><td class="sev high">High</td><td>Never expose secrets client-side; rotate exposed credentials.</td></tr><tr><td>Kiosk isolation bypass via error dialog</td><td class="sev medium">High</td><td>Suppress external links in error paths and lock down the browser shell.</td></tr><tr><td>Writable privileged plugin directory</td><td class="sev critical">High</td><td>Restrict write access and verify plugin signatures before loading.</td></tr></tbody></table>
+      <div class="callout"><p>Kiosk and appliance deployments fail when management APIs, embedded credentials, and privileged writable paths are treated as separate concerns.</p></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Touch case study · ktito254</span><span>Authorized lab work only · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>

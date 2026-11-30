@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TwoMillion (Hack The Box, Linux) case study: An invite-code generator opened registration, a broken admin API granted privileges, and VPN command injection gave a shell. Two independent kernel paths then delivered root.">
+  <title>TwoMillion: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="two-million.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../design-system/htb-portfolio/preview.html">Design system</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / TwoMillion</p>
+        <p class="eyebrow">Hack The Box · authorized lab engagement</p>
+        <h1>TwoMillion <span class="glow">/ Linux</span></h1>
+        <p class="lede">An invite-code generator opened registration, a broken admin API granted privileges, and VPN command injection gave a shell. Two independent kernel paths then delivered root.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/two-million-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/two-million-poc.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+          <a class="btn btn-secondary" href="../docs/two-million-assessment-report.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg>Stakeholder report</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>Unauthenticated foothold</h3><p>Reproduced the invite-code generator from client-side JavaScript and registered a new account.</p><span class="tag good">user flag</span></article><article class="card"><h3>Administrative RCE</h3><p>A missing server-side role check unlocked an admin VPN endpoint that interpolated input into a shell command.</p><span class="tag good">remote code execution</span></article><article class="card"><h3>Double root</h3><p>Credential reuse enabled SSH; OverlayFS and glibc loader flaws each provided an independent route to uid 0.</p><span class="tag good">root flag</span></article></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the box fell</h2><p>Every step was re-executed against the assigned lab host; public writeups were used only as hypotheses.</p></div>
+      <ol class="steps"><li class="step"><strong>Derive the invite code</strong><span>Decoded the packed JavaScript, read the ROT13 instructions, generated a code and registered an account.</span></li><li class="step"><strong>Escalate horizontally</strong><span>Called the admin settings update endpoint as an ordinary user and set the account role to administrator.</span></li><li class="step"><strong>Inject into VPN generation</strong><span>Appended a shell command to the username field, commented out the generated suffix, and caught a reverse shell.</span></li><li class="step"><strong>Reuse application credentials</strong><span>Read the web application configuration and reused the stored database password for SSH.</span></li><li class="step"><strong>Escalate twice</strong><span>Verified root through both CVE-2023-0386 and CVE-2023-4911 rather than relying on a single exploit.</span></li></ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Invite logic derivable from client code</td><td class="sev high">High</td><td>Move generation and verification server-side; rate-limit registration.</td></tr><tr><td>Missing authorization on admin settings API</td><td class="sev critical">High</td><td>Enforce role checks on every administrative endpoint.</td></tr><tr><td>Command injection in VPN generation</td><td class="sev critical">High</td><td>Pass arguments as an allow-listed array; never interpolate user input into a shell.</td></tr><tr><td>Secrets in world-readable config</td><td class="sev high">High</td><td>Use a secrets manager and rotate exposed credentials.</td></tr><tr><td>Unpatched kernel and glibc</td><td class="sev critical">High</td><td>Maintain a current patch baseline and monitor for local exploitation.</td></tr></tbody></table>
+      <div class="callout"><p>A single unauthenticated user reached full host control because each layer trusted the previous one instead of enforcing its own checks.</p></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>TwoMillion case study · ktito254</span><span>Authorized lab work only · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>

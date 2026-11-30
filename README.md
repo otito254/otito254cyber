@@ -28,6 +28,18 @@ case-studies/stream.html        Stream case study
 docs/stream-writeup.md          Sanitized technical writeup
 docs/stream-poc.md              Proof of concept (Markdown)
 docs/stream-assessment-report.md  Stakeholder-style report
+case-studies/two-million.html     TwoMillion case study
+docs/two-million-writeup.md       Sanitized technical writeup
+docs/two-million-poc.md           Proof of concept (Markdown)
+docs/two-million-assessment-report.md  Stakeholder-style report
+case-studies/touch.html           Touch case study
+docs/touch-writeup.md             Sanitized technical writeup
+docs/touch-poc.md                 Proof of concept (Markdown)
+docs/touch-assessment-report.md   Stakeholder-style report
+case-studies/management.html      Management case study
+docs/management-writeup.md        Sanitized technical writeup
+docs/management-poc.md            Proof of concept (Markdown)
+docs/management-assessment-report.md  Stakeholder-style report
 case-studies/ctf-try-out-1434.html  CTF arena case study
 docs/ctf-try-out-1434-writeup.md  Sanitized CTF technical writeup
 docs/ctf-try-out-1434-poc.md     CTF proof of concept
