@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CTF Try Out 1434 case study: twenty-six solved scenarios across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn and web, with 23400 points.">
+  <meta name="description" content="CTF Try Out 1434 case study: twenty-seven solved scenarios across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn, reversing and web, with 24350 points.">
   <title>CTF Try Out 1434 case study | ktito254</title>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
@@ -29,8 +29,8 @@
       <div class="wrap">
         <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / CTF Try Out 1434</p>
         <p class="eyebrow">Hack The Box CTF, authorized public arena</p>
-        <h1>CTF Try Out 1434 <span class="glow">/ 26 flags</span></h1>
-        <p class="lede">A solo run through a 38-scenario jeopardy arena. Twenty-six flags across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn and web, reached by reading source, rendering fabrication files, exploiting command injection and scripting service oracles.</p>
+        <h1>CTF Try Out 1434 <span class="glow">/ 27 flags</span></h1>
+        <p class="lede">A solo run through a 38-scenario jeopardy arena. Twenty-seven flags across hardware, crypto, warmup, misc, ICS, coding, forensics, pwn, reversing and web, reached by reading source, rendering fabrication files, exploiting command injection and scripting service oracles.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="../docs/ctf-try-out-1434-writeup.md">Technical writeup</a>
           <a class="btn btn-secondary" href="../docs/ctf-try-out-1434-poc.md">Proof of concept</a>
@@ -45,9 +45,9 @@
           <h2>Scoreboard snapshot</h2>
         </div>
         <div class="grid grid-3">
-          <article class="card"><h3>23400 points</h3><p>Earned from twenty-six accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
-          <article class="card"><h3>Rank 198</h3><p>Position after the twenty-sixth solve, with 12 scenarios still open.</p><span class="tag">jeopardy</span></article>
-          <article class="card"><h3>5 categories</h3><p>Hardware, warmup, crypto, misc and web covered at the easier levels.</p><span class="tag">25 primitives</span></article>
+          <article class="card"><h3>24350 points</h3><p>Earned from twenty-seven accepted flags in the public try-out arena.</p><span class="tag good">solo team</span></article>
+          <article class="card"><h3>Rank 190</h3><p>Position after the twenty-seventh solve, with 11 scenarios still open.</p><span class="tag">jeopardy</span></article>
+          <article class="card"><h3>5 categories</h3><p>Hardware, warmup, crypto, misc and web covered at the easier levels.</p><span class="tag">26 primitives</span></article>
         </div>
       </div>
     </section>
@@ -84,6 +84,7 @@
           <article class="card"><h3>Getting Started</h3><p>Pwn, 975 points. A guided stack layout showed a 32-byte buffer, alignment slot, and target word. Overwriting the target triggered the win function.</p><span class="tag">Buffer overflow</span></article>
           <article class="card"><h3>Void</h3><p>Pwn, 975 points. A blind exploit pivoted to .bss and used ret2dlresolve to call open, read and write without a libc leak.</p><span class="tag">Ret2dlresolve</span></article>
           <article class="card"><h3>Phreaky</h3><p>Forensics, 975 points. Fifteen SMTP messages each carried a password and one slice of a PDF; reassembly and decompression revealed the flag.</p><span class="tag">SMTP forensics</span></article>
+          <article class="card"><h3>LootStash</h3><p>Reversing, 950 points. The flag sat in a pointer table resolved by RELATIVE relocations, recoverable statically without running the binary.</p><span class="tag">Static analysis</span></article>
         </div>
       </div>
     </section>

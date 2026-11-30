@@ -327,6 +327,13 @@ python3 solve.py phreaky.pcap out
 # unzips part1..part15, joins them, inflates PDF streams, prints the flag.
 ```
 
+## 27. LootStash
+
+```bash
+python3 solve.py stash
+# Parses .rela.dyn RELATIVE addends for gear[255] and prints the HTB entry.
+```
+
 ## Verification
 
 All thirteen scenarios were solved against the assigned arena instances and the flags were accepted by the CTF platform.

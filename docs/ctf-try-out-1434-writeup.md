@@ -3,11 +3,11 @@
 **Event:** Hack The Box CTF Try Out 1434, Jeopardy format, public online arena  
 **Team:** xforge, 1 player  
 **Scope:** Authorized CTF arena only  
-**Result at time of writing:** 23400 points, 26 of 38 flags, rank 198
+**Result at time of writing:** 24350 points, 27 of 38 flags, rank 190
 
 ## Overview
 
-This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-six solved scenarios are documented below. Flag values are withheld from public files.
+This event is a permanent practice arena with 38 scenarios across 11 categories. I joined as a solo team and worked the easiest paths first to build score and momentum. All twenty-seven solved scenarios are documented below. Flag values are withheld from public files.
 
 ## 1. Welcome to CTF (Warmup, 725 points)
 
@@ -190,6 +190,14 @@ The capture contained ordinary DNS and HTTP noise plus SMTP traffic on port 25. 
 I reassembled the SMTP streams in TCP sequence order, parsed each MIME message, read the password, and extracted `phreaks_plan.pdf.part1` through `part15`. Joining the parts produced a valid PDF whose FlateDecode streams contained the flag.
 
 **Defensive lesson:** encrypted attachments with passwords in the same message provide little confidentiality, and splitting one file across many emails is a detectable exfiltration pattern.
+
+## 27. LootStash (Reversing, 950 points)
+
+The `stash` binary printed one random item from a table of 255 loot strings. The flag was one of those entries, but the program seeded `rand()` with time and only printed it roughly once in 255 runs.
+
+Disassembly showed the table at vaddr `0x7060` was an array of pointers filled by `R_X86_64_RELATIVE` relocations. A plain file dump showed zeros, so I parsed `.rela.dyn`, collected the 255 addends, dereferenced each into `.rodata`, and printed the entry beginning with `HTB{`.
+
+**Defensive lesson:** do not hide secrets in tables that ship with the client. Relocations or static analysis will reveal them without executing the program.
 
 ## Handling
 
