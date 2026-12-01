@@ -2,6 +2,14 @@
 
 A static, dependency-free portfolio for documenting authorized Hack The Box practice. Built from the `ui-ux-pro-max` design system generated in `design-system/htb-portfolio/`.
 
+## Public presence
+
+- Portfolio site: https://otito254cyber.vercel.app/
+- Portfolio repository: https://github.com/otito254/otito254cyber
+- GitHub profile repo: https://github.com/otito254/otito254
+
+The deployed site and the profile README can lag this repository. `docs/public-presence.md` records what each location holds, the published counters, and the sync steps.
+
 ## Structure
 
 ```
@@ -44,13 +52,16 @@ case-studies/ctf-try-out-1434.html  CTF arena case study
 docs/ctf-try-out-1434-writeup.md  Sanitized CTF technical writeup
 docs/ctf-try-out-1434-poc.md     CTF proof of concept
 docs/ctf-try-out-1434-report.md  CTF engagement report
-marketing/README.md             Social post starter pack and usage rules
-marketing/ctf-try-out-1434-linkedin.md  LinkedIn post for the CTF run
-marketing/layover-linkedin.md   LinkedIn post for Layover
-marketing/layover-facebook.md   Facebook post for Layover
-marketing/layover-x.md          X post for Layover, under 280 chars
-marketing/layover-resume-bullets.md  Resume lines under lab projects
+case-studies/nimbus.html         Nimbus case study
+docs/nimbus-writeup.md           Sanitized technical writeup
+docs/nimbus-poc.py               End-to-end reproduction script
+docs/nimbus-assessment-report.md Stakeholder-style report
+marketing/README.md             Draft index and posting rules (directory is gitignored)
+marketing/layover-*.md          Layover posts and resume lines
+marketing/stream-*.md           Stream posts and resume lines
+marketing/nimbus-*.md           Nimbus drafts, held until the case study publishes
 career/linkedin-profile.md      LinkedIn headline, About draft, skills and keywords
+docs/public-presence.md         Canonical URLs, published status, sync checklist
 DESIGN.md                       Antislop direction and decision log
 design-system/htb-portfolio/   Generated MASTER.md, tokens, preview
 ```
@@ -65,7 +76,7 @@ python3 -m http.server 8000
 
 ## CTF arena track
 
-The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. They record thirty-two solved scenarios: 35825 points, rank 1, 38 of 38 flags. Machine counters do not include CTF flags.
+The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. They record thirty-eight solved scenarios: 35825 points, rank 1, 38 of 38 flags. Machine counters do not include CTF flags.
 
 ## Adding a new box
 

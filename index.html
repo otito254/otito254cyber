@@ -47,8 +47,8 @@
         </div>
         <aside class="status-panel" aria-label="Portfolio status">
           <div class="status-row"><span>operator</span><span>ktito254</span></div>
-          <div class="status-row"><span>machines pwned</span><span>08</span></div>
-          <div class="status-row"><span>flags captured</span><span>16</span></div>
+          <div class="status-row"><span>machines pwned</span><span>09</span></div>
+          <div class="status-row"><span>flags captured</span><span>18</span></div>
           <div class="status-row"><span>current focus</span><span>Data pipeline</span></div>
           <div class="status-row"><span>scope</span><span>lab only</span></div>
         </aside>
@@ -135,6 +135,15 @@
             </div>
             <div class="case-meta">HTB<br>2026-11-27<br>Medium / Linux</div>
           </article>
+          <article class="card case-card">
+            <div>
+              <h3>Nimbus: Hard Linux</h3>
+              <p>A job submitter fetched any URL it was given, and an encoded metadata address slipped past a string filter. Temporary cloud credentials reached one job queue, the worker deserialized YAML unsafely, and a privileged build container escaped to host root.</p>
+              <span class="tag good">user + root</span><span class="tag">SSRF</span><span class="tag">YAML deserialization</span><span class="tag">Container escape</span>
+              <div><a class="card-link" href="case-studies/nimbus.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-12-01<br>Hard / Linux</div>
+          </article>
         </div>
       </div>
     </section>
@@ -218,6 +227,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>ktito254 // offensive security lab portfolio</span>
+      <span><a href="https://github.com/otito254/otito254cyber">site source</a> · <a href="https://github.com/otito254/otito254">github profile</a></span>
       <span>Authorized lab work only · © <span id="year">2026</span></span>
     </div>
   </footer>
