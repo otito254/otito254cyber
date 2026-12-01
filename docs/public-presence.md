@@ -16,11 +16,11 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 09 | 18 | Current. `index.html`, case studies and docs agree. |
-| Deployed site | 08 | 16 | Stale until the next deploy. |
-| Profile README | 08 | 16 | Stale until edited. |
+| This repository | 09 | 18 | Current. |
+| Deployed site | 09 | 18 | Current as of the 1 December 2026 deploy. |
+| Profile README | 09 | 18 | Current. |
 
-The CTF track has the same gap. This repository records 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434, which matches `docs/ctf-try-out-1434-writeup.md`, `docs/ctf-try-out-1434-report.md`, `case-studies/ctf-try-out-1434.html` and `index.html`. The deployed site and the profile README still show 32 of 38, 30,125 points, rank 164.
+All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
 ## Sync checklist
 
@@ -35,6 +35,5 @@ When a new case study lands:
 
 ## Known gaps
 
-- The deployed site and the profile README are one machine behind this repository until they are redeployed and edited.
-- The profile repo is not cloned on this machine; edits to it are made on GitHub.
+- The profile repo is not cloned in this directory; edits to it are made on GitHub or through a throwaway clone in the scratch directory.
 - Nimbus was published while the box may still be active. If the lab page shows it as active rather than retired, consider holding the case study until retirement to stay clear of HTB spoiler rules.
