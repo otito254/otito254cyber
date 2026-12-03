@@ -1,6 +1,6 @@
 # Offensive Security Lab Portfolio
 
-A static, dependency-free portfolio for documenting authorized Hack The Box practice. Built from the `ui-ux-pro-max` design system generated in `design-system/htb-portfolio/`.
+A static, dependency-free portfolio for documenting authorized Hack The Box practice. Styles come from a `ui-ux-pro-max` design system generated locally in `~/Documents/htb-design-system/` and kept out of the repository, so the published site contains only the portfolio.
 
 ## Public presence
 
@@ -67,7 +67,6 @@ marketing/nimbus-*.md           Nimbus drafts, held until the case study publish
 career/linkedin-profile.md      LinkedIn headline, About draft, skills and keywords
 docs/public-presence.md         Canonical URLs, published status, sync checklist
 DESIGN.md                       Antislop direction and decision log
-design-system/htb-portfolio/   Generated MASTER.md, tokens, preview
 ```
 
 ## Preview locally
@@ -90,7 +89,7 @@ The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. 
    python3 /home/scop/.hermes/skills/creative/ui-ux-pro-max/scripts/search.py \
      "cybersecurity portfolio dark technical minimal" --design-system \
      -p "HTB Portfolio" --persist --preview --tokens css \
-     --output-dir /home/scop/Documents/htb-portfolio
+     --output-dir /home/scop/Documents/htb-design-system
    ```
 
    For a page-specific override, add `--page <page-name>`; that file overrides `MASTER.md` for that page.
