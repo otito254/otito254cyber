@@ -1,6 +1,6 @@
 # Offensive Security Lab Portfolio
 
-A static, dependency-free portfolio for documenting authorized Hack The Box practice. Styles come from a `ui-ux-pro-max` design system generated locally in `~/Documents/htb-design-system/` and kept out of the repository, so the published site contains only the portfolio.
+A static, dependency-free portfolio for documenting authorized Hack The Box practice. Colour and type tokens are inlined in `assets/css/styles.css`, so there is no build step and no dependency outside this repository.
 
 ## Public presence
 
@@ -16,7 +16,7 @@ The deployed site and the profile README can lag this repository. `docs/public-p
 index.html                     Landing page
 case-studies/cap.html           Cap case study
 case-studies/doubletake.html    DoubleTake case study
-assets/css/styles.css           Styles consuming design-system tokens
+assets/css/styles.css           Styles and inlined design tokens
 assets/js/main.js               Mobile nav + reduced-motion-aware reveal
 docs/cap-writeup.md             Sanitized technical writeup (credentials redacted)
 docs/cap-poc.py                 End-to-end reproduction script (no hardcoded secrets)

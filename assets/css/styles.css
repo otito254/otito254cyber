@@ -1,5 +1,27 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
-@import url("../../design-system/htb-portfolio/tokens.css");
+
+/* Colour and type tokens, previously imported from the generated design system.
+   Inlined so the site has no build-time dependency outside this repository. */
+:root {
+  --color-primary: #00FF41;
+  --color-on-primary: #0F172A;
+  --color-secondary: #0D0D0D;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #FF3333;
+  --color-on-accent: #000000;
+  --color-background: #000000;
+  --color-foreground: #E0E0E0;
+  --color-card: #0C130E;
+  --color-card-foreground: #E0E0E0;
+  --color-muted: #181818;
+  --color-muted-foreground: #94A3B8;
+  --color-border: #1F1F1F;
+  --color-destructive: #EF4444;
+  --color-on-destructive: #000000;
+  --color-ring: #00FF41;
+  --font-heading: Inter, sans-serif;
+  --font-body: Inter, sans-serif;
+}
 
 :root {
   --space-xs: 4px;
