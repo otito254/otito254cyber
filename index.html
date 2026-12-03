@@ -215,6 +215,27 @@
             <p>Authorized ranges only. No destructive actions, no credential handling outside the lab, no surprises.</p>
           </article>
         </div>
+        <div class="section-head" style="margin-top:2.75rem">
+          <p class="eyebrow">02b / Tooling by phase</p>
+          <h3>What I reach for, and when</h3>
+          <p>The tool follows the phase. Recon tools answer questions about reachability and surface, identity tools answer questions about who trusts whom, and reporting tools exist so a finding survives the engagement that produced it.</p>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Phase</th><th>Tooling</th><th>Why it earns a slot</th></tr></thead>
+          <tbody>
+            <tr><td>Reachability and reconnaissance</td><td>nmap, curl, tshark, OpenVPN</td><td>Prove the tunnel answers and the host is alive before trusting a single scan result.</td></tr>
+            <tr><td>Web and API surface</td><td>ffuf, gobuster, Nikto, curl</td><td>Map routes and vhosts, then re-read the responses by hand rather than trusting a scanner verdict.</td></tr>
+            <tr><td>Identity and Kerberos</td><td>Impacket (getTGT, getST, smbclient, mssqlclient), certipy, bloodyAD</td><td>Every Windows chain so far has been won in the directory: groups, ACLs, delegation and ticket issuance.</td></tr>
+            <tr><td>Certificate services</td><td>certipy, certreq and certutil on the target, bloodyAD for template writes</td><td>AD CS is a second authorization system, and it is usually less reviewed than the first.</td></tr>
+            <tr><td>Windows execution and lateral movement</td><td>evil-winrm-py, PyPSRP with JEA, WinRM, MSSQL xp_cmdshell, PowerShell</td><td>Stay on native protocols where possible, because a native channel rarely looks like a new one.</td></tr>
+            <tr><td>Privilege escalation</td><td>GodPotato for SeImpersonate, Linux capabilities, cron and unit misconfiguration, container boundaries</td><td>Enumerate what is permitted before reaching for an exploit. Most of these boxes are configuration, not memory corruption.</td></tr>
+            <tr><td>Transport and pivoting</td><td>chisel, ligolo-ng, per-port relays, a connect() shim, libfaketime</td><td>When a subnet is not routable, the transport decides which techniques exist. Build the narrowest channel that carries the ports you need.</td></tr>
+            <tr><td>Cloud and containers</td><td>boto3 and the AWS CLI against an emulator, instance metadata, Docker and CodeBuild</td><td>The workload identity is the trust boundary, not the host. Check what the role can do before attacking the OS.</td></tr>
+            <tr><td>Evidence and reporting</td><td>Python PoCs, Markdown writeups, one static case study per box, git</td><td>A chain that cannot be reproduced is a story. The artifact is the finding.</td></tr>
+          </tbody>
+        </table>
+        </div>
       </div>
     </section>
 
@@ -223,11 +244,25 @@
         <div class="section-head">
           <p class="eyebrow">03 / Toolkit</p>
           <h2>Tools &amp; techniques</h2>
+          <p>Ten documented machines across Linux, Windows and a two forest Active Directory estate. The list is what the case studies actually used, not what a course syllabus lists.</p>
         </div>
-        <div class="prose">
-          <span class="tag">Nmap</span><span class="tag">Wireshark / tshark</span><span class="tag">cURL</span>
-          <span class="tag">Paramiko</span><span class="tag">Linux capabilities</span><span class="tag">Nikto / ffuf</span>
-          <span class="tag">OpenVPN</span><span class="tag">Markdown reporting</span><span class="tag">Python PoC</span>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Recon and network</h3>
+            <p><span class="tag">Nmap</span><span class="tag">ffuf</span><span class="tag">gobuster</span><span class="tag">Nikto</span><span class="tag">cURL</span><span class="tag">tshark</span><span class="tag">OpenVPN</span><span class="tag">Paramiko</span></p>
+          </article>
+          <article class="card">
+            <h3>Windows and Active Directory</h3>
+            <p><span class="tag">Impacket</span><span class="tag">certipy</span><span class="tag">bloodyAD</span><span class="tag">evil-winrm-py</span><span class="tag">PyPSRP / JEA</span><span class="tag">PowerShell</span><span class="tag">MSSQL</span><span class="tag">hashcat</span><span class="tag">GodPotato</span></p>
+          </article>
+          <article class="card">
+            <h3>Transport and containers</h3>
+            <p><span class="tag">chisel</span><span class="tag">ligolo-ng</span><span class="tag">port relays</span><span class="tag">connect() shim</span><span class="tag">libfaketime</span><span class="tag">Docker</span><span class="tag">CodeBuild</span></p>
+          </article>
+          <article class="card">
+            <h3>Build and evidence</h3>
+            <p><span class="tag">Python PoCs</span><span class="tag">boto3</span><span class="tag">AWS CLI</span><span class="tag">Bash</span><span class="tag">Markdown reports</span><span class="tag">static case studies</span><span class="tag">git</span></p>
+          </article>
         </div>
       </div>
     </section>

@@ -116,6 +116,8 @@ table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 th, td { text-align: left; padding: .8rem .7rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
 th { color: var(--color-primary); font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
 td { color: var(--color-muted-foreground); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap table { min-width: 42rem; }
 .sev { font-weight: 700; }
 .sev.critical { color: var(--color-accent); }
 .sev.high { color: #ff8c42; }
