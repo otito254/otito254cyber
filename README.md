@@ -60,6 +60,10 @@ case-studies/pingpong.html        PingPong case study
 docs/pingpong-writeup.md          Sanitized technical writeup
 docs/pingpong-poc.py              End-to-end reproduction script
 docs/pingpong-assessment-report.md Stakeholder-style report
+case-studies/bedside.html         Bedside case study
+docs/bedside-writeup.md           Sanitized technical writeup
+docs/bedside-poc.py               End-to-end reproduction script
+docs/bedside-assessment-report.md Stakeholder-style report
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
