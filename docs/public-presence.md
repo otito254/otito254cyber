@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 09 | 18 | Current. |
-| Deployed site | 09 | 18 | Current as of the 1 December 2026 deploy. |
-| Profile README | 09 | 18 | Current. |
+| This repository | 10 | 20 | Current. PingPong added 3 December 2026. |
+| Deployed site | 09 | 18 | Current as of the 1 December 2026 deploy. Redeploy pending. |
+| Profile README | 09 | 18 | Lags the repository. Update on the next sync. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
