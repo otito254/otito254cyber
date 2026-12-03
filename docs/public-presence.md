@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 11 | 22 | Current. Bedside added 3 December 2026. |
-| Deployed site | 11 | 22 | Current after the Bedside deploy. |
-| Profile README | 11 | 22 | Current. Bedside entry added and counters bumped. |
+| This repository | 12 | 24 | Current. Paperwork added 3 December 2026. |
+| Deployed site | 12 | 24 | Current after the Paperwork deploy. |
+| Profile README | 12 | 24 | Current. Paperwork entry added and counters bumped. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
