@@ -68,6 +68,10 @@ case-studies/paperwork.html       Paperwork case study
 docs/paperwork-writeup.md         Sanitized technical writeup
 docs/paperwork-poc.py             End-to-end reproduction script
 docs/paperwork-assessment-report.md Stakeholder-style report
+case-studies/enigma.html          Enigma case study
+docs/enigma-writeup.md            Sanitized technical writeup
+docs/enigma-poc.py                End-to-end reproduction script
+docs/enigma-assessment-report.md  Stakeholder-style report
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
