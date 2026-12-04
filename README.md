@@ -80,6 +80,10 @@ case-studies/unclaimed.html       Unclaimed case study
 docs/unclaimed-writeup.md         Sanitized technical writeup
 docs/unclaimed-poc.py             End-to-end reproduction script
 docs/unclaimed-assessment-report.md Stakeholder-style report
+case-studies/darkzeroreturns.html  DarkZeroReturns case study
+docs/darkzeroreturns-writeup.md    Sanitized technical writeup
+docs/darkzeroreturns-poc.py        End-to-end reproduction script
+docs/darkzeroreturns-assessment-report.md Stakeholder-style report
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines

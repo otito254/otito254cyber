@@ -13,3 +13,7 @@ marketing/
 design-system/
 *.swp
 .*.swp
+
+# PoC run artifacts (lab cookies and captured output)
+.dzcookies
+cmd_out.b64

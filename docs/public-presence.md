@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 15 | 30 | Current. Unclaimed added 4 December 2026. |
-| Deployed site | 15 | 30 | Current after the Unclaimed deploy. |
-| Profile README | 15 | 30 | Current. Unclaimed entry added and counters bumped. |
+| This repository | 16 | 32 | Current. DarkZeroReturns added 4 December 2026. |
+| Deployed site | 15 | 30 | Pending deploy. The site matches the repository once DarkZeroReturns is deployed. |
+| Profile README | 15 | 30 | Pending. The clone carries the DarkZeroReturns entry and 16 / 32; the push is outstanding. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
@@ -37,3 +37,5 @@ When a new case study lands:
 
 - The profile repo is not cloned in this directory; edits to it are made on GitHub or through a throwaway clone in the scratch directory.
 - Nimbus was published while the box may still be active. If the lab page shows it as active rather than retired, consider holding the case study until retirement to stay clear of HTB spoiler rules.
+- DarkZeroReturns retirement could not be confirmed on 4 December 2026 because the machine page requires a logged in session. Its three social drafts are held until retirement; the resume bullets carry no chain detail and are safe to use.
+- The writeup attributes the failed ticket forgery to RC4 being disabled domain wide on the strength of `KDC_ERR_ETYPE_NOSUPP` and the per domain AES salt mismatch. The estate's explicit cipher policy was not read, so treat that sentence as an inference from the failure modes rather than a quoted setting.
