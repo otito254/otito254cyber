@@ -76,6 +76,10 @@ case-studies/connected.html       Connected case study
 docs/connected-writeup.md         Sanitized technical writeup
 docs/connected-poc.py             End-to-end reproduction script
 docs/connected-assessment-report.md Stakeholder-style report
+case-studies/unclaimed.html       Unclaimed case study
+docs/unclaimed-writeup.md         Sanitized technical writeup
+docs/unclaimed-poc.py             End-to-end reproduction script
+docs/unclaimed-assessment-report.md Stakeholder-style report
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
