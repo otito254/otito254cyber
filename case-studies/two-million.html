@@ -19,7 +19,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="two-million.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -48,7 +48,7 @@
     </div></section>
     <section><div class="wrap">
       <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
-      <table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Invite logic derivable from client code</td><td class="sev high">High</td><td>Move generation and verification server-side; rate-limit registration.</td></tr><tr><td>Missing authorization on admin settings API</td><td class="sev critical">High</td><td>Enforce role checks on every administrative endpoint.</td></tr><tr><td>Command injection in VPN generation</td><td class="sev critical">High</td><td>Pass arguments as an allow-listed array; never interpolate user input into a shell.</td></tr><tr><td>Secrets in world-readable config</td><td class="sev high">High</td><td>Use a secrets manager and rotate exposed credentials.</td></tr><tr><td>Unpatched kernel and glibc</td><td class="sev critical">High</td><td>Maintain a current patch baseline and monitor for local exploitation.</td></tr></tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Invite logic derivable from client code</td><td class="sev high">High</td><td>Move generation and verification server-side; rate-limit registration.</td></tr><tr><td>Missing authorization on admin settings API</td><td class="sev critical">High</td><td>Enforce role checks on every administrative endpoint.</td></tr><tr><td>Command injection in VPN generation</td><td class="sev critical">High</td><td>Pass arguments as an allow-listed array; never interpolate user input into a shell.</td></tr><tr><td>Secrets in world-readable config</td><td class="sev high">High</td><td>Use a secrets manager and rotate exposed credentials.</td></tr><tr><td>Unpatched kernel and glibc</td><td class="sev critical">High</td><td>Maintain a current patch baseline and monitor for local exploitation.</td></tr></tbody></table></div>
       <div class="callout"><p>A single unauthenticated user reached full host control because each layer trusted the previous one instead of enforcing its own checks.</p></div>
     </div></section>
   </main>

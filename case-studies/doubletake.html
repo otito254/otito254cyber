@@ -20,7 +20,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="doubletake.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -88,7 +88,7 @@
           <p class="eyebrow">03 / Findings</p>
           <h2>Weaknesses and fixes</h2>
         </div>
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
           <tbody>
             <tr><td>musl/OpenSSH password bypass for locked accounts (CVE-2026-123158)</td><td class="sev critical">Critical</td><td>Patch OpenSSH/musl; lock accounts with <code>!</code> rather than <code>*</code>; prefer key-only auth; restrict password auth for service accounts.</td></tr>
@@ -97,7 +97,7 @@
             <tr><td>Unvalidated absolute workspace path on <code>/deploy</code></td><td class="sev critical">Critical</td><td>Constrain extraction to a fixed workspace and reject absolute or traversal paths.</td></tr>
             <tr><td>Docker decompression helper resolved from container overlay (CVE-2026-41567)</td><td class="sev critical">Critical</td><td>Patch Docker; resolve helpers from a trusted host path; drop <code>CAP_SYS_ADMIN</code>; run rootless; never expose the Docker socket to application input.</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="callout"><p>Defensive lesson: a container boundary is not a security boundary when a privileged daemon can be tricked into executing binaries from inside it. Decompression helpers are code execution.</p></div>
       </div>
     </section>

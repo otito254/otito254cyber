@@ -19,7 +19,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="management.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -48,7 +48,7 @@
     </div></section>
     <section><div class="wrap">
       <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
-      <table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Client-side encryption key shipped to browser</td><td class="sev medium">High</td><td>Treat obfuscation as non-security; keep keys server-side.</td></tr><tr><td>Incomplete deserialization whitelist</td><td class="sev critical">High</td><td>Apply the same validation to every entry point and patch or replace the SSO product.</td></tr><tr><td>Application-local encrypted credentials</td><td class="sev high">High</td><td>Use a managed secrets store with rotation and unique service identities.</td></tr><tr><td>Password reuse across service and OS accounts</td><td class="sev high">High</td><td>Enforce unique credentials and monitor reuse.</td></tr><tr><td>Wildcard sudo rule</td><td class="sev critical">High</td><td>Replace wildcards with explicit command and argument allow-lists.</td></tr></tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Client-side encryption key shipped to browser</td><td class="sev medium">High</td><td>Treat obfuscation as non-security; keep keys server-side.</td></tr><tr><td>Incomplete deserialization whitelist</td><td class="sev critical">High</td><td>Apply the same validation to every entry point and patch or replace the SSO product.</td></tr><tr><td>Application-local encrypted credentials</td><td class="sev high">High</td><td>Use a managed secrets store with rotation and unique service identities.</td></tr><tr><td>Password reuse across service and OS accounts</td><td class="sev high">High</td><td>Enforce unique credentials and monitor reuse.</td></tr><tr><td>Wildcard sudo rule</td><td class="sev critical">High</td><td>Replace wildcards with explicit command and argument allow-lists.</td></tr></tbody></table></div>
       <div class="callout"><p>Each layer assumed the previous one would hold. Defense in breadth failed once the unfiltered deserialization path was found.</p></div>
     </div></section>
   </main>

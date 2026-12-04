@@ -20,7 +20,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="cap.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -88,7 +88,7 @@
           <p class="eyebrow">03 / Findings</p>
           <h2>Weaknesses and fixes</h2>
         </div>
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
           <tbody>
             <tr><td>Unauthenticated capture download with guessable IDs</td><td class="sev high">High</td><td>Authenticate and authorize every object; store captures outside the web root.</td></tr>
@@ -97,7 +97,7 @@
             <tr><td><code>cap_setuid</code> on a Python interpreter</td><td class="sev critical">Critical</td><td>Remove the capability with <code>setcap -r</code> and audit all hosts for excessive capabilities.</td></tr>
             <tr><td>Public <code>/ip</code> and <code>/netstat</code> diagnostics</td><td class="sev medium">Medium</td><td>Remove or protect diagnostic endpoints; expose only sanitized status.</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="callout"><p>Defensive lesson: a vulnerability scanner would not necessarily flag this chain. Capability audits, access-control reviews and protocol enforcement matter more than another CVE feed.</p></div>
       </div>
     </section>

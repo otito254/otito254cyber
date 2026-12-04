@@ -19,7 +19,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="touch.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -48,7 +48,7 @@
     </div></section>
     <section><div class="wrap">
       <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
-      <table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Default credentials derived from hardware serial</td><td class="sev high">High</td><td>Remove default passwords and derive authentication from unique secrets.</td></tr><tr><td>Credentials rendered in dashboard HTML</td><td class="sev high">High</td><td>Never expose secrets client-side; rotate exposed credentials.</td></tr><tr><td>Kiosk isolation bypass via error dialog</td><td class="sev medium">High</td><td>Suppress external links in error paths and lock down the browser shell.</td></tr><tr><td>Writable privileged plugin directory</td><td class="sev critical">High</td><td>Restrict write access and verify plugin signatures before loading.</td></tr></tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Default credentials derived from hardware serial</td><td class="sev high">High</td><td>Remove default passwords and derive authentication from unique secrets.</td></tr><tr><td>Credentials rendered in dashboard HTML</td><td class="sev high">High</td><td>Never expose secrets client-side; rotate exposed credentials.</td></tr><tr><td>Kiosk isolation bypass via error dialog</td><td class="sev medium">High</td><td>Suppress external links in error paths and lock down the browser shell.</td></tr><tr><td>Writable privileged plugin directory</td><td class="sev critical">High</td><td>Restrict write access and verify plugin signatures before loading.</td></tr></tbody></table></div>
       <div class="callout"><p>Kiosk and appliance deployments fail when management APIs, embedded credentials, and privileged writable paths are treated as separate concerns.</p></div>
     </div></section>
   </main>

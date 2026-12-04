@@ -19,7 +19,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="layover.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -76,7 +76,7 @@
     <section>
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
           <tbody>
             <tr><td>Open Wi-Fi with cleartext HTTP login</td><td class="sev high">High</td><td>WPA2/3 and HTTPS-only; rotate leaked credentials.</td></tr>
@@ -85,7 +85,7 @@
             <tr><td>Root CUPS with world-writable socket (CVE-2026-34990)</td><td class="sev critical">Critical</td><td>Patch CUPS; restrict socket; run unprivileged.</td></tr>
             <tr><td>Blanket sudo on the jumpbox</td><td class="sev medium">Medium</td><td>Least-privilege command allowlists.</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="callout"><p>Defensive lesson: a layer-2 weakness (open Wi-Fi) became host root because each subsequent layer trusted credentials or services it should have verified.</p></div>
       </div>
     </section>

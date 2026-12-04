@@ -18,7 +18,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="nimbus.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -74,7 +74,7 @@
           <p class="eyebrow">03 / Findings</p>
           <h2>Weaknesses and fixes</h2>
         </div>
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
           <tbody>
             <tr><td>URL fetch validated by string comparison and file extension</td><td class="sev critical">Critical</td><td>Resolve the address and validate it, reject every encoding, and re-check after redirects.</td></tr>
@@ -84,7 +84,7 @@
             <tr><td>Emulator control plane accepts unauthenticated calls</td><td class="sev critical">Critical</td><td>Require credentials for every service and segment the emulator from workload networks.</td></tr>
             <tr><td>Privileged build container and a PATH based privilege check</td><td class="sev critical">Critical</td><td>Disable privileged mode, drop capabilities, and decide privilege with absolute paths in a non-shell runtime.</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="callout"><p>Defensive lesson: no step needed a memory corruption bug. A string comparison stood in for address validation, a queue was trusted as a data channel while it carried code, and a privilege decision was delegated to a command the environment could redefine.</p></div>
       </div>
     </section>

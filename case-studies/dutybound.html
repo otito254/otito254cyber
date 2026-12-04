@@ -19,7 +19,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="dutybound.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -87,7 +87,7 @@
           <p class="eyebrow">03 / Findings</p>
           <h2>Weaknesses and fixes</h2>
         </div>
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
           <tbody>
             <tr><td>BCBP airline-use field concatenated into SQL</td><td class="sev critical">Critical</td><td>Parameterized queries; validate all parsed fields.</td></tr>
@@ -96,7 +96,7 @@
             <tr><td>X11 display shared with service accounts</td><td class="sev high">High</td><td>Isolate sessions; disable XTEST across trust boundaries.</td></tr>
             <tr><td>Root unit <code>eval</code>s a group-writable CSV</td><td class="sev critical">Critical</td><td>Root-own input files; strict parsing; unprivileged service account.</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="callout"><p>Defensive lesson: the critical flaw was not one bug but a chain of trust boundaries that each assumed the previous layer would protect it.</p></div>
       </div>
     </section>

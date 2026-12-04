@@ -18,7 +18,7 @@
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html">Home</a></li>
-        <li><a href="pingpong.html" aria-current="page">Case studies</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
         <li><a href="../index.html#approach">Approach</a></li>
       </ul>
     </div>
@@ -74,7 +74,7 @@
           <p class="eyebrow">03 / Findings</p>
           <h2>Weaknesses and fixes</h2>
         </div>
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead>
           <tbody>
             <tr><td>Template issuance policy linked to a group, enrollable without approval (ESC13)</td><td class="sev high">High</td><td>Treat issuance policies as privilege grants and restrict enrollment to named principals.</td></tr>
@@ -86,7 +86,7 @@
             <tr><td>Delegation attribute writable by a delegated admin group, impersonation right on the SQL service</td><td class="sev critical">Critical</td><td>Remove write on delegation attributes and avoid impersonation rights for SQL where possible.</td></tr>
             <tr><td>CA managers can rewrite template attributes and enroll with an arbitrary subject and SID</td><td class="sev critical">Critical</td><td>Template write access is CA compromise. Restrict the group and alert on name flag changes.</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="callout"><p>Defensive lesson: no step needed an exploit. A template granted a group link, a group granted self-membership, a scope change granted cross-forest membership, a parser granted file read, a delegation attribute granted SQL privilege, and template write access granted the certificate authority. Each control was permissive in a way that looked harmless on its own.</p></div>
       </div>
     </section>
