@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 13 | 26 | Current. Enigma added 3 December 2026. |
-| Deployed site | 13 | 26 | Current after the Enigma deploy. |
-| Profile README | 13 | 26 | Current. Enigma entry added and counters bumped. |
+| This repository | 14 | 28 | Current. Connected added 3 December 2026. |
+| Deployed site | 14 | 28 | Current after the Connected deploy. |
+| Profile README | 14 | 28 | Current. Connected entry added and counters bumped. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 

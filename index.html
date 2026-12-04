@@ -46,8 +46,8 @@
         </div>
         <aside class="status-panel" aria-label="Portfolio status">
           <div class="status-row"><span>operator</span><span>ktito254</span></div>
-          <div class="status-row"><span>machines pwned</span><span>13</span></div>
-          <div class="status-row"><span>flags captured</span><span>26</span></div>
+          <div class="status-row"><span>machines pwned</span><span>14</span></div>
+          <div class="status-row"><span>flags captured</span><span>28</span></div>
           <div class="status-row"><span>current focus</span><span>Data pipeline</span></div>
           <div class="status-row"><span>scope</span><span>lab only</span></div>
         </aside>
@@ -62,6 +62,15 @@
           <p>Each writeup follows the same structure: scope, reconnaissance, the path to access, proof of compromise, and remediation. Nothing here was tested against a system without authorization.</p>
         </div>
         <div class="grid">
+          <article class="card case-card">
+            <div>
+              <h3>Connected: Linux</h3>
+              <p>A voice appliance exposed its administration interface and ran a FreePBX release with an unauthenticated SQL injection. The injected row became a scheduled job, the job wrote a PHP file into the document root, and the shell landed as the telephony account. Root came from a helper that ran signed hooks as root and passed the trigger name into them unfiltered.</p>
+              <span class="tag good">user + root</span><span class="tag">CVE-2025-57819</span><span class="tag">SQL injection</span><span class="tag">incron</span><span class="tag">Signed hooks</span>
+              <div><a class="card-link" href="case-studies/connected.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-12-03<br>Easy / Linux</div>
+          </article>
           <article class="card case-card">
             <div>
               <h3>Enigma: Linux</h3>
@@ -259,6 +268,7 @@
             <tr><td>Transport and pivoting</td><td>chisel, ligolo-ng, per-port relays, a connect() shim, libfaketime</td><td>When a subnet is not routable, the transport decides which techniques exist. Build the narrowest channel that carries the ports you need.</td></tr>
             <tr><td>Print and Unix IPC</td><td>LPD (RFC 1179), PJL / JetDirect, Unix domain sockets, SCM_RIGHTS</td><td>Print stacks are unauthenticated by design and run as a service account with file access, which makes them a reliable path from network to host.</td></tr>
             <tr><td>File sharing and RPC</td><td>rpcbind and mountd, NFSv3, a userspace ONC RPC client with AUTH_UNIX, IMAP and IMAPS</td><td>An export table is a permissions list written in the open. Read it even when you cannot mount it, because a share that holds credentials is a finding on its own.</td></tr>
+            <tr><td>PBX and signed automation</td><td>FreePBX and Asterisk, fwconsole, incron triggers, GPG-signed module hooks, sysadmin_manager</td><td>Appliances run privileged automation on purpose. When a helper verifies an artifact and then interpolates an identifier into a command, signature checks protect the code and nothing protects the input.</td></tr>
             <tr><td>Cloud and containers</td><td>boto3 and the AWS CLI against an emulator, instance metadata, Docker and CodeBuild</td><td>The workload identity is the trust boundary, not the host. Check what the role can do before attacking the OS.</td></tr>
             <tr><td>Evidence and reporting</td><td>Python PoCs, Markdown writeups, one static case study per box, git</td><td>A chain that cannot be reproduced is a story. The artifact is the finding.</td></tr>
           </tbody>
@@ -272,7 +282,7 @@
         <div class="section-head">
           <p class="eyebrow">03 / Toolkit</p>
           <h2>Tools &amp; techniques</h2>
-          <p>Thirteen documented machines across Linux, Windows and a two forest Active Directory estate. The list is what the case studies actually used, not what a course syllabus lists.</p>
+          <p>Fourteen documented machines across Linux, Windows and a two forest Active Directory estate. The list is what the case studies actually used, not what a course syllabus lists.</p>
         </div>
         <div class="grid grid-2">
           <article class="card">
@@ -294,6 +304,10 @@
           <article class="card">
             <h3>File sharing and RPC</h3>
             <p><span class="tag">NFSv3</span><span class="tag">rpcbind / mountd</span><span class="tag">ONC RPC / XDR</span><span class="tag">AUTH_UNIX</span><span class="tag">IMAP / IMAPS</span><span class="tag">OliveTin API</span></p>
+          </article>
+          <article class="card">
+            <h3>PBX and signed automation</h3>
+            <p><span class="tag">FreePBX / Asterisk</span><span class="tag">CVE-2025-57819</span><span class="tag">incron triggers</span><span class="tag">GPG-signed hooks</span><span class="tag">fwconsole</span></p>
           </article>
           <article class="card">
             <h3>Build and evidence</h3>
