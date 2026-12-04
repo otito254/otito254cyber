@@ -17,8 +17,8 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 | Source | Machines | Flags | State |
 |---|---|---|---|
 | This repository | 16 | 32 | Current. DarkZeroReturns added 4 December 2026. |
-| Deployed site | 15 | 30 | Pending deploy. The site matches the repository once DarkZeroReturns is deployed. |
-| Profile README | 15 | 30 | Pending. The clone carries the DarkZeroReturns entry and 16 / 32; the push is outstanding. |
+| Deployed site | 16 | 32 | Current. DarkZeroReturns deployed 4 December 2026; the case study and all three documents return 200. |
+| Profile README | 16 | 32 | Current. DarkZeroReturns entry and counters pushed 4 December 2026 (profile repo at 2ecbb4e); confirmed by reading the raw file back. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
