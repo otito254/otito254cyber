@@ -46,8 +46,8 @@
         </div>
         <aside class="status-panel" aria-label="Portfolio status">
           <div class="status-row"><span>operator</span><span>ktito254</span></div>
-          <div class="status-row"><span>machines pwned</span><span>16</span></div>
-          <div class="status-row"><span>flags captured</span><span>32</span></div>
+          <div class="status-row"><span>machines pwned</span><span>17</span></div>
+          <div class="status-row"><span>flags captured</span><span>34</span></div>
           <div class="status-row"><span>current focus</span><span>Data pipeline</span></div>
           <div class="status-row"><span>scope</span><span>lab only</span></div>
         </aside>
@@ -62,6 +62,15 @@
           <p>Each writeup follows the same structure: scope, reconnaissance, the path to access, proof of compromise, and remediation. Nothing here was tested against a system without authorization.</p>
         </div>
         <div class="grid">
+          <article class="card case-card">
+            <div>
+              <h3>Spindle: Easy Linux</h3>
+              <p>The flow builder shipped with auto login enabled, so an unauthenticated request received a superuser token and a custom component turned it into a shell in the application container. The container's environment held the key its model calls use, which reached the host's model proxy. That proxy compiles caller supplied code behind a source name blacklist, and rebuilding the blocked names plus rewriting a generator's bytecode recovered the interpreter's import machinery and ran commands as the proxy account. Root came from a root-owned model loader that reloads the manifest from a directory the inference account owns, so a compiled library named as a custom operation was opened by the root process.</p>
+              <span class="tag good">user + root</span><span class="tag">LLM platforms</span><span class="tag">Sandbox escape</span><span class="tag">Container boundary</span><span class="tag">Model supply chain</span>
+              <div><a class="card-link" href="case-studies/spindle.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-12-06<br>Easy / Linux</div>
+          </article>
           <article class="card case-card">
             <div>
               <h3>DarkZeroReturns: Hard Windows</h3>
@@ -289,6 +298,7 @@
             <tr><td>PBX and signed automation</td><td>FreePBX and Asterisk, fwconsole, incron triggers, GPG-signed module hooks, sysadmin_manager</td><td>Appliances run privileged automation on purpose. When a helper verifies an artifact and then interpolates an identifier into a command, signature checks protect the code and nothing protects the input.</td></tr>
             <tr><td>Cloud and containers</td><td>boto3 and the AWS CLI against an emulator, instance metadata, Docker and CodeBuild</td><td>The workload identity is the trust boundary, not the host. Check what the role can do before attacking the OS.</td></tr>
             <tr><td>AI surfaces and database trust</td><td>Prompt and endpoint analysis, prompt injection testing, MSSQL (xp_cmdshell, sp_configure), SQL Agent proxies, nxc winrm, robocopy /B</td><td>A language model with a database connection is a query console with a guardrail in front of it. Test the guardrail against the action it protects, then follow the database's own credentials to whoever they name.</td></tr>
+            <tr><td>LLM platforms and model pipelines</td><td>Langflow flow authoring and component code, the LiteLLM proxy and its guardrail tester, ONNX Runtime custom operations, systemd path units, gcc</td><td>An application that runs the code you author, a proxy that compiles the code you send, and a loader that opens the library your manifest names: three boundaries in three different processes, and each one fails in its own way.</td></tr>
             <tr><td>Evidence and reporting</td><td>Python PoCs, Markdown writeups, one static case study per box, git</td><td>A chain that cannot be reproduced is a story. The artifact is the finding.</td></tr>
           </tbody>
         </table>
@@ -301,7 +311,7 @@
         <div class="section-head">
           <p class="eyebrow">03 / Toolkit</p>
           <h2>Tools &amp; techniques</h2>
-          <p>Sixteen documented machines across Linux, Windows and a two forest Active Directory estate. The list is what the case studies actually used, not what a course syllabus lists.</p>
+          <p>Seventeen documented machines across Linux, Windows and a two forest Active Directory estate. The list is what the case studies actually used, not what a course syllabus lists.</p>
         </div>
         <div class="grid grid-2">
           <article class="card">
@@ -331,6 +341,10 @@
           <article class="card">
             <h3>AI surfaces and MSSQL</h3>
             <p><span class="tag">Prompt injection</span><span class="tag">LLM endpoint analysis</span><span class="tag">MSSQL</span><span class="tag">xp_cmdshell</span><span class="tag">SQL Agent proxies</span><span class="tag">EXECUTE AS</span><span class="tag">nxc winrm</span><span class="tag">robocopy /B</span></p>
+          </article>
+          <article class="card">
+            <h3>LLM platforms and model pipelines</h3>
+            <p><span class="tag">Langflow</span><span class="tag">LiteLLM</span><span class="tag">CVE-2026-40217</span><span class="tag">Bytecode rewriting</span><span class="tag">ONNX Runtime</span><span class="tag">Custom operations</span><span class="tag">systemd path units</span><span class="tag">gcc</span></p>
           </article>
           <article class="card">
             <h3>CI pipelines and Kerberos trusts</h3>

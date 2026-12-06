@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 16 | 32 | Current. DarkZeroReturns added 4 December 2026. |
-| Deployed site | 16 | 32 | Current. DarkZeroReturns deployed 4 December 2026; the case study and all three documents return 200. |
-| Profile README | 16 | 32 | Current. DarkZeroReturns entry and counters pushed 4 December 2026 (profile repo at 2ecbb4e); confirmed by reading the raw file back. |
+| This repository | 17 | 34 | Current. Spindle added 6 December 2026. |
+| Deployed site | 17 | 34 | Pending verification. Spindle pushed 6 December 2026; confirm the case study and all three documents return 200 before quoting the counters anywhere public. |
+| Profile README | 17 | 34 | Pending. Spindle entry and counters to be pushed to `otito254/otito254` and confirmed by reading the raw file back. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
@@ -36,6 +36,7 @@ When a new case study lands:
 ## Known gaps
 
 - The profile repo is not cloned in this directory; edits to it are made on GitHub or through a throwaway clone in the scratch directory.
+- Spindle retirement could not be confirmed on 6 December 2026 because the machine page requires a logged in session. The case study carries no flag values and no credentials, so the content itself is safe to publish.
 - Nimbus was published while the box may still be active. If the lab page shows it as active rather than retired, consider holding the case study until retirement to stay clear of HTB spoiler rules.
 - DarkZeroReturns retirement could not be confirmed on 4 December 2026 because the machine page requires a logged in session. Its three social drafts are held until retirement; the resume bullets carry no chain detail and are safe to use.
 - The writeup attributes the failed ticket forgery to RC4 being disabled domain wide on the strength of `KDC_ERR_ETYPE_NOSUPP` and the per domain AES salt mismatch. The estate's explicit cipher policy was not read, so treat that sentence as an inference from the failure modes rather than a quoted setting.

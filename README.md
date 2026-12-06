@@ -84,6 +84,10 @@ case-studies/darkzeroreturns.html  DarkZeroReturns case study
 docs/darkzeroreturns-writeup.md    Sanitized technical writeup
 docs/darkzeroreturns-poc.py        End-to-end reproduction script
 docs/darkzeroreturns-assessment-report.md Stakeholder-style report
+case-studies/spindle.html         Spindle case study
+docs/spindle-writeup.md           Sanitized technical writeup
+docs/spindle-poc.py               End-to-end reproduction script
+docs/spindle-assessment-report.md Stakeholder-style report
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
