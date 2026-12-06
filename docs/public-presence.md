@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 18 | 36 | Current. Autopilot added 6 December 2026. |
-| Deployed site | 17 | 34 | Behind. The Autopilot case study is committed locally; the deployment that would make the status panel read 18 and 36 has not been pushed. |
-| Profile README | 17 | 34 | Behind. The Autopilot entry and the 18/36 counters are not pushed yet; the last confirmed push was 74076f1. |
+| This repository | 18 | 36 | Current. Autopilot added 6 December 2026 (site repo at dfd2864). |
+| Deployed site | 18 | 36 | Current. Autopilot deployed 6 December 2026; the case study and all three documents return 200 and the status panel reads 18 machines and 36 flags. |
+| Profile README | 18 | 36 | Current. Autopilot entry and counters pushed 6 December 2026 (profile repo at 0aaa3b8); confirmed by reading the raw file back. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
