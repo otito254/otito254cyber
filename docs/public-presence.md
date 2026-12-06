@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 17 | 34 | Current. Spindle added 6 December 2026. |
-| Deployed site | 17 | 34 | Current. Spindle deployed 6 December 2026; the case study, the writeup, the PoC and the report all return 200, and the status panel reads 17 machines and 34 flags. |
-| Profile README | 17 | 34 | Current. Spindle entry and counters pushed 6 December 2026 (profile repo at 74076f1); confirmed by reading the raw file back. |
+| This repository | 18 | 36 | Current. Autopilot added 6 December 2026. |
+| Deployed site | 17 | 34 | Behind. The Autopilot case study is committed locally; the deployment that would make the status panel read 18 and 36 has not been pushed. |
+| Profile README | 17 | 34 | Behind. The Autopilot entry and the 18/36 counters are not pushed yet; the last confirmed push was 74076f1. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 

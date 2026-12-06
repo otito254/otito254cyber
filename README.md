@@ -88,6 +88,10 @@ case-studies/spindle.html         Spindle case study
 docs/spindle-writeup.md           Sanitized technical writeup
 docs/spindle-poc.py               End-to-end reproduction script
 docs/spindle-assessment-report.md Stakeholder-style report
+case-studies/autopilot.html       Autopilot case study
+docs/autopilot-writeup.md         Sanitized technical writeup
+docs/autopilot-poc.py             End-to-end reproduction script
+docs/autopilot-assessment-report.md Stakeholder-style report
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
