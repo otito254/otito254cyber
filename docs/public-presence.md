@@ -16,10 +16,10 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 19 | 38 | Current. Scaffold added 7 December 2026, pushed as 0a9cc79. |
+| This repository | 19 | 38 | Current. Scaffold added 7 December 2026, pushed as 0a9cc79; Akerva added the same day, pushed as 40c1106. |
 | Deployed site | 19 | 38 | Current. Scaffold deployed 7 December 2026: `case-studies/scaffold.html` and the three documents return 200 at 14100, 13507, 22839 and 9971 bytes, and the status panel reads 19 machines and 38 flags. |
-| Profile README | 19 | 38 | Current. Scaffold entry and counters pushed 7 December 2026 (profile repo at 2eeff89); confirmed by reading the raw file back from `main`. |
-| Fortress track, status panel and profile README | n/a | 8 / 8 | Current. Akerva added 7 December 2026 as its own track: a Fortress is not a machine and its eight flags are not user/root pairs, so the machine and machine-flag counters do not move. |
+| Profile README | 19 | 38 | Current. Scaffold entry and counters pushed 7 December 2026 (profile repo at 2eeff89); Akerva entry pushed as 52c3f58. Both confirmed by reading the raw file back from `main`. |
+| Fortress track, status panel and profile README | n/a | 8 / 8 | Current. Akerva added 7 December 2026 as its own track: a Fortress is not a machine and its eight flags are not user/root pairs, so the machine and machine-flag counters do not move. The deployed case study and all seven documents return 200 at their local byte sizes (14873, 7034, 20496, 3394, 3944, 13461, 23955, 16480), the status panel carries the fortress row, the current-focus row reads Fortress chains, and the raw profile README shows the fortress row and the entry. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
