@@ -46,9 +46,9 @@
         </div>
         <aside class="status-panel" aria-label="Portfolio status">
           <div class="status-row"><span>operator</span><span>ktito254</span></div>
-          <div class="status-row"><span>machines pwned</span><span>18</span></div>
-          <div class="status-row"><span>flags captured</span><span>36</span></div>
-          <div class="status-row"><span>current focus</span><span>Data pipeline</span></div>
+          <div class="status-row"><span>machines pwned</span><span>19</span></div>
+          <div class="status-row"><span>flags captured</span><span>38</span></div>
+          <div class="status-row"><span>current focus</span><span>Deployment pipelines</span></div>
           <div class="status-row"><span>scope</span><span>lab only</span></div>
         </aside>
       </div>
@@ -62,6 +62,15 @@
           <p>Each writeup follows the same structure: scope, reconnaissance, the path to access, proof of compromise, and remediation. Nothing here was tested against a system without authorization.</p>
         </div>
         <div class="grid">
+          <article class="card case-card">
+            <div>
+              <h3>Scaffold: Medium Windows</h3>
+              <p>The deployment monitor stores an XML settings document from an unauthenticated caller and parses it with a live resolver, so a settings row became a file read on a domain controller as the monitoring account. The file it read was the deployment share's own control configuration, which keeps a live password in plaintext beside a decoy one character away and reuses it on a helpdesk account. A write right scoped to a single group attribute then switched a self-membership ACE on and a quarantine deny right off, which produced a shell over DCOM. The share's code-signing bundles cracked, an ESC1 template minted a packaging certificate from a machine account, and a forged installer was uploaded, approved and installed by the deployment service as SYSTEM.</p>
+              <span class="tag good">user + root</span><span class="tag">XML external entities</span><span class="tag">Attribute level ACLs</span><span class="tag">ADCS ESC1</span><span class="tag">Signed package supply chain</span>
+              <div><a class="card-link" href="case-studies/scaffold.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB<br>2026-12-07<br>Medium / Windows</div>
+          </article>
           <article class="card case-card">
             <div>
               <h3>Autopilot: Insane Windows</h3>
@@ -321,7 +330,7 @@
         <div class="section-head">
           <p class="eyebrow">03 / Toolkit</p>
           <h2>Tools &amp; techniques</h2>
-          <p>Eighteen documented machines across Linux, Windows, mail appliances and Active Directory estates. The list is what the case studies actually used, not what a course syllabus lists.</p>
+          <p>Nineteen documented machines across Linux, Windows, mail appliances and Active Directory estates. The list is what the case studies actually used, not what a course syllabus lists.</p>
         </div>
         <div class="grid grid-2">
           <article class="card">
@@ -363,6 +372,10 @@
           <article class="card">
             <h3>CI pipelines and Kerberos trusts</h3>
             <p><span class="tag">Gitea Actions</span><span class="tag">Fork workflows</span><span class="tag">Host-mode runners</span><span class="tag">Keytabs</span><span class="tag">ksu</span><span class="tag">ticketer / getST</span><span class="tag">SID filtering</span><span class="tag">Backup intent reads</span></p>
+          </article>
+          <article class="card">
+            <h3>Deployment pipelines and signed packages</h3>
+            <p><span class="tag">MDT Monitor</span><span class="tag">OData settings rows</span><span class="tag">XML external entities</span><span class="tag">groupType ACL abuse</span><span class="tag">ADCS ESC1</span><span class="tag">PKINIT</span><span class="tag">msitools / msibuild</span><span class="tag">osslsigncode</span><span class="tag">DCOM MMC20</span></p>
           </article>
           <article class="card">
             <h3>Build and evidence</h3>
