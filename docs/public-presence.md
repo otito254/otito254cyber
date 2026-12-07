@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 19 | 38 | Current. Scaffold added 7 December 2026 (site repo at 42feff8). |
-| Deployed site | 18 | 36 | Behind. The Scaffold commit is local only: this machine has no stored credential for the site remote (no helper configured, no token in the environment), so the push is made by the operator. Until it lands, the live status panel still reads 18 machines and 36 flags. |
-| Profile README | 18 | 36 | Behind. The draft entry for Scaffold is staged in the scratch clone of the profile repo (`~/.hermes/cache/scratch/profile-repo`) and is pushed by the operator. |
+| This repository | 19 | 38 | Current. Scaffold added 7 December 2026, pushed as 0a9cc79. |
+| Deployed site | 19 | 38 | Current. Scaffold deployed 7 December 2026: `case-studies/scaffold.html` and the three documents return 200 at 14100, 13507, 22839 and 9971 bytes, and the status panel reads 19 machines and 38 flags. |
+| Profile README | 19 | 38 | Current. Scaffold entry and counters pushed 7 December 2026 (profile repo at 2eeff89); confirmed by reading the raw file back from `main`. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
@@ -33,12 +33,12 @@ When a new case study lands:
 5. Redeploy so the site matches the repository.
 6. Point the marketing draft at the case study URL rather than the site root, then check any counters quoted in the post against the live page.
 
-Steps 5 and 6 assume the operator's credential is available. On this machine the site remote has none, so the sequence that follows a new case study is: commit locally, hand the operator the push command for the site repo and for the profile clone, then re-read the live page and the raw profile README before recording the deployment.
+Steps 5 and 6 assume a working credential. This machine now pushes over SSH: the key at `~/.ssh/id_ed25519` is registered on the `otito254` account, so the site repository is pushed with `git push git@github.com:otito254/otito254cyber.git main` and the profile clone with `git push git@github.com:otito254/otito254.git HEAD`. No token is stored: `~/.git-credentials` is empty and the credential helper is inert without it. After the site push lands, wait for the Vercel build, then re-read the live status panel and the raw profile README before recording the deployment.
 
 ## Known gaps
 
 - The profile repo is not cloned in this directory; edits to it are made on GitHub or through a throwaway clone in the scratch directory.
-- The site repository cannot be pushed from this machine. Repository commits for Spindle, Autopilot and Scaffold were made locally and published by the operator, so the commit recorded here is ahead of `origin` until that push happens.
+- HTTPS token authentication was attempted for the Scaffold publication and abandoned: the password prompt rejects account passwords, a fine-grained token requires its owner's username, and a value copied from a masked display stores `***` rather than a token. Pushes are made over SSH instead, which sidesteps all three.
 - Spindle retirement could not be confirmed on 6 December 2026 because the machine page requires a logged in session. The case study carries no flag values and no credentials, so the content itself is safe to publish.
 - Nimbus was published while the box may still be active. If the lab page shows it as active rather than retired, consider holding the case study until retirement to stay clear of HTB spoiler rules.
 - DarkZeroReturns retirement could not be confirmed on 4 December 2026 because the machine page requires a logged in session. Its three social drafts are held until retirement; the resume bullets carry no chain detail and are safe to use.
