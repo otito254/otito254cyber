@@ -16,9 +16,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 
 | Source | Machines | Flags | State |
 |---|---|---|---|
-| This repository | 18 | 36 | Current. Autopilot added 6 December 2026 (site repo at dfd2864). |
-| Deployed site | 18 | 36 | Current. Autopilot deployed 6 December 2026; the case study and all three documents return 200 and the status panel reads 18 machines and 36 flags. |
-| Profile README | 18 | 36 | Current. Autopilot entry and counters pushed 6 December 2026 (profile repo at 0aaa3b8); confirmed by reading the raw file back. |
+| This repository | 19 | 38 | Current. Scaffold added 7 December 2026 (site repo at 42feff8). |
+| Deployed site | 18 | 36 | Behind. The Scaffold commit is local only: this machine has no stored credential for the site remote (no helper configured, no token in the environment), so the push is made by the operator. Until it lands, the live status panel still reads 18 machines and 36 flags. |
+| Profile README | 18 | 36 | Behind. The draft entry for Scaffold is staged in the scratch clone of the profile repo (`~/.hermes/cache/scratch/profile-repo`) and is pushed by the operator. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
 
@@ -33,10 +33,14 @@ When a new case study lands:
 5. Redeploy so the site matches the repository.
 6. Point the marketing draft at the case study URL rather than the site root, then check any counters quoted in the post against the live page.
 
+Steps 5 and 6 assume the operator's credential is available. On this machine the site remote has none, so the sequence that follows a new case study is: commit locally, hand the operator the push command for the site repo and for the profile clone, then re-read the live page and the raw profile README before recording the deployment.
+
 ## Known gaps
 
 - The profile repo is not cloned in this directory; edits to it are made on GitHub or through a throwaway clone in the scratch directory.
+- The site repository cannot be pushed from this machine. Repository commits for Spindle, Autopilot and Scaffold were made locally and published by the operator, so the commit recorded here is ahead of `origin` until that push happens.
 - Spindle retirement could not be confirmed on 6 December 2026 because the machine page requires a logged in session. The case study carries no flag values and no credentials, so the content itself is safe to publish.
 - Nimbus was published while the box may still be active. If the lab page shows it as active rather than retired, consider holding the case study until retirement to stay clear of HTB spoiler rules.
 - DarkZeroReturns retirement could not be confirmed on 4 December 2026 because the machine page requires a logged in session. Its three social drafts are held until retirement; the resume bullets carry no chain detail and are safe to use.
 - The writeup attributes the failed ticket forgery to RC4 being disabled domain wide on the strength of `KDC_ERR_ETYPE_NOSUPP` and the per domain AES salt mismatch. The estate's explicit cipher policy was not read, so treat that sentence as an inference from the failure modes rather than a quoted setting.
+- Scaffold ran across two instances of the same host image: the first was retired mid-assessment, and the chain was re-run from the unauthenticated entry point on the second. The case study records the second run. The version comparison in the deployment service is the one gate that behaved identically on both, which is why the writeup states it as a property of the pipeline rather than of one host.
