@@ -48,7 +48,8 @@
           <div class="status-row"><span>operator</span><span>ktito254</span></div>
           <div class="status-row"><span>machines pwned</span><span>19</span></div>
           <div class="status-row"><span>flags captured</span><span>38</span></div>
-          <div class="status-row"><span>current focus</span><span>Deployment pipelines</span></div>
+          <div class="status-row"><span>fortress flags</span><span>8 / 8</span></div>
+          <div class="status-row"><span>current focus</span><span>Fortress chains</span></div>
           <div class="status-row"><span>scope</span><span>lab only</span></div>
         </aside>
       </div>
@@ -62,6 +63,15 @@
           <p>Each writeup follows the same structure: scope, reconnaissance, the path to access, proof of compromise, and remediation. Nothing here was tested against a system without authorization.</p>
         </div>
         <div class="grid">
+          <article class="card case-card">
+            <div>
+              <h3>Akerva: Fortress, eight flags</h3>
+              <p>A flag sat in an HTML comment, and that set the tone for the whole host: secrets were being treated as though nobody reads delivered bytes. SNMP answered on the default community and returned the process table with a flag in a command line. A script that refused a GET returned its own source to a POST, and the source documented a backup job that zipped the web root into an archive named after a UTC timestamp, downloadable even though the directory listing was refused. That archive held the application source with the account password as a plaintext hash argument. With the account, an unvalidated file-read endpoint returned anything readable, and the Werkzeug debug console on port 5000 accepted a PIN rebuilt from machine values the application itself disclosed. Root came from sudo 1.8.21p2 and CVE-2019-18634, and the last secret was base64 followed by a Vigenere cipher.</p>
+              <span class="tag good">8 / 8 flags</span><span class="tag">SNMP default community</span><span class="tag">HTTP verb tampering</span><span class="tag">Predictable backups</span><span class="tag">Werkzeug console</span><span class="tag">sudo CVE-2019-18634</span>
+              <div><a class="card-link" href="case-studies/akerva.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB Fortress<br>2026-12-07<br>eight flags</div>
+          </article>
           <article class="card case-card">
             <div>
               <h3>Scaffold: Medium Windows</h3>
@@ -318,6 +328,7 @@
             <tr><td>AI surfaces and database trust</td><td>Prompt and endpoint analysis, prompt injection testing, MSSQL (xp_cmdshell, sp_configure), SQL Agent proxies, nxc winrm, robocopy /B</td><td>A language model with a database connection is a query console with a guardrail in front of it. Test the guardrail against the action it protects, then follow the database's own credentials to whoever they name.</td></tr>
             <tr><td>LLM platforms and model pipelines</td><td>Langflow flow authoring and component code, the LiteLLM proxy and its guardrail tester, ONNX Runtime custom operations, systemd path units, gcc</td><td>An application that runs the code you author, a proxy that compiles the code you send, and a loader that opens the library your manifest names: three boundaries in three different processes, and each one fails in its own way.</td></tr>
             <tr><td>Mail appliances and directory estates</td><td>grommunio Web and Files, Seafile backend registration, Redis reached over gopher, Postfix configuration commits, chisel reverse SOCKS, LDAPS, impacket SMB and LDAP clients</td><td>An appliance is three services in one host: a web application that dials what a user configures, a mail server that applies settings as root, and a network position that reaches the directory.</td></tr>
+            <tr><td>Network management and application debug</td><td>SNMPv2c walks (snmpbulkwalk, snmpget), the Werkzeug debug console, application source recovered from a backup, static C exploitation, base64 and Vigenere decoding</td><td>A default SNMP community is a configuration inventory that answers without credentials, and an application debug console is remote code execution with a speed bump in front of it. Read the delivered bytes and the service banners before assuming a host is hardened.</td></tr>
             <tr><td>Evidence and reporting</td><td>Python PoCs, Markdown writeups, one static case study per box, git</td><td>A chain that cannot be reproduced is a story. The artifact is the finding.</td></tr>
           </tbody>
         </table>
@@ -330,12 +341,12 @@
         <div class="section-head">
           <p class="eyebrow">03 / Toolkit</p>
           <h2>Tools &amp; techniques</h2>
-          <p>Nineteen documented machines across Linux, Windows, mail appliances and Active Directory estates. The list is what the case studies actually used, not what a course syllabus lists.</p>
+          <p>Nineteen documented machines across Linux, Windows, mail appliances and Active Directory estates, plus an eight-flag Hack The Box Fortress tracked separately. The list is what the case studies actually used, not what a course syllabus lists.</p>
         </div>
         <div class="grid grid-2">
           <article class="card">
             <h3>Recon and network</h3>
-            <p><span class="tag">Nmap</span><span class="tag">ffuf</span><span class="tag">gobuster</span><span class="tag">Nikto</span><span class="tag">cURL</span><span class="tag">tshark</span><span class="tag">OpenVPN</span><span class="tag">Paramiko</span></p>
+            <p><span class="tag">Nmap</span><span class="tag">ffuf</span><span class="tag">gobuster</span><span class="tag">Nikto</span><span class="tag">cURL</span><span class="tag">tshark</span><span class="tag">snmpbulkwalk / snmpget</span><span class="tag">OpenVPN</span><span class="tag">Paramiko</span></p>
           </article>
           <article class="card">
             <h3>Windows and Active Directory</h3>
@@ -376,6 +387,10 @@
           <article class="card">
             <h3>Deployment pipelines and signed packages</h3>
             <p><span class="tag">MDT Monitor</span><span class="tag">OData settings rows</span><span class="tag">XML external entities</span><span class="tag">groupType ACL abuse</span><span class="tag">ADCS ESC1</span><span class="tag">PKINIT</span><span class="tag">msitools / msibuild</span><span class="tag">osslsigncode</span><span class="tag">DCOM MMC20</span></p>
+          </article>
+          <article class="card">
+            <h3>Network management and application debug</h3>
+            <p><span class="tag">SNMPv2c walks</span><span class="tag">Process table via SNMP</span><span class="tag">HTTP verb tampering</span><span class="tag">Predictable backups</span><span class="tag">Flask LFI</span><span class="tag">Werkzeug console PIN</span><span class="tag">CVE-2019-18634</span><span class="tag">Static gcc builds</span><span class="tag">base64 / Vigenere decoding</span></p>
           </article>
           <article class="card">
             <h3>Build and evidence</h3>

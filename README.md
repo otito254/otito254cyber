@@ -96,6 +96,14 @@ case-studies/scaffold.html        Scaffold case study
 docs/scaffold-writeup.md          Sanitized technical writeup
 docs/scaffold-poc.py              End-to-end reproduction script
 docs/scaffold-assessment-report.md Stakeholder-style report
+case-studies/akerva.html          Akerva Fortress case study (separate track, eight flags)
+docs/akerva-writeup.md            Sanitized public writeup
+docs/akerva-poc.py                Full-chain reproduction script (password derived at runtime)
+docs/akerva-sudo-exploit.c        Static CVE-2019-18634 proof of concept
+docs/akerva-console.py            Werkzeug debug console driver
+docs/akerva-assessment-report.md  Stakeholder-style report
+docs/akerva-technical-report.md   Technical assessment report with OWASP, ATT&CK and CIS mappings
+docs/akerva-runbook.md            Reproduction runbook and troubleshooting index
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
@@ -116,6 +124,10 @@ python3 -m http.server 8000
 ## CTF arena track
 
 The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. They record thirty-eight solved scenarios: 35825 points, rank 1, 38 of 38 flags. Machine counters do not include CTF flags.
+
+## Fortress track
+
+Akerva is an HTB Fortress, so it is tracked separately as well: eight standalone flags rather than a user and root pair, recorded in `case-studies/akerva.html` and the `docs/akerva-*` files. The machine counter stays at nineteen and the flag counter at thirty-eight, because a Fortress is not a machine and its flags are not machine proofs. The status panel carries the fortress result on its own row.
 
 ## Adding a new box
 

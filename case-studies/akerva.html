@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Akerva (Hack The Box Fortress, eight flags) case study: an HTML comment, a default SNMP community, an HTTP method bypass, a predictable backup archive, an unvalidated file-read parameter, an exposed Werkzeug debug console and sudo CVE-2019-18634 combined into full host compromise and all eight flags.">
+  <title>Akerva: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / Akerva</p>
+        <p class="eyebrow">Hack The Box Fortress, authorized lab engagement</p>
+        <h1>Akerva <span class="glow">/ Fortress, eight flags</span></h1>
+        <p class="lede">Eight flags fell to a chain of ordinary misconfigurations rather than to any single exploit. A flag sat in an HTML comment, the host answered SNMP on the default community with its process table, a script that refused a GET returned its own source to a POST, a backup archive named after a UTC timestamp was downloadable in full, a file-read parameter validated nothing, and the Werkzeug debug console on the application port had a PIN derived from machine values that the application itself disclosed. The last step was an outdated sudo. Nothing in the chain needed a zero-day, client interaction or a guessed password: the account password was inside the backup.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/akerva-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/akerva-poc.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+          <a class="btn btn-secondary" href="../docs/akerva-assessment-report.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg>Stakeholder report</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>Eight of eight flags</h3><p>The instance ran four services and every flag came from configuration rather than from a memory bug: a comment left in the page source, SNMP arguments, a script's own source, a backup archive, a file-read endpoint, an application debugger and finally the local privilege escalation. Each step produced its own flag as evidence that the boundary had been crossed.</p><span class="tag good">full chain</span></article><article class="card"><h3>A backup archive handed over the account</h3><p>The web root was zipped on a schedule into an archive named after the UTC time, with a directory listing that returned 403 while the file itself downloaded. The application source inside carried the account password as the plaintext argument to a hash function, so the same value was both a flag and a working credential for the application's authenticated endpoints.</p><span class="tag good">credential disclosure</span></article><article class="card"><h3>Root through an outdated sudo</h3><p>The host ran sudo 1.8.21p2 with the <code>pwfeedback</code> option, which is CVE-2019-18634. The reference C proof of concept, compiled statically and delivered over the lab network, made sudo re-execute the askpass helper as uid 0, and the helper wrote the root-only note. A Python port of the same logic did not reach the overflow on this build.</p><span class="tag good">root</span></article></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the fortress fell</h2><p>Every step was executed against the assigned lab instance; the flag values are withheld and the private record holds them.</p></div>
+      <ol class="steps">
+        <li class="step"><strong>Read the source, not the page</strong><span>A WordPress front page carried a flag in an HTML comment. That is the whole finding, and it set the tone: secrets were being treated as though nobody would look at delivered bytes.</span></li>
+        <li class="step"><strong>Ask SNMP what is running</strong><span>SNMPv2c answered on the default community <code>public</code>. A walk of the process table returned command lines, which included the backup job's script path and a flag passed as an argument. One MIB gave both a secret and the next path.</span></li>
+        <li class="step"><strong>Change the HTTP method</strong><span>A script under the web root returned 401 to GET and HEAD, and 200 with its full source to POST. The source documented the backup schedule, the save directory and the archive naming convention, and carried another flag in a comment. An authentication check on one method is not access control.</span></li>
+        <li class="step"><strong>Derive the archive name and download it</strong><span>The backup job zipped the entire web root every seventeen minutes into <code>backups/backup_&lt;UTC timestamp&gt;.zip</code>. The timestamp follows from the host clock read over SNMP, and the file downloaded directly even though directory listing was refused. Inside was the Flask application source with the account password as a plaintext argument to a password hash.</span></li>
+        <li class="step"><strong>Read files with the account the backup disclosed</strong><span>The application's <code>/file</code> endpoint took a filename and returned it with no path validation. With the recovered credentials it returned the user's flag, <code>/etc/passwd</code>, and a world-readable hidden flag. Basic authentication was the only thing that endpoint checked.</span></li>
+        <li class="step"><strong>Reconstruct the debugger PIN</strong><span>The application ran Werkzeug's debug console with debug enabled. The PIN derives from the username, module, application name, module path, MAC address and machine identifier, all of which were readable from the application itself and from the network. Rebuilding the PIN gave Python execution as the application user.</span></li>
+        <li class="step"><strong>Escalate with the local sudo</strong><span>The host carried sudo 1.8.21p2 with <code>pwfeedback</code> enabled, vulnerable to a heap overflow in the prompt path. The reference C proof of concept, compiled statically against the target build and transferred over the lab network, made sudo re-execute the askpass helper with uid 0, and the helper wrote out the root-only note. The direct Python port of the same pty logic never reached the overflow here, which is worth recording: ports of exploits are not always behaviour preserving.</span></li>
+        <li class="step"><strong>Decode the last secret</strong><span>The root-only note was base64 followed by a Vigenere cipher over a reduced alphabet with a recoverable key. Decoding it produced the eighth flag. Custom encoding is obfuscation, not a control, and it was the last line of defence on the host.</span></li>
+      </ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody>
+        <tr><td>F-01 A flag, and therefore a secret, disclosed in an HTML source comment</td><td class="sev">Informational</td><td>Treat client-visible output as hostile, scan templates and fixtures for flag and key patterns, and keep test material out of production pages.</td></tr>
+        <tr><td>F-02 SNMPv2c answers on the default community <code>public</code> and exposes the process table with command lines</td><td class="sev medium">Medium</td><td>Disable SNMP on exposed interfaces, use SNMPv3 with a restrictive view if it is required, and never pass secrets as process arguments.</td></tr>
+        <tr><td>F-03 An authentication check covered only GET and HEAD, so POST returned a protected script's full source</td><td class="sev medium">Medium</td><td>Enforce method allow-lists at the reverse proxy and in the application, and never gate a static file on one verb.</td></tr>
+        <tr><td>F-04 Backups use predictable timestamped names and are downloadable, and the archived source embeds a credential as a hash argument</td><td class="sev high">High</td><td>Use unpredictable names behind authentication, store backups outside the web root, scan archives for secrets, and rotate any credential that was ever in source.</td></tr>
+        <tr><td>F-05 The <code>/file</code> parameter performs no path validation, giving arbitrary read as the application user</td><td class="sev high">High</td><td>Validate paths against an allow-list and canonicalise them, run the application as an unprivileged account, and remove arbitrary read from production builds.</td></tr>
+        <tr><td>F-06 The Werkzeug debug console is exposed and its PIN is reconstructable from values the application discloses</td><td class="sev critical">Critical</td><td>Disable debug mode outside development, bind any debugger to loopback, and treat the console as remote code execution rather than as a speed bump.</td></tr>
+        <tr><td>F-07 sudo 1.8.21p2 with <code>pwfeedback</code> is vulnerable to CVE-2019-18634</td><td class="sev critical">Critical</td><td>Patch sudo and the OS within SLA, and keep local privilege boundaries current even when the application layer is hardened.</td></tr>
+        <tr><td>F-08 The root-only note is protected by custom encoding rather than by encryption or access control</td><td class="sev">Low</td><td>Use access control and real cryptography for anything sensitive; obfuscation must not be counted as a control in a risk assessment.</td></tr>
+      </tbody></table></div>
+      <div class="callout"><p>The fortress is the argument for defense in depth, and also the warning about it. Every layer was individually reasonable: key-only SSH, authenticated file access, a PIN on the debugger, sudo requiring a password, and a root note that was not plaintext. The chain still completed, because each control was either bypassed or insufficient on its own, and none of them depended on another. The cheapest single fix on this host was patching sudo; the most valuable was stopping the application from disclosing its own source, because that disclosure is what turned three findings into one working account.</p></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 / Evidence</p>
+        <h2>Key commands</h2>
+      </div>
+      <pre><code># 1 the flag was in the delivered page's source comment
+curl -s http://&lt;target&gt;/ | grep -i -A2 '&lt;!--'
+
+# 2 SNMP answered on the default community, and the process table carried secrets
+snmpbulkwalk -v2c -c public &lt;target&gt; .1.3.6.1.2.1.25.4.2.1.5
+#  -&gt; command lines, including the backup script path and a flag in its arguments
+
+# 3 the same path, two methods, two answers
+curl -s -o /dev/null -w 'GET  %{http_code}\n' http://&lt;target&gt;/backup_script.txt   # 401
+curl -s -o /dev/null -w 'POST %{http_code}\n' -X POST http://&lt;target&gt;/backup_script.txt   # 200, with source
+
+# 4 the archive name follows from the clock, and the file downloads even when the listing does not
+snmpget -v2c -c public &lt;target&gt; .1.3.6.1.2.1.1.3.0        # uptime, to place the last 17-minute window
+curl -sS -o backup.zip http://&lt;target&gt;/backups/backup_&lt;utc-timestamp&gt;.zip
+unzip -q backup.zip -d backup_extract
+grep -rn 'generate_password_hash' backup_extract/var/www/html/dev/space_dev.py
+#  -&gt; the account password as the plaintext argument to the hash, in source, inside a public archive
+
+# 5 authenticated, unvalidated
+curl -sS -u aas:'&lt;redacted&gt;' 'http://&lt;target&gt;:5000/file?filename=/etc/machine-id'
+#  -&gt; basic auth checked the account; nothing checked the path
+
+# 6 the debugger PIN inputs, every one of which the application disclosed
+curl -sS -u aas:'&lt;redacted&gt;' 'http://&lt;target&gt;:5000/file?filename=/proc/net/dev'
+curl -sS -u aas:'&lt;redacted&gt;' 'http://&lt;target&gt;:5000/file?filename=/sys/class/net/ens33/address'
+#  -&gt; username, module, app name, module path, MAC and machine id, then python through the console
+
+# 7 the local escalation, and why the C PoC shipped and the Python port did not
+sudo --version | head -1                       # 1.8.21p2, pwfeedback, CVE-2019-18634
+gcc -static akerva-sudo-exploit.c -o exploit_c
+python3 akerva-poc.py --target &lt;target&gt; --tun-ip &lt;vpn-ip&gt; --workdir ./output --phase all
+#  -&gt; sudo re-executed the askpass helper as uid 0, and the helper wrote the root-only note
+
+# 8 the note was base64 followed by a Vigenere cipher over a reduced alphabet
+python3 akerva-poc.py --phase decode
+#  -&gt; the eighth flag, and the end of the chain</code></pre>
+      <p style="margin-top:1rem">Companion artifacts: <a href="../docs/akerva-technical-report.md">technical assessment report</a> (per-finding detail, OWASP, MITRE ATT&amp;CK and CIS mappings), <a href="../docs/akerva-runbook.md">reproduction runbook</a>, <a href="../docs/akerva-sudo-exploit.c">static sudo exploit</a> and the <a href="../docs/akerva-console.py">console driver</a>.</p>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Akerva case study · ktito254</span><span>Authorized lab work only · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>

@@ -19,15 +19,18 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 | This repository | 19 | 38 | Current. Scaffold added 7 December 2026, pushed as 0a9cc79. |
 | Deployed site | 19 | 38 | Current. Scaffold deployed 7 December 2026: `case-studies/scaffold.html` and the three documents return 200 at 14100, 13507, 22839 and 9971 bytes, and the status panel reads 19 machines and 38 flags. |
 | Profile README | 19 | 38 | Current. Scaffold entry and counters pushed 7 December 2026 (profile repo at 2eeff89); confirmed by reading the raw file back from `main`. |
+| Fortress track, status panel and profile README | n/a | 8 / 8 | Current. Akerva added 7 December 2026 as its own track: a Fortress is not a machine and its eight flags are not user/root pairs, so the machine and machine-flag counters do not move. |
 
 All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434.
+
+Akerva is kept on its own row for the same reason the CTF arena is: eight standalone flags in an HTB Fortress, with their own case study, writeup, PoC, runbook, technical report and stakeholder report.
 
 ## Sync checklist
 
 When a new case study lands:
 
 1. Add `case-studies/<box>.html` plus `docs/<box>-writeup.md`, `docs/<box>-poc.*` and `docs/<box>-assessment-report.md`.
-2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid.
+2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid. A non-machine engagement, such as the Fortress or the CTF arena, gets its own status row and its own card instead of a machine or flag bump.
 3. Update the case study list in `README.md` and the structure block.
 4. Add the entry to the profile repo README and correct its status table.
 5. Redeploy so the site matches the repository.
@@ -44,3 +47,4 @@ Steps 5 and 6 assume a working credential. This machine now pushes over SSH: the
 - DarkZeroReturns retirement could not be confirmed on 4 December 2026 because the machine page requires a logged in session. Its three social drafts are held until retirement; the resume bullets carry no chain detail and are safe to use.
 - The writeup attributes the failed ticket forgery to RC4 being disabled domain wide on the strength of `KDC_ERR_ETYPE_NOSUPP` and the per domain AES salt mismatch. The estate's explicit cipher policy was not read, so treat that sentence as an inference from the failure modes rather than a quoted setting.
 - Scaffold ran across two instances of the same host image: the first was retired mid-assessment, and the chain was re-run from the unauthenticated entry point on the second. The case study records the second run. The version comparison in the deployment service is the one gate that behaved identically on both, which is why the writeup states it as a property of the pipeline rather than of one host.
+- Akerva arrived as a completed deliverable set from a separate session, not from an engagement run in this one. The published copies were re-checked here rather than re-executed: every published file was scanned against the private record for flag values (zero hits), the two Python files compile and the C file passes a syntax check, and the private flag file holds eight entries at mode 600. The live run is recorded by that session's own artifact (`poc/output/flags.txt`) and is reported as such.
