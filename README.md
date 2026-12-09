@@ -104,6 +104,9 @@ docs/akerva-console.py            Werkzeug debug console driver
 docs/akerva-assessment-report.md  Stakeholder-style report
 docs/akerva-technical-report.md   Technical assessment report with OWASP, ATT&CK and CIS mappings
 docs/akerva-runbook.md            Reproduction runbook and troubleshooting index
+case-studies/xo-xo-exploit.html   XO XO Exploit case study (single web challenge, separate track)
+docs/xo-xo-exploit-writeup.md     Sanitized technical writeup (flag values redacted)
+docs/xo-xo-exploit-poc.py         End-to-end reproduction script
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
@@ -129,6 +132,10 @@ The CTF Try Out 1434 artifacts are a separate track from the machine portfolio. 
 
 Akerva is an HTB Fortress, so it is tracked separately as well: eight standalone flags rather than a user and root pair, recorded in `case-studies/akerva.html` and the `docs/akerva-*` files. The machine counter stays at nineteen and the flag counter at thirty-eight, because a Fortress is not a machine and its flags are not machine proofs. The status panel carries the fortress result on its own row.
 
+## Web challenges track
+
+XO XO Exploit is a single Very Easy web challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The case study is `case-studies/xo-xo-exploit.html`, with the sanitized writeup and reproduction script in `docs/xo-xo-exploit-writeup.md` and `docs/xo-xo-exploit-poc.py`. Public copies redact the flag value and the spawned target address.
+
 ## Adding a new box
 
 1. **Generate or confirm the design system** (new project only):
@@ -146,7 +153,7 @@ Akerva is an HTB Fortress, so it is tracked separately as well: eight standalone
 
 3. **Add docs**: put the sanitized writeup, PoC and report in `docs/`. Redact all credentials, tokens and flag values in public copies.
 
-4. **Update the landing page**: add a card in the `#work` grid and bump the counters in the status panel.
+4. **Update the landing page**: add a card in the `#work` grid and bump the counters in the status panel. For a non-machine challenge, add its own card and status row instead (see the CTF and Fortress tracks).
 
 5. **Verify**: check every relative link, keyboard focus, 375/768/1024/1440 widths, and `prefers-reduced-motion`.
 
