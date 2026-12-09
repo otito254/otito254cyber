@@ -21,8 +21,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 | Profile README | 19 | 38 | Current. Scaffold entry and counters pushed 7 December 2026 (profile repo at 2eeff89); Akerva entry pushed as 52c3f58. Both confirmed by reading the raw file back from `main`. XO XO entry pushed as b92d1dc; the raw README was read back and shows the web-challenge status row and the case study entry. |
 | Fortress track, status panel and profile README | n/a | 8 / 8 | Current. Akerva added 7 December 2026 as its own track: a Fortress is not a machine and its eight flags are not user/root pairs, so the machine and machine-flag counters do not move. The deployed case study and all seven documents return 200 at their local byte sizes (14873, 7034, 20496, 3394, 3944, 13461, 23955, 16480), the status panel carries the fortress row, the current-focus row reads Fortress chains, and the raw profile README shows the fortress row and the entry. |
 | Web challenges track, case study and profile entry | n/a | 1 | Current. XO XO Exploit added 9 December 2026 as a single-flag challenge track; one Very Easy web challenge, not a machine, so the machine and user/root counters do not move. The deployed case study and both documents return 200, the landing page carries the `01c / Challenges` card, and the raw profile README at b92d1dc shows the status row and the entry. |
+| Reversing challenges track, case study and profile entry | n/a | 1 | Current. SpookyPass added 9 December 2026 as a single-flag reversing track; one Very Easy reversing challenge, not a machine, so the machine and user/root counters do not move. The deployed case study, writeup and PoC return 200 at 8758, 8318 and 1800 bytes, the landing page carries the `01d / Reversing` card, and the raw profile README at 6d89d68 shows the status row and the entry. |
 
-All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434. The web challenges track agrees at one flag across the repository, the deployed case study and the profile entry.
+All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434. The web challenges track agrees at one flag across the repository, the deployed case study and the profile entry. The reversing track also agrees at one flag.
 
 Akerva is kept on its own row for the same reason the CTF arena is: eight standalone flags in an HTB Fortress, with their own case study, writeup, PoC, runbook, technical report and stakeholder report.
 
@@ -31,7 +32,7 @@ Akerva is kept on its own row for the same reason the CTF arena is: eight standa
 When a new case study lands:
 
 1. Add `case-studies/<box>.html` plus `docs/<box>-writeup.md`, `docs/<box>-poc.*` and `docs/<box>-assessment-report.md`.
-2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid. A non-machine engagement, such as the Fortress or the CTF arena, gets its own status row and its own card instead of a machine or flag bump.
+2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid. A non-machine engagement, such as the Fortress, the CTF arena, a web challenge or a reversing challenge, gets its own card and status row instead of a machine or flag bump.
 3. Update the case study list in `README.md` and the structure block.
 4. Add the entry to the profile repo README and correct its status table.
 5. Redeploy so the site matches the repository.
