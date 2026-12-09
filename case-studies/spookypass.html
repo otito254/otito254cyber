@@ -67,7 +67,7 @@ $ sha256sum pass
 717409ebbd5e006a6ef01d6a05c6eb57275f5e48a3c4dbf4bc8b0454d4bf0b51  pass
 
 # the password is a plain string in .rodata
-$ strings -a pass | grep -E 'password|s3cr3t'
+$ strings -a pass
 &lt;password redacted in this public copy&gt;
 
 # the success branch loops over 26 uint32 values at .data:0x4060
