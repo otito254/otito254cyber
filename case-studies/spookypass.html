@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SpookyPass (Hack The Box, Very Easy Reversing) case study: a small ELF password checker with a plaintext password in .rodata and a flag assembled from 26 little-endian uint32 values in .data. The password is recovered with strings and the flag with a short ELF parser.">
+  <title>SpookyPass: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / SpookyPass</p>
+        <p class="eyebrow">Hack The Box, authorized lab challenge</p>
+        <h1>SpookyPass <span class="glow">/ Very Easy Reversing</span></h1>
+        <p class="lede">A small ELF password checker stores its password in plaintext in <code>.rodata</code> and, after a successful <code>strcmp</code>, assembles the flag from 26 little-endian <code>uint32</code> values in <code>.data</code>. <code>strings</code> recovers the password; a short ELF parser recovers the flag without executing the binary. The “obfuscation” is data layout, not encryption.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/spookypass-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/spookypass-poc.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>Plaintext password</h3><p>The password sits in <code>.rodata</code> as an ordinary C string. <code>strings -a pass</code> returns it directly; no decoding, brute force or target interaction is needed.</p><span class="tag good">strings</span><span class="tag">.rodata</span></article><article class="card"><h3>Flag as an integer array</h3><p>The flag is not a printable string. The binary stores 26 little-endian <code>uint32</code> values in <code>.data</code> (25 characters plus a NUL) and copies them into a stack buffer before printing.</p><span class="tag good">ELF</span><span class="tag">.data</span></article><article class="card"><h3>Static-only solve</h3><p>No target interaction, no exploit payload and no live instance: the shipped binary contains everything needed. The flag was verified both by running the checker and by extracting the array statically.</p><span class="tag good">static</span><span class="tag">local binary</span></article></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the challenge fell</h2><p>The public copy withholds the password and flag values; the method, offsets and commands are recorded.</p></div>
+      <ol class="steps">
+        <li class="step"><strong>Unpack and identify the binary</strong><span>The archive contains one ELF64 PIE executable, <code>pass</code>, 15,912 bytes, not stripped. <code>file</code> confirms the x86-64 ABI and dynamic linker; the SHA-256 is recorded in the writeup.</span></li>
+        <li class="step"><strong>Run strings and read the password</strong><span>The password is an ordinary string in <code>.rodata</code> at <code>0x2080</code>. <code>strings -a pass</code> returns it, and <code>main</code> compares the newline-trimmed stdin buffer with <code>strcmp</code>.</span></li>
+        <li class="step"><strong>Confirm the success path dynamically</strong><span>Feeding the password to the binary prints the welcome text, then the flag. The wrong-password path prints the rejection message and exits.</span></li>
+        <li class="step"><strong>Disassemble main to find the flag path</strong><span>The success branch loops from 0 through <code>0x19</code>, copying one byte from each <code>uint32</code> in the <code>parts</code> array at <code>.data:0x4060</code> into a stack buffer, then calls <code>puts</code>. The array is 26 ints: 25 flag characters plus a terminator.</span></li>
+        <li class="step"><strong>Extract the flag statically</strong><span>Map <code>.data</code>'s vaddr <code>0x4040</code> to file offset <code>0x3040</code>, read the 26 <code>uint32</code>s at file offset <code>0x3060</code>, mask each to a byte, and split on NUL. The included PoC does this through the ELF program headers.</span></li>
+      </ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>The password is stored in plaintext in <code>.rodata</code> and compared directly</td><td class="sev high">High if shipped as a gate</td><td>Do not ship credentials in a client binary. Keep verification server-side; if a password must be derived, use a salted KDF and never embed the secret.</td></tr><tr><td>The flag is stored as an integer array and presented as obfuscation</td><td class="sev medium">Medium</td><td>Treat client-side secrets as public. If a flag must be verified, verify it on a server; use real encryption with keys that are not shipped to the client.</td></tr><tr><td>The binary is not stripped, leaving symbols and readable strings</td><td class="sev low">Low</td><td>Stripping reduces incidental information but does not protect intentional secrets. Do not rely on symbol removal as a control.</td></tr><tr><td>The challenge has no least-privilege or file-access consideration</td><td class="sev">Info</td><td>For a real deployment, run with least privilege and keep flags and secrets outside the application's reach.</td></tr></tbody></table></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 / Evidence</p>
+        <h2>Key commands and results</h2>
+      </div>
+      <pre><code># file type and hash
+$ file pass
+pass: ELF 64-bit LSB pie executable, x86-64, ... not stripped
+$ sha256sum pass
+717409ebbd5e006a6ef01d6a05c6eb57275f5e48a3c4dbf4bc8b0454d4bf0b51  pass
+
+# the password is a plain string in .rodata
+$ strings -a pass | grep -E 'password|s3cr3t'
+&lt;password redacted in this public copy&gt;
+
+# the success branch loops over 26 uint32 values at .data:0x4060
+$ objdump -d -M intel --disassemble=main pass
+...
+1259: lea rax,[rip+0xe42]        # 20a2
+...
+1274: mov eax,[rbp-0xbc]
+...
+1284: lea rax,[rip+0x2dd5]       # 4060 &lt;parts&gt;
+...
+12ac: cmp eax,0x19
+12af: jbe 1274
+
+# static extraction: .data vaddr 0x4040 -> file offset 0x3040
+# parts vaddr 0x4060 -> file offset 0x3060; 26 uint32s
+$ python3 poc.py
+HTB{&lt;redacted&gt;}
+
+# dynamic check with the password
+$ printf '%s\n' '&lt;password&gt;' | ./pass
+Welcome inside!
+HTB{&lt;redacted&gt;}</code></pre>
+      <div class="callout"><p>The integer array is why the flag is easy to miss with <code>strings</code>: there is no contiguous printable string. Masking each 32-bit value to one byte and stopping at the NUL recovers the exact flag. The same array is the only source of the flag; there is no second copy or encoding.</p></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>SpookyPass case study · ktito254</span><span>Authorized lab work only · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>

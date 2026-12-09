@@ -286,6 +286,25 @@
       </div>
     </section>
 
+    <section id="reversing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01d / Reversing</p>
+          <h2>Reversing challenges</h2>
+          <p>Single-challenge work is tracked separately from the machine portfolio. SpookyPass is one Very Easy reversing flag, so the machine and user/root counters do not move. The password was recoverable from the shipped binary, and the flag was stored as an integer array rather than plaintext.</p>
+        </div>
+        <article class="card case-card">
+          <div>
+            <h3>SpookyPass: Very Easy Reversing</h3>
+            <p>A small ELF password checker stores its password in plaintext in <code>.rodata</code> and, after a successful <code>strcmp</code>, assembles the flag from 26 little-endian <code>uint32</code> values in <code>.data</code>. <code>strings</code> recovers the password; a short ELF parser recovers the flag without executing the binary.</p>
+            <span class="tag good">1 flag</span><span class="tag">ELF</span><span class="tag">static analysis</span><span class="tag">integer array</span>
+            <div><a class="card-link" href="case-studies/spookypass.html">Read the full case study</a></div>
+          </div>
+          <div class="case-meta">HTB Challenge<br>2026-12-09<br>Very Easy / Reversing</div>
+        </article>
+      </div>
+    </section>
+
     <section id="approach">
       <div class="wrap">
         <div class="section-head">
