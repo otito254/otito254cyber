@@ -113,6 +113,9 @@ docs/spookypass-poc.py            Static ELF flag extractor (no hardcoded flag)
 case-studies/true-length.html     True Length case study (single pwn challenge, separate track)
 docs/true-length-writeup.md       Sanitized technical writeup (flag and target redacted)
 docs/true-length-poc.py           Remote exploit (host/port required, no hardcoded target)
+case-studies/dark-embergo.html    Dark Embargo case study (single web challenge, separate track)
+docs/dark-embergo-writeup.md      Sanitized technical writeup (flag and target redacted)
+docs/dark-embergo-poc.py          Remote php2shell exploit (URL/command required, no hardcoded target)
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
@@ -140,7 +143,7 @@ Akerva is an HTB Fortress, so it is tracked separately as well: eight standalone
 
 ## Web challenges track
 
-XO XO Exploit is a single Very Easy web challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The case study is `case-studies/xo-xo-exploit.html`, with the sanitized writeup and reproduction script in `docs/xo-xo-exploit-writeup.md` and `docs/xo-xo-exploit-poc.py`. Public copies redact the flag value and the spawned target address.
+XO XO Exploit and Dark Embargo are web challenges, not machines, so they have their own case study and status row: two flags, no user/root pair, and no machine or flag-counter bump. XO XO Exploit is a Very Easy XXE challenge where a validation loop skipped the next song after a splice; Dark Embargo is a Medium PHP2Shell challenge where a static brochure is still processed by Apache mod_php, and CVE-2026-109618/109619 in `session.upload_progress` are chained through worker saturation, a 600 KB `Set-Cookie` leak, and a fake `HashTable` destructor calling `system()` as `www-data`. The case studies are `case-studies/xo-xo-exploit.html` and `case-studies/dark-embergo.html`, with sanitized writeups and reproduction scripts in `docs/xo-xo-exploit-*` and `docs/dark-embergo-*`. Public copies redact flag values and spawned target addresses.
 
 ## Reversing track
 

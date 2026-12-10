@@ -272,7 +272,7 @@
         <div class="section-head">
           <p class="eyebrow">01c / Challenges</p>
           <h2>Web challenges</h2>
-          <p>Single-challenge work is tracked separately from the machine portfolio. XO XO Exploit is one Very Easy web flag, so the machine and user/root counters do not move.</p>
+          <p>Single-challenge work is tracked separately from the machine portfolio. XO XO Exploit and Dark Embargo are two web flags, so the machine and user/root counters do not move.</p>
         </div>
         <article class="card case-card">
           <div>
@@ -282,6 +282,15 @@
             <div><a class="card-link" href="case-studies/xo-xo-exploit.html">Read the full case study</a></div>
           </div>
           <div class="case-meta">HTB Challenge<br>2026-12-09<br>Very Easy / Web</div>
+        </article>
+        <article class="card case-card">
+          <div>
+            <h3>Dark Embargo: Medium Web</h3>
+            <p>A static maintenance brochure with no PHP code is still processed by Apache <code>mod_php</code>. The <code>session.upload_progress</code> bugs CVE-2026-109618/109619 are chained through 149-worker saturation, a 600 KB <code>Set-Cookie</code> leak, and a fake <code>HashTable</code> destructor that calls <code>system()</code> as <code>www-data</code>.</p>
+            <span class="tag good">1 flag</span><span class="tag">PHP2Shell</span><span class="tag">session.upload_progress</span><span class="tag">system()</span>
+            <div><a class="card-link" href="case-studies/dark-embergo.html">Read the full case study</a></div>
+          </div>
+          <div class="case-meta">HTB Challenge<br>2026-12-10<br>Medium / Web</div>
         </article>
       </div>
     </section>

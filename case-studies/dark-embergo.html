@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dark Embargo (Hack The Box, Medium Web) case study: a static maintenance brochure with no PHP code is still processed by mod_php; CVE-2026-109618/109619 in session.upload_progress are chained through worker saturation, a 600 KB Set-Cookie leak, and a fake HashTable destructor to system() as www-data.">
+  <title>Dark Embargo: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / Dark Embargo</p>
+        <p class="eyebrow">Hack The Box, authorized lab challenge</p>
+        <h1>Dark Embargo <span class="glow">/ Medium Web</span></h1>
+        <p class="lede">A static maintenance brochure with no forms, no PHP code, and nothing to click is still served by Apache <code>mod_php</code>. The <code>X-Powered-By: PHP/8.4.26</code> header exposes the real attack surface: <code>session.upload_progress</code>. Two PHP-core memory-corruption bugs are chained through worker saturation, a 600 KB <code>Set-Cookie</code> leak, and a fake <code>HashTable</code> destructor that calls <code>system()</code> as <code>www-data</code>.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/dark-embergo-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/dark-embergo-poc.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>Unauthenticated core RCE</h3><p>The brochure page is a static HTML file with zero <code>&lt;?php</code> tags, but Apache still executes it through <code>mod_php</code> under prefork. The attack surface is PHP's multipart parser and session-upload-progress handler, not the brochure's content.</p><span class="tag good">unauthenticated</span><span class="tag">mod_php</span><span class="tag">prefork</span></article><article class="card"><h3>ASLR leak and UAF</h3><p>CVE-2026-109618 leaves an uninitialized HashTable bucket after an OOM fatal; CVE-2026-109619 leaves <code>PS(id)</code> and <code>PS(http_session_vars)</code> dangling after a post-startup bailout. Saturating 149 of 150 workers and leaking the ZendMM and <code>libphp.so</code> bases through a 600 KB <code>Set-Cookie</code> defeats ASLR.</p><span class="tag good">leak</span><span class="tag">CVE-2026-109618</span><span class="tag">CVE-2026-109619</span></article><article class="card"><h3>system() destructor</h3><p>880 nested empty-file fields arm the UAF, then a spray of fake <code>zend_reference</code> values and a fake <code>zend_array</code> with <code>pDestructor = zif_system</code> makes teardown call <code>system()</code>. <code>cat /flag.txt&gt;/var/www/html/fx</code> was read back over HTTP.</p><span class="tag good">system()</span><span class="tag">fake HashTable</span><span class="tag">1 flag</span></article></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the challenge fell</h2><p>Every step was executed against the stock <code>php:8.4.26-apache</code> image; the public copy withholds the flag value and the target address.</p></div>
+      <ol class="steps">
+        <li class="step"><strong>Read the deployment</strong><span>The archive ships a 17,778-byte static brochure, a Dockerfile based on <code>php:8.4.26-apache</code>, a placeholder <code>flag.txt</code>, and a build script. The target answers <code>Server: Apache/2.4.69 (Debian)</code> and <code>X-Powered-By: PHP/8.4.26</code>. <code>index.php</code> contains no <code>&lt;?php</code>, but Apache still runs it through <code>mod_php</code>; the stock prefork pool has 150 workers, <code>memory_limit 128M</code>, and <code>session.upload_progress</code> enabled. The static page is not a boundary.</span></li>
+        <li class="step"><strong>Map the two CVEs</strong><span>CVE-2026-109618 increments <code>nNumUsed</code> before a fallible key allocation in <code>_zend_hash_str_add_or_update_i()</code>, so an OOM fatal leaves an uninitialized bucket that shutdown later destroys. CVE-2026-109619 runs the upload-progress callback before <code>RINIT</code>; a post-startup bailout skips teardown and leaves <code>PS(id)</code> / <code>PS(http_session_vars)</code> pointing into freed ZendMM memory. Together they give a use-after-free and a shutdown-time destructor call. The chain is PHP2Shell; it requires <code>mod_php</code> prefork because PHP-FPM exits instead of walking the corrupted request shutdown.</span></li>
+        <li class="step"><strong>Saturate and leak</strong><span>149 chunked multipart uploads are pinned with 0x100-byte dribbles, leaving one worker. <code>rotate()</code> sends 129 × 1 MB parts to OOM a child, then plants a clean session id. The leak is a ~66 MB chunked body with 250 × ~258 KB fields and other sized parts; the consumer sends 40 × 231 B values with <code>0x4000</code> at offset <code>0x78</code> and a 4000 B forged value with <code>600000</code> at offset <code>0x90</code>. PHP percent-encodes 600 KB of adjacent heap into a <code>Set-Cookie</code>, from which the ZendMM chunk and <code>libphp.so</code> bases are recovered. The live values are withheld here.</span></li>
+        <li class="step"><strong>Arm and fire</strong><span><code>arm()</code> sends 880 nested empty-file fields (<code>files[R00000][a]…[a]</code>, 62 <code>[a]</code> segments) plus 115 single-byte fillers; the ~275 KB wire body burns past 128 MB and fatals after <code>$_SESSION</code> exists. <code>fire()</code> sends 500 spray parts of 384 B with a fake <code>zend_reference</code> every 32 bytes, a 384 B fake <code>zend_array</code> with <code>pDestructor = libphp + 0x465370</code> (<code>zif_system</code>), and 495 more spray parts. The fake bucket doubles as a call frame and a <code>zend_string</code> with the command at <code>S + 0x98</code> (<code>S_OFFSET = 0xF5398</code>). Teardown follows <code>zend_reference_destroy → zend_array_destroy → zend_hash_destroy → pDestructor</code>.</span></li>
+        <li class="step"><strong>Read the flag</strong><span>The fake destructor executes <code>cat /flag.txt&gt;/var/www/html/fx</code> as <code>www-data</code>; <code>GET /fx</code> returns the output. The flag was captured. This public copy withholds the value and the target address; the local working record retains both.</span></li>
+      </ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Default-on <code>session.upload_progress</code> leaves stale <code>PS(id)</code> / <code>PS(http_session_vars)</code> across a post-startup fatal</td><td class="sev high">High</td><td>Disable upload progress where it is not used; patch the session teardown to clear stale globals or make it refcount-safe. Upgrade to PHP 8.4.27+ / the October 2026 release.</td></tr><tr><td>OOM fatal in <code>_zend_hash_str_add_or_update_i()</code> leaves an uninitialized bucket counted in <code>nNumUsed</code></td><td class="sev high">High</td><td>Initialize the bucket before incrementing the count and roll back on allocation failure. Patch the PHP core; do not try to filter the multipart body instead.</td></tr><tr><td>A static brochure is treated as a security boundary, with no least-privilege or flag-path review</td><td class="sev medium">Medium</td><td>Run <code>mod_php</code> with least privilege, keep flags outside the web root and outside world-readable paths, and monitor for writes to the web root. Treat WAFs and <code>post_max_size</code> as mitigation, not fixes.</td></tr><tr><td>The challenge Dockerfile makes <code>/flag.txt</code> mode 0777 and relies on the service account reading it</td><td class="sev medium">Medium</td><td>Run the service with least privilege, keep the flag outside its reach if the application does not need it, and use restrictive file modes. Restrict web-root writes and alert on them.</td></tr></tbody></table></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 / Evidence</p>
+        <h2>Key commands and results</h2>
+      </div>
+      <pre><code># headers identify Apache mod_php and the exact PHP build
+$ curl -sSI http://TARGET/
+HTTP/1.1 200 OK
+Server: Apache/2.4.69 (Debian)
+X-Powered-By: PHP/8.4.26
+Content-Type: text/html; charset=UTF-8
+
+# the brochure is static, but Apache still executes it through mod_php
+$ grep -c '&lt;?php' index.php
+0
+
+# the deployment is the stock image with the challenge defaults
+$ cat Dockerfile
+FROM php:8.4.26-apache
+COPY --chown=www-data:www-data index.php /var/www/html/index.php
+COPY flag.txt /flag.txt
+RUN chmod 0777 /flag.txt
+EXPOSE 80
+
+# public PoC: URL and command are supplied; no hardcoded target or flag
+$ python3 dark-embergo-poc.py --url http://TARGET/ --cmd 'cat /flag.txt&gt;/var/www/html/fx' --fetch /fx
+    leak 1/8: cookie=600000B heap=&lt;redacted&gt; libphp=&lt;redacted&gt;
+[+] chunk=&lt;redacted&gt; libphp=&lt;redacted&gt;
+PROOF: HTB{&lt;redacted&gt;}
+
+# payload geometry
+#   149 worker blockers, one free prefork child
+#   129 x 1 MB "big" parts to rotate/OOM the child
+#   ~66 MB leak body: 250 x ~258 KB fields plus sized fillers
+#   40 x 231 B values with 0x4000 at 0x78; 4000 B forged value with 600000 at 0x90
+#   880 nested empty-file fields, each with 62 [a] segments
+#   500 + 495 spray parts of 384 B; fake zend_reference every 32 B
+#   fake zend_array at chunk + 0xF5398; pDestructor = libphp + 0x465370
+#   command string at S + 0x98; teardown calls zif_system</code></pre>
+      <div class="callout"><p>The static page is the distraction, not the boundary: Apache and PHP parse every request. The 600 KB <code>Set-Cookie</code> is the ASLR leak, and the fake <code>HashTable</code> destructor is the write-and-execute primitive. Chunked bodies bypass <code>post_max_size</code>, so a WAF or body-size limit is not a fix. The public PoC takes a URL and a command and prints the target flag; do not publish captured output.</p></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Dark Embargo case study · ktito254</span><span>Authorized lab work only · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>
