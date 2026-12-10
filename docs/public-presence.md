@@ -24,7 +24,7 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 | Reversing challenges track, case study and profile entry | n/a | 1 | Current. SpookyPass added 9 December 2026 as a single-flag reversing track; one Very Easy reversing challenge, not a machine, so the machine and user/root counters do not move. The deployed case study, writeup and PoC return 200 at 8730, 8318 and 1800 bytes, the landing page carries the `01d / Reversing` card, and the raw profile README at 6d89d68 shows the status row and the entry. |
 | Pwn challenges track, case study and profile entry | n/a | 1 | Current. True Length added 10 December 2026 as a single-flag pwn track; one Medium pwn challenge, not a machine, so the machine and user/root counters do not move. The deployed case study, writeup and PoC return 200 at 10364, 6115 and 4974 bytes, the landing page carries the `01e / Pwn` card, and the raw profile README at bd662eb shows the status row and the entry. |
 
-All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434. The web challenges track agrees at two flags across the repository, the deployed case study and the profile entry. The reversing track also agrees at one flag. The pwn challenges track also agrees at one flag.
+All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434. The web challenges track agrees at two flags across the repository, the deployed case study and the profile entry. The reversing track also agrees at one flag. The pwn challenges track also agrees at one flag. The hardware track also agrees at one flag.
 
 Akerva is kept on its own row for the same reason the CTF arena is: eight standalone flags in an HTB Fortress, with their own case study, writeup, PoC, runbook, technical report and stakeholder report.
 
@@ -32,8 +32,8 @@ Akerva is kept on its own row for the same reason the CTF arena is: eight standa
 
 When a new case study lands:
 
-1. Add `case-studies/<box>.html` plus `docs/<box>-writeup.md`, `docs/<box>-poc.*` and `docs/<box>-assessment-report.md`.
-2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid. A non-machine engagement, such as the Fortress, the CTF arena, a web challenge, a reversing challenge or a pwn challenge, gets its own card and status row instead of a machine or flag bump.
+1. Add `case-studies/<box>.html` plus `docs/<box>-writeup.md` and `docs/<box>-poc.*`; add any assessment/report documents the track uses. Single-challenge tracks such as web, reversing, pwn and hardware use the writeup and PoC; machine engagements also carry assessment/report documents.
+2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid. A non-machine engagement, such as the Fortress, the CTF arena, a web challenge, a reversing challenge, a pwn challenge or a hardware challenge, gets its own card and status row instead of a machine or flag bump.
 3. Update the case study list in `README.md` and the structure block.
 4. Add the entry to the profile repo README and correct its status table.
 5. Redeploy so the site matches the repository.

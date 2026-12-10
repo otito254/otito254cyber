@@ -333,6 +333,25 @@
       </div>
     </section>
 
+    <section id="hardware">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01f / Hardware</p>
+          <h2>Hardware challenges</h2>
+          <p>GroundControl is a single Medium Hardware challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The pcap of an earlier operator session reveals a <code>DO_REPOSITION</code> to a cached objective; the live drone emits the flag in a <code>STATUSTEXT</code> only after that objective is commanded.</p>
+        </div>
+        <article class="card case-card">
+          <div>
+            <h3>GroundControl: Medium Hardware</h3>
+            <p>A pcap of an earlier MAVLink operator session contains a <code>DO_REPOSITION</code> to a point 1 km at 300 degrees from a four-waypoint square. The live telemetry gives no waypoint, fence, or hint; replaying the command on the live drone reaches the cached objective, where a <code>STATUSTEXT</code> carries the flag.</p>
+            <span class="tag good">1 flag</span><span class="tag">MAVLink</span><span class="tag">pcap</span><span class="tag">DO_REPOSITION</span><span class="tag">ArduPilot</span>
+            <div><a class="card-link" href="case-studies/groundcontrol.html">Read the full case study</a></div>
+          </div>
+          <div class="case-meta">HTB Challenge<br>2026-12-10<br>Medium / Hardware</div>
+        </article>
+      </div>
+    </section>
+
     <section id="approach">
       <div class="wrap">
         <div class="section-head">
@@ -408,7 +427,7 @@
         <div class="section-head">
           <p class="eyebrow">03 / Toolkit</p>
           <h2>Tools &amp; techniques</h2>
-          <p>Nineteen documented machines across Linux, Windows, mail appliances and Active Directory estates, plus an eight-flag Hack The Box Fortress tracked separately. The list is what the case studies actually used, not what a course syllabus lists.</p>
+          <p>Nineteen documented machines across Linux, Windows, mail appliances and Active Directory estates, plus an eight-flag Hack The Box Fortress and single-flag hardware, reversing, pwn and web challenges tracked separately. The list is what the case studies actually used, not what a course syllabus lists.</p>
         </div>
         <div class="grid grid-2">
           <article class="card">

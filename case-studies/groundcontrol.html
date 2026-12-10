@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GroundControl (Hack The Box, Medium Hardware) case study: a MAVLink pcap of an earlier operator session reveals a DO_REPOSITION to a cached objective 1 km at 300 degrees from a four-waypoint square; replaying the command on the live drone reaches the target, where a STATUSTEXT carries the flag. Flag and target address withheld in this public copy.">
+  <title>GroundControl: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / GroundControl</p>
+        <p class="eyebrow">Hack The Box, authorized lab challenge</p>
+        <h1>GroundControl <span class="glow">/ Medium Hardware</span></h1>
+        <p class="lede">A pcap of an earlier MAVLink operator session contains a <code>DO_REPOSITION</code> to a point about 1 km at bearing 300° from a four-waypoint square. The live telemetry gives no waypoint, fence, or hint; replaying the command on the live drone reaches the cached objective, where a <code>STATUSTEXT</code> carries the flag. The flag and target address are withheld in this public copy.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/groundcontrol-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/groundcontrol-poc.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>Cached objective recovered</h3><p>The pcap is a pure MAVLink v1 UDP session. Its two operator commands are <code>DO_SET_MODE</code> (176) and <code>DO_REPOSITION</code> (192) to <code>x=303194920 y=354509880 z=30.0</code>; both are acknowledged with result 0. The target is 998.8976 m at 300.0049° from the mission centre — a point outside the four-waypoint square, not a waypoint or parameter.</p><span class="tag good">pcap analysis</span><span class="tag">MAVLink 1</span><span class="tag">DO_REPOSITION</span></article><article class="card"><h3>Live replay reaches the target</h3><p>Connecting with source system 255 / component 190 and sending the same <code>DO_REPOSITION</code> gets an ACK result 0. The drone flies north-west from the mission start; at the cached objective its <code>GPS_RAW_INT</code> reports <code>lat=303194920 lon=354509880 alt=30000</code>.</p><span class="tag good">live replay</span><span class="tag">ACK 0</span><span class="tag">ArduPilot</span></article><article class="card"><h3>Flag captured and submitted</h3><p>At the target a <code>STATUSTEXT</code> (severity 6) repeatedly carries a flag string. That value is withheld here. The HTB page confirms the solve, 390 XP, and rank #358; the local working record retains the flag and the captured output.</p><span class="tag good">flag captured</span><span class="tag">STATUSTEXT</span><span class="tag">390 XP</span></article></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the challenge fell</h2><p>The public copy withholds the flag value, the spawned target address, and the captured STATUSTEXT output; the local record retains them.</p></div>
+      <ol class="steps">
+        <li class="step"><strong>Read the deployment</strong><span>The archive is 652,030 bytes and contains a 2,151,561-byte <code>capture.pcap</code>. Its SHA-256 is <code>cc96d3c82ef144d9bd01bbd104d2c712069ffde47ad475a46fcda81a350c2cb1</code>. The pcap is an <code>nsecpcap</code> with 22,605 packets and a 189.953843594 s duration; the link is a point-to-point MAVLink v1 UDP session. <code>tshark -z io,phs</code> shows only eth → ip → udp → data: no HTTP, FTP, or other application protocol. The exact link addresses are withheld in this public copy.</span></li>
+        <li class="step"><strong>Map the pcap commands</strong><span>The ground station (sys 255 / comp 190) sends <code>COMMAND_LONG</code> <code>DO_SET_MODE</code> (176) and <code>COMMAND_INT</code> <code>DO_REPOSITION</code> (192) with <code>x=303194920 y=354509880 z=30.0</code>, <code>param1=-1</code>. Both are acknowledged by sys 1 / comp 1 with result 0. The pcap also has 189 <code>MISSION_CURRENT</code> messages cycling seq 0–3 and one <code>PARAM_REQUEST_LIST</code>; the <code>MISSION_ITEM_INT</code> payloads and parameter replies come from the live endpoint.</span></li>
+        <li class="step"><strong>Compute the cached objective</strong><span>The live mission is four waypoints at 30 m: 303152500/354600000, 303150000/354602500, 303147500/354600000, and 303150000/354597500. The centre is 303150000/354600000. The DO_REPOSITION target is 998.8976 m at bearing 300.0049° from that centre; the pcap drone was at 30.3152440/35.4599295, 30 m when the command was sent, which gives 979.674 m at 298.829°. The intended geometry is the round mission-centre vector. The target is outside the square and is not a waypoint or parameter.</span></li>
+        <li class="step"><strong>Replay on the live vehicle</strong><p>Connect to the MAVLink endpoint with source 255 / 190; read the heartbeat (sys 1 / comp 1, autopilot 3, base_mode 153, custom_mode 3, status 4) and the four-item mission/parameters. Send <code>COMMAND_INT</code> <code>DO_REPOSITION</code> with the pcap target. The ACK is result 0; the drone flies north-west. At the target, <code>GPS_RAW_INT</code> reports <code>lat=303194920 lon=354509880 alt=30000</code>, and a <code>STATUSTEXT</code> (severity 6) repeatedly carries the flag. The value is withheld here; the local record contains it.</p></li>
+        <li class="step"><strong>Submit and verify</strong><p>The flag was submitted through the logged-in browser session. The challenge page shows “You have solved GroundControl! Congratulations ktito254”, 390 XP earned, and rank #358 (pwn date 10 December 2026). Many plausible candidates were rejected first: capture/archive hashes, UUIDs, raw coordinate pairs, decimal/NMEA/DMS forms, <code>1000m_300deg_30m</code> and variants, bare hashes, the archive password, the challenge name, the capture date, and the packet count. The flag is the live STATUSTEXT, not a hash, coordinate, or distance/bearing string.</p></li>
+      </ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>Unauthenticated, unencrypted MAVLink control/telemetry link; anyone who can reach it can send commands</td><td class="sev high">High</td><td>Use MAVLink 2 signing and TLS or WireGuard; require authenticated ground stations; segment the control network and allow only the expected GCS/vehicle addresses and ports.</td></tr><tr><td><code>DO_REPOSITION</code> and other command paths have no per-role authorization or audit trail</td><td class="sev high">High</td><td>Authorize command types by role, require a trusted GCS for arming/mode changes/missions/repositioning, and log and alert on commands and large position jumps.</td></tr><tr><td>Fencing and arming checks are disabled (<code>FENCE_ENABLE=0</code>, <code>ARMING_CHECK=0</code>, <code>GUID_OPTIONS=0</code>)</td><td class="sev medium">Medium</td><td>Enable geofencing and arming checks; test that a stray <code>DO_REPOSITION</code> cannot move the vehicle outside an approved area; include fence/arming tests in acceptance criteria.</td></tr><tr><td>The flag is exposed in a cleartext <code>STATUSTEXT</code> once the cached objective is reached</td><td class="sev medium">Medium</td><td>Do not place flags or secrets in vehicle telemetry/status text; keep secrets out of MAVLink messages and log redaction; monitor STATUSTEXT content and command/telemetry correlation.</td></tr><tr><td>The pcap contains internal link addresses and operator command sequences</td><td class="sev low">Low</td><td>Treat captures as sensitive; redact internal addresses and credentials before publishing; rotate any keys or credentials used on the link; keep the local working record separate from public artifacts.</td></tr></tbody></table></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 / Evidence</p>
+        <h2>Key commands and results</h2>
+      </div>
+      <pre><code># pcap facts and link protocol
+$ capinfos capture.pcap
+Number of packets: 22605
+Capture duration: 189.953843594 seconds
+SHA256: cc96d3c82ef144d9bd01bbd104d2c712069ffde47ad475a46fcda81a350c2cb1
+$ tshark -z io,phs -r capture.pcap
+eth -> ip -> udp -> data
+
+# recover the operator commands and ACKs
+$ python3 parse_pcap.py capture.pcap
+COMMAND_LONG  command=176 (DO_SET_MODE)
+COMMAND_INT   command=192 (DO_REPOSITION) x=303194920 y=354509880 z=30.0
+COMMAND_ACK   command=176 result=0
+COMMAND_ACK   command=192 result=0
+
+# public PoC: pcap mode recovers the target without a live endpoint
+$ python3 groundcontrol-poc.py --pcap capture.pcap
+pcap DO_REPOSITION target: x=303194920 y=354509880 z=30.0
+
+# live replay: ACK, target position, and the flag-like STATUSTEXT
+$ python3 groundcontrol-poc.py --endpoint tcp:LIVE_VEHICLE --pcap capture.pcap --duration 240
+ACK: command=192 result=0
+POS lat=... lon=... alt=30.00
+[flag-like STATUSTEXT] HTB{&lt;redacted&gt;}
+
+# submission result (public copy withholds the flag)
+You have solved GroundControl! Congratulations ktito254
+390 XP earned · rank #358 · pwn date 2026-12-10</code></pre>
+      <div class="callout"><p>The pcap is a recipe, not just evidence: its <code>DO_REPOSITION</code> names the cached objective, and the live vehicle supplies the flag in a <code>STATUSTEXT</code> only after that objective is commanded. The deeper issue is the unauthenticated, unencrypted MAVLink link and the absence of command authorization, fencing, and arming checks. The public PoC takes the endpoint and optional pcap as arguments; it contains no hardcoded target address or flag. Do not publish captured output from a live run.</p></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>GroundControl case study · ktito254</span><span>Authorized lab practice · Hack The Box · Nothing here was tested against a system without authorization · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>

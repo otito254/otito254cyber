@@ -116,6 +116,9 @@ docs/true-length-poc.py           Remote exploit (host/port required, no hardcod
 case-studies/dark-embergo.html    Dark Embargo case study (single web challenge, separate track)
 docs/dark-embergo-writeup.md      Sanitized technical writeup (flag and target redacted)
 docs/dark-embergo-poc.py          Remote php2shell exploit (URL/command required, no hardcoded target)
+case-studies/groundcontrol.html   GroundControl case study (single hardware challenge, separate track)
+docs/groundcontrol-writeup.md     Sanitized technical writeup (flag and target redacted)
+docs/groundcontrol-poc.py         MAVLink pcap/live replay (endpoint/pcap required, no hardcoded target or flag)
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
@@ -152,6 +155,10 @@ SpookyPass is a single Very Easy reversing challenge, not a machine, so it has i
 ## Pwn challenges track
 
 True Length is a single Medium pwn challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The bug is a length mismatch: `recv(..., MSG_TRUNC)` reports the true packet length while storing only 256 bytes, the preview leaks PIE/libc pointers, and `normalize_packet` memcpy's 512 bytes into a 128-byte stack buffer. The case study is `case-studies/true-length.html`, with the sanitized writeup and remote exploit in `docs/true-length-writeup.md` and `docs/true-length-poc.py`. Public copies redact the flag value and the spawned target address; the PoC takes the target host and port as arguments and prints the target flag.
+
+## Hardware challenges track
+
+GroundControl is a single Medium Hardware challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The pcap of an earlier MAVLink operator session contains a `DO_REPOSITION` to a point 1 km at 300 degrees from a four-waypoint square. The live telemetry gives no waypoint, fence, or hint; replaying the command on the live drone reaches the cached objective, where a `STATUSTEXT` carries the flag. The case study is `case-studies/groundcontrol.html`, with the sanitized writeup and PoC in `docs/groundcontrol-writeup.md` and `docs/groundcontrol-poc.py`. Public copies redact the flag value, the spawned target address, and the captured STATUSTEXT output; the PoC takes the endpoint and optional pcap and prints a flag-like STATUSTEXT when run against the live vehicle.
 
 ## Adding a new box
 
