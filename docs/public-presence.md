@@ -22,8 +22,9 @@ Marketing drafts stay local: `marketing/` is ignored by git and is never committ
 | Fortress track, status panel and profile README | n/a | 8 / 8 | Current. Akerva added 7 December 2026 as its own track: a Fortress is not a machine and its eight flags are not user/root pairs, so the machine and machine-flag counters do not move. The deployed case study and all seven documents return 200 at their local byte sizes (14873, 7034, 20496, 3394, 3944, 13461, 23955, 16480), the status panel carries the fortress row, the current-focus row reads Fortress chains, and the raw profile README shows the fortress row and the entry. |
 | Web challenges track, case study and profile entry | n/a | 1 | Current. XO XO Exploit added 9 December 2026 as a single-flag challenge track; one Very Easy web challenge, not a machine, so the machine and user/root counters do not move. The deployed case study and both documents return 200, the landing page carries the `01c / Challenges` card, and the raw profile README at b92d1dc shows the status row and the entry. |
 | Reversing challenges track, case study and profile entry | n/a | 1 | Current. SpookyPass added 9 December 2026 as a single-flag reversing track; one Very Easy reversing challenge, not a machine, so the machine and user/root counters do not move. The deployed case study, writeup and PoC return 200 at 8730, 8318 and 1800 bytes, the landing page carries the `01d / Reversing` card, and the raw profile README at 6d89d68 shows the status row and the entry. |
+| Pwn challenges track, case study and profile entry | n/a | 1 | Current. True Length added 10 December 2026 as a single-flag pwn track; one Medium pwn challenge, not a machine, so the machine and user/root counters do not move. The deployed case study, writeup and PoC return 200 at 10364, 6115 and 4974 bytes, the landing page carries the `01e / Pwn` card, and the raw profile README at fb7cd5d shows the status row and the entry. |
 
-All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434. The web challenges track agrees at one flag across the repository, the deployed case study and the profile entry. The reversing track also agrees at one flag.
+All three also agree on the CTF track: 38 of 38 flags, 35,825 points, rank 1 for Try Out 1434. The web challenges track agrees at one flag across the repository, the deployed case study and the profile entry. The reversing track also agrees at one flag. The pwn challenges track also agrees at one flag.
 
 Akerva is kept on its own row for the same reason the CTF arena is: eight standalone flags in an HTB Fortress, with their own case study, writeup, PoC, runbook, technical report and stakeholder report.
 
@@ -32,13 +33,14 @@ Akerva is kept on its own row for the same reason the CTF arena is: eight standa
 When a new case study lands:
 
 1. Add `case-studies/<box>.html` plus `docs/<box>-writeup.md`, `docs/<box>-poc.*` and `docs/<box>-assessment-report.md`.
-2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid. A non-machine engagement, such as the Fortress, the CTF arena, a web challenge or a reversing challenge, gets its own card and status row instead of a machine or flag bump.
+2. Bump the counters in `index.html` (machines pwned, flags captured) and add a card in the `#work` grid. A non-machine engagement, such as the Fortress, the CTF arena, a web challenge, a reversing challenge or a pwn challenge, gets its own card and status row instead of a machine or flag bump.
 3. Update the case study list in `README.md` and the structure block.
 4. Add the entry to the profile repo README and correct its status table.
 5. Redeploy so the site matches the repository.
-6. Point the marketing draft at the case study URL rather than the site root, then check any counters quoted in the post against the live page.
+6. Record the deployment in `docs/public-presence.md` with the deployed file sizes and the profile commit SHA, after re-reading the live page and the raw profile README.
+7. Point the marketing draft at the case study URL rather than the site root, then check any counters quoted in the post against the live page.
 
-Steps 5 and 6 assume a working credential. This machine now pushes over SSH: the key at `~/.ssh/id_ed25519` is registered on the `otito254` account, so the site repository is pushed with `git push git@github.com:otito254/otito254cyber.git main` and the profile clone with `git push git@github.com:otito254/otito254.git HEAD`. No token is stored: `~/.git-credentials` is empty and the credential helper is inert without it. After the site push lands, wait for the Vercel build, then re-read the live status panel and the raw profile README before recording the deployment.
+Steps 5 through 7 assume a working credential. This machine now pushes over SSH: the key at `~/.ssh/id_ed25519` is registered on the `otito254` account, so the site repository is pushed with `git push git@github.com:otito254/otito254cyber.git main` and the profile clone with `git push git@github.com:otito254/otito254.git HEAD`. No token is stored: `~/.git-credentials` is empty and the credential helper is inert without it. After the site push lands, wait for the Vercel build, then re-read the live status panel and the raw profile README before recording the deployment.
 
 ## Known gaps
 
