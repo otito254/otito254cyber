@@ -130,8 +130,9 @@ section + section { border-top: 1px solid var(--color-border); }
 .case-card { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
 .case-card .case-meta { color: var(--color-muted-foreground); font-family: var(--font-mono); font-size: .82rem; }
 
-.steps { counter-reset: step; display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.step { position: relative; padding: 1rem 1rem 1rem 3.6rem; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-card); }
+.steps { counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.step { position: relative; min-width: 0; overflow-wrap: anywhere; padding: 1rem 1rem 1rem 3.6rem; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-card); }
+.step span, .step code { overflow-wrap: anywhere; }
 .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; left: 1rem; top: 1rem; font-family: var(--font-mono); color: var(--color-primary); font-weight: 700; }
 .step strong { color: var(--color-foreground); }
 .step span { display: block; color: var(--color-muted-foreground); font-size: .92rem; }
