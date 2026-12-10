@@ -102,7 +102,7 @@ uid=999(ctf) gid=999(ctf) groups=999(ctf)
 HTB{<redacted>}
 ```
 
-The flag was captured and submitted. The public copy withholds the value and the target address; the local working record retains them.
+The flag was captured. The public copy withholds the value and the target address; the local working record retains them.
 
 ## 7. Remediation
 
