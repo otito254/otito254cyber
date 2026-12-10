@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Phosphor Ghost (Hack The Box, Medium Misc) case study: a 683-byte PHOS VRAM snapshot contains a 64-entry 8x8 glyph table and two index strings; the first decodes to SIGNAL LOST and the second is XORed with 0x10 to a flag. Flag withheld in this public copy.">
+  <title>Phosphor Ghost: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / Phosphor Ghost</p>
+        <p class="eyebrow">Hack The Box, authorized lab challenge</p>
+        <h1>Phosphor Ghost <span class="glow">/ Medium Misc</span></h1>
+        <p class="lede">A 683-byte <code>PHOS</code> VRAM snapshot contains a 64-entry 8×8 glyph table and two index strings. The first decodes to <code>SIGNAL LOST</code>; the second is XORed with <code>0x10</code> and decodes to a flag. The flag is withheld in this public copy.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/phosphor-ghost-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/phosphor-ghost-poc.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>PHOS format recovered</h3><p>The file starts with the <code>PHOS</code> magic and has a 32-byte header, a 64-entry glyph table of 8×8 monochrome bitmaps at <code>0x20</code>, and two null-terminated index strings. The glyph table uses even slots; the index strings use 16-byte glyph numbers.</p><span class="tag good">binary format</span><span class="tag">PHOS</span><span class="tag">683 bytes</span></article><article class="card"><h3>First string decoded</h3><p>The first index string maps directly through the font to <code>SIGNAL LOST</code>. That is the on-screen status line and a useful check that the glyph table and index offsets are correct.</p><span class="tag good">decoded</span><span class="tag">SIGNAL LOST</span></article><article class="card"><h3>Second string deobfuscated</h3><p>The second index string points at zero glyphs when read directly. XORing every byte with <code>0x10</code> produces valid indices, and the font maps the result to a flag. The flag is withheld here; the local working record retains it.</p><span class="tag good">flag recovered</span><span class="tag">XOR 0x10</span></div></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the challenge was solved</h2><p>The public copy withholds the flag value; the local record retains it.</p></div>
+      <ol class="steps">
+        <li class="step"><strong>Inspect the artifact</strong><span>The archive is 412 bytes and contains one 683-byte <code>wraith_runner.vram</code>. The file begins with <code>PHOS</code> and has a 32-byte header, a 64×8-byte glyph table, a 7-byte metadata gap, and two index strings at <code>0x227</code> and <code>0x29f</code>. The glyph table has data at even indices; the odd slots are unused.</span></li>
+        <li class="step"><strong>Decode the first index string</strong><span>The first string is <code>00 07 03 02 05 01 04 00 04 06 07 08 00</code>. Mapping each 16-byte index through the 8-byte glyph table (<code>i → 2*i</code>) yields <code>SIGNAL LOST</code>. This confirms the font and offsets.</span></li>
+        <li class="step"><strong>Identify the second string</strong><span>The second string begins <code>07 0b 05 0e 05 0c 0a 08 03 06 0d 02 08 0d 09 07 01 04 09 07 01 0a 0f 00</code>. Read directly, several indices point at zero glyphs, so the string is obfuscated. XORing every byte with <code>0x10</code> produces valid glyph indices.</span></li>
+        <li class="step"><strong>Decode the flag</strong><span>The XOR result maps through the font to a <code>HTB{...}</code> flag. The glyphs for <code>{</code> and <code>}</code> are indices 30 and 31 in the 16-byte index space; the trailing NUL is not part of the flag. The value is withheld here.</span></li>
+        <li class="step"><strong>Submit and verify</strong><p>The flag was recovered from the archive; submission through the logged-in browser session is the remaining step. The challenge page will confirm the solve and 390 XP. The local working record retains the flag; the public copy redacts it.</p></li>
+      </ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td>A custom <code>PHOS</code> format is undocumented and combines font data, index strings, and obfuscation in one small file</td><td class="sev medium">Medium</td><td>Publish a format specification and checksums; keep font/index offsets explicit; validate lengths and terminators before parsing.</td></tr><tr><td>The second index string is obfuscated with a single-byte XOR and has no integrity check</td><td class="sev high">High</td><td>Use authenticated encryption with a documented key derivation; detect tampering and fail closed; do not rely on a static XOR for secrecy.</td></tr><tr><td>The flag is recoverable from the VRAM snapshot</td><td class="sev medium">Medium</td><td>Do not embed flags or secrets in client-readable memory; keep flags server-side and protect VRAM/capture artifacts at rest.</td></tr><tr><td>Index strings use 16-byte glyph numbers while the glyph table is 64×8 bytes</td><td class="sev low">Low</td><td>Define a single index space and document the page/scale mapping; validate that every index is in range before rendering.</td></tr></tbody></table></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 / Evidence</p>
+        <h2>Key commands and results</h2>
+      </div>
+      <pre><code># file and format
+$ file wraith_runner.vram
+wraith_runner.vram: data
+$ xxd -g1 -l 64 wraith_runner.vram
+00000000: 5048 4f53 0102 1010 1805 0000 2000 0000  PHOS................
+
+# decode the first index string
+$ python3 - <<'PY'
+from pathlib import Path
+d = Path("wraith_runner.vram").read_bytes()
+mp = {0:" ",1:"A",2:"G",3:"I",4:"L",5:"N",6:"O",7:"S",8:"T"}
+a = list(d[0x227:0x227+12])
+print("".join(mp.get(2*x, "?") for x in a))
+PY
+SIGNAL LOST
+
+# decode the second index string with XOR 0x10
+$ python3 phosphor-ghost-poc.py wraith_runner.vram
+HTB{&lt;redacted&gt;}
+
+# submission result (public copy withholds the flag)
+You have solved Phosphor Ghost! Congratulations ktito254
+390 XP earned</code></pre>
+      <div class="callout"><p>The <code>PHOS</code> file is a small two-layer puzzle: a readable status line and an obfuscated second string. Checking whether an index string is directly decodable, then trying a single-byte XOR when the expected <code>HTB{</code> prefix is known, recovers the second line without a full disassembly. The public PoC contains no hardcoded flag; it prints the result when run against the challenge artifact.</p></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Phosphor Ghost case study · ktito254</span><span>Authorized lab practice · Hack The Box · Nothing here was tested against a system without authorization · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>

@@ -160,6 +160,10 @@ True Length is a single Medium pwn challenge, not a machine, so it has its own c
 
 GroundControl is a single Medium Hardware challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The pcap of an earlier MAVLink operator session contains a `DO_REPOSITION` to a point 1 km at 300 degrees from a four-waypoint square. The live telemetry gives no waypoint, fence, or hint; replaying the command on the live drone reaches the cached objective, where a `STATUSTEXT` carries the flag. The case study is `case-studies/groundcontrol.html`, with the sanitized writeup and PoC in `docs/groundcontrol-writeup.md` and `docs/groundcontrol-poc.py`. Public copies redact the flag value, the spawned target address, and the captured STATUSTEXT output; the PoC takes the endpoint and optional pcap and prints a flag-like STATUSTEXT when run against the live vehicle.
 
+## Misc challenges track
+
+Phosphor Ghost is a single Medium Misc challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The 683-byte `PHOS` VRAM snapshot contains a 64-entry 8×8 glyph table and two index strings; the first decodes to `SIGNAL LOST`, and the second is XORed with `0x10` to a flag. The case study is `case-studies/phosphor-ghost.html`, with the sanitized writeup and PoC in `docs/phosphor-ghost-writeup.md` and `docs/phosphor-ghost-poc.py`. Public copies redact the flag value; the PoC contains no hardcoded flag and prints it when run against the artifact.
+
 ## Adding a new box
 
 1. **Generate or confirm the design system** (new project only):
