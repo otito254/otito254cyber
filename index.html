@@ -305,6 +305,25 @@
       </div>
     </section>
 
+    <section id="pwn">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01e / Pwn</p>
+          <h2>Pwn challenges</h2>
+          <p>True Length is a single Medium pwn challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The bug is a length mismatch: <code>recv(..., MSG_TRUNC)</code> reports the true packet length while storing only 256 bytes, the preview leaks PIE/libc pointers, and <code>normalize</code> memcpy's 512 bytes into a 128-byte stack buffer; a ROP chain gave a shell as <code>ctf</code>.</p>
+        </div>
+        <article class="card case-card">
+          <div>
+            <h3>True Length: Medium Pwn</h3>
+            <p>The relay stored one packet length and reported another. A 512-byte packet leaked <code>pie_anchor</code> and <code>libc_anchor</code> past the 256-byte buffer; the same reported length overflowed a 128-byte stack buffer in <code>normalize_packet</code>. The ROP chain used <code>pop rdi; ret</code>, <code>/bin/sh</code>, an alignment <code>ret</code>, and <code>system</code>.</p>
+            <span class="tag good">1 flag</span><span class="tag">MSG_TRUNC</span><span class="tag">stack overflow</span><span class="tag">ROP</span>
+            <div><a class="card-link" href="case-studies/true-length.html">Read the full case study</a></div>
+          </div>
+          <div class="case-meta">HTB Challenge<br>2026-12-10<br>Medium / Pwn</div>
+        </article>
+      </div>
+    </section>
+
     <section id="approach">
       <div class="wrap">
         <div class="section-head">

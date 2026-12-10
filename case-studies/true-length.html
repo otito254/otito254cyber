@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="True Length (Hack The Box, Medium Pwn) case study: recv(..., MSG_TRUNC) reports a 512-byte packet length while storing 256, the preview leaks PIE/libc pointers, and normalize_packet overflows a 128-byte stack buffer; a ROP chain gave a shell as ctf.">
+  <title>True Length: Case Study | ktito254</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="Portfolio home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ktito254<span class="accent">//</span>lab</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Case studies / True Length</p>
+        <p class="eyebrow">Hack The Box, authorized lab challenge</p>
+        <h1>True Length <span class="glow">/ Medium Pwn</span></h1>
+        <p class="lede">The relay stored one packet length and reported another. <code>recv(..., MSG_TRUNC)</code> returns the true packet length while only the first 256 bytes are stored; the preview then leaks adjacent PIE/libc pointers, and the same length is used as a 512-byte copy into a 128-byte stack buffer. The overflow was turned into a ROP shell with <code>system("/bin/sh")</code>.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../docs/true-length-writeup.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Technical writeup</a>
+          <a class="btn btn-secondary" href="../docs/true-length-poc.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>Proof of concept</a>
+        </div>
+      </div>
+    </section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">01 / Result</p><h2>What was achieved</h2></div>
+      <div class="grid grid-3"><article class="card"><h3>Length mismatch</h3><p><code>recv()</code> with <code>MSG_TRUNC</code> returns the real datagram length, but the 256-byte <code>state.packet</code> only receives 256 bytes. The return value was treated as the number of bytes written, and later as the copy length.</p><span class="tag good">MSG_TRUNC</span><span class="tag">length confusion</span></article><article class="card"><h3>Pointer leak</h3><p>A 512-byte preview writes past the 256-byte global packet, leaking <code>pie_anchor</code> (<code>&amp;main</code>) and <code>libc_anchor</code> (<code>&amp;puts</code>) at offsets 256 and 264. The provided libc and PIE offsets were confirmed from those leaks.</p><span class="tag good">leak</span><span class="tag">PIE</span><span class="tag">libc</span></article><article class="card"><h3>ROP shell</h3><p>A 512-byte packet overflowed the 128-byte <code>normalized</code> buffer in <code>normalize_packet()</code>. The chain at offset 136 used <code>pop rdi; ret</code>, <code>/bin/sh</code>, an alignment <code>ret</code>, and <code>system</code>, giving a shell as the <code>ctf</code> user.</p><span class="tag good">ROP</span><span class="tag">stack overflow</span><span class="tag">1 flag</span></article></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">02 / Attack chain</p><h2>How the challenge fell</h2><p>The public copy withholds the flag value and the target address; the method, offsets and commands are recorded.</p></div>
+      <ol class="steps">
+        <li class="step"><strong>Unpack and identify the binary</strong><span>The archive contains a stripped ELF64 PIE executable, 14,392 bytes, plus the source, the provided libc and a Makefile. <code>file</code> confirms the x86-64 ABI and dynamic linking. The binary has PIE, NX and full RELRO, but no stack canary.</span></li>
+        <li class="step"><strong>Trace the length path</strong><span><code>receive_packet()</code> reads a hex line into a 512-byte buffer and moves it through a <code>SOCK_SEQPACKET</code> socketpair. The recv uses <code>MSG_TRUNC</code> into the 256-byte <code>state.packet</code> and stores the return value in <code>reported</code>. <code>preview_packet()</code> writes <code>reported</code> bytes from that buffer; <code>process_packet()</code> passes <code>reported</code> to <code>normalize_packet()</code>, which memcpy's it into a 128-byte stack buffer.</span></li>
+        <li class="step"><strong>Leak PIE and libc</strong><span>Send option 1 with a 512-byte packet. The preview returns 512 bytes: the 256 packet bytes, then <code>pie_anchor</code> at offset 256 and <code>libc_anchor</code> at offset 264. <code>main</code> is at PIE offset <code>0x17f0</code>; the provided libc's <code>puts</code> is at <code>0x87cc0</code>. A second leak of <code>read@got</code> at <code>0x3f98</code> returned offset <code>0x11bb80</code>, confirming the libc base.</span></li>
+        <li class="step"><strong>Trigger the stack overflow</strong><span>Send option 2 with a 512-byte packet. The first 256 bytes are controlled; the saved return address is at offset 136. The chain is <code>pop rdi; ret</code> → <code>/bin/sh</code> → <code>ret</code> (alignment) → <code>system</code> → <code>ret</code>. The extra <code>ret</code> before <code>system</code> is required for the remote stack alignment; the shorter chain did not spawn a shell.</span></li>
+        <li class="step"><strong>Read the flag</strong><span>The chain spawned a shell as <code>ctf</code> (uid 999). <code>/flag</code> is mode <code>0640 root:ctf</code>, so the shell could read it. The flag was captured and submitted; this public copy withholds the value and the target address.</span></li>
+      </ol>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head"><p class="eyebrow">03 / Findings</p><h2>Weaknesses and fixes</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation</th></tr></thead><tbody><tr><td><code>recv(..., MSG_TRUNC)</code> return value used as a copy length into a smaller buffer</td><td class="sev high">High</td><td>Use the number of bytes actually stored, or reject packets larger than the destination. Bound every copy with <code>min(reported, sizeof(dest))</code> and handle truncation explicitly.</td></tr><tr><td>Preview over-reads the 256-byte packet and writes 512 bytes to the client</td><td class="sev medium">Medium</td><td>Use explicit, bounded output lengths. Do not expose adjacent pointers; return only the bytes that were actually copied.</td></tr><tr><td>No stack canary and a reliable PIE/libc leak</td><td class="sev medium">Medium</td><td>Compile with stack canaries and keep PIE/NX/full RELRO where applicable. Treat pointer leakage as a real weakness; use controlled output and ASLR-independent logging.</td></tr><tr><td>The service account can read the flag file</td><td class="sev low">Low</td><td>Run the service with least privilege and keep flag files outside its group or reach. Use a separate low-privilege account for the relay if the flag must remain protected.</td></tr></tbody></table></div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 / Evidence</p>
+        <h2>Key commands and results</h2>
+      </div>
+      <pre><code># binary type and security properties
+$ file true-length
+true-length: ELF 64-bit LSB pie executable, x86-64, dynamically linked,
+             stripped, 14,392 bytes
+$ readelf -h true-length | grep Type
+  Type: DYN (Position-Independent Executable file)
+$ readelf -lW true-length | grep GNU_STACK
+  GNU_STACK  0x...  RW  0x10  ...   (NX enabled)
+$ readelf -dW true-length | grep -E 'BIND_NOW|FLAGS'
+  BIND_NOW  ...   (full RELRO)
+
+# the two length-sensitive calls
+$ grep -n -A3 -B1 'MSG_TRUNC\|memcpy(normalized' true_length.c
+- ssize_t reported = recv(channel[1], state.packet, STORED_BYTES, MSG_TRUNC);
++ memcpy(normalized, state.packet, reported);
+
+# leak: option 1 with a 512-byte packet; offsets 256/264 hold the anchors
+# offset 256: pie_anchor = &main (0x17f0 in the PIE)
+# offset 264: libc_anchor = &puts (0x87cc0 in the provided libc)
+# read@got at 0x3f98 leaked offset 0x11bb80, matching the provided libc
+
+# overflow: option 2 with a 512-byte packet; return address at offset 136
+# 136: pop rdi; ret   libc+0x10c08d
+# 144: /bin/sh        libc+0x1cb42f
+# 152: ret            libc+0x2882f   (alignment for system)
+# 160: system         libc+0x58750
+# 168: ret
+
+# public PoC usage; target address and flag are intentionally not included
+$ python3 poc.py --host TARGET --port PORT
+uid=999(ctf) gid=999(ctf) groups=999(ctf)
+...
+HTB{&lt;redacted&gt;}</code></pre>
+      <div class="callout"><p>The <code>MSG_TRUNC</code> return value is the true datagram length, not the number of bytes stored in the 256-byte buffer. The preview leaked adjacent pointers because it wrote that length; the normalize path copied it into a 128-byte stack buffer. A single <code>min(reported, sizeof(dest))</code> bound would have stopped the overflow. The public PoC takes the target host and port as arguments and prints the target's flag; do not publish captured output.</p></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>True Length case study · ktito254</span><span>Authorized lab work only · © <span id="year">2026</span></span></div></footer>
+</body>
+</html>

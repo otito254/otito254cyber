@@ -110,6 +110,9 @@ docs/xo-xo-exploit-poc.py         End-to-end reproduction script
 case-studies/spookypass.html      SpookyPass case study (single reversing challenge, separate track)
 docs/spookypass-writeup.md        Sanitized technical writeup (password and flag redacted)
 docs/spookypass-poc.py            Static ELF flag extractor (no hardcoded flag)
+case-studies/true-length.html     True Length case study (single pwn challenge, separate track)
+docs/true-length-writeup.md       Sanitized technical writeup (flag and target redacted)
+docs/true-length-poc.py           Remote exploit (host/port required, no hardcoded target)
 marketing/README.md             Draft index and posting rules (directory is gitignored)
 marketing/layover-*.md          Layover posts and resume lines
 marketing/stream-*.md           Stream posts and resume lines
@@ -143,6 +146,10 @@ XO XO Exploit is a single Very Easy web challenge, not a machine, so it has its 
 
 SpookyPass is a single Very Easy reversing challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The case study is `case-studies/spookypass.html`, with the sanitized writeup and static extractor in `docs/spookypass-writeup.md` and `docs/spookypass-poc.py`. Public copies redact the password and flag values; the PoC extracts the flag from the shipped binary when run.
 
+## Pwn challenges track
+
+True Length is a single Medium pwn challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The bug is a length mismatch: `recv(..., MSG_TRUNC)` reports the true packet length while storing only 256 bytes, the preview leaks PIE/libc pointers, and `normalize_packet` memcpy's 512 bytes into a 128-byte stack buffer. The case study is `case-studies/true-length.html`, with the sanitized writeup and remote exploit in `docs/true-length-writeup.md` and `docs/true-length-poc.py`. Public copies redact the flag value and the spawned target address; the PoC takes the target host and port as arguments and prints the target flag.
+
 ## Adding a new box
 
 1. **Generate or confirm the design system** (new project only):
@@ -160,7 +167,7 @@ SpookyPass is a single Very Easy reversing challenge, not a machine, so it has i
 
 3. **Add docs**: put the sanitized writeup, PoC and report in `docs/`. Redact all credentials, tokens and flag values in public copies.
 
-4. **Update the landing page**: add a card in the `#work` grid and bump the counters in the status panel. For a non-machine challenge, add its own card and status row instead (see the CTF, Fortress, web and reversing tracks).
+4. **Update the landing page**: add a card in the `#work` grid and bump the counters in the status panel. For a non-machine challenge, add its own card and status row instead (see the CTF, Fortress, web, reversing and pwn tracks).
 
 5. **Verify**: check every relative link, keyboard focus, 375/768/1024/1440 widths, and `prefers-reduced-motion`.
 
