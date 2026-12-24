@@ -1,4 +1,4 @@
-# Brevi Moduli — Operational Runbook
+# Brevi Moduli :  Operational Runbook
 
 **Challenge:** Brevi Moduli  
 **Platform:** Hack The Box (Challenges)  
@@ -6,7 +6,7 @@
 **Category:** Cryptography / RSA  
 **Target:** 154.57.164.76:36420  
 **ZIP Password:** `hackthebox`  
-**Status:** Solver ready — server instance may need restart  
+**Status:** Solver ready :  server instance may need restart  
 
 ---
 
@@ -38,14 +38,14 @@ The server (`server.py`) does the following for each of 5 rounds:
 
 ## 4. Step-by-Step Procedure
 
-### Step 1 — Download and extract
+### Step 1 :  Download and extract
 
 ```bash
 wget <challenge-zip-url>
 unzip -P hackthebox <challenge.zip>
 ```
 
-### Step 2 — Compile the C ECM binary
+### Step 2 :  Compile the C ECM binary
 
 ```bash
 gcc -o ecm_factor ecm_factor.c -lgmp -O2
@@ -53,7 +53,7 @@ gcc -o ecm_factor ecm_factor.c -lgmp -O2
 
 Requires `libgmp-dev` (GMP library).
 
-### Step 3 — Connect and solve
+### Step 3 :  Connect and solve
 
 ```bash
 python3 solve_parallel.py
@@ -68,7 +68,7 @@ The solver:
 6. Repeats for 5 rounds
 7. Collects the flag
 
-### Step 4 — Alternative: single-process solver
+### Step 4 :  Alternative: single-process solver
 
 ```bash
 python3 solve.py
@@ -90,7 +90,7 @@ For 110-bit factors, ~2,700 curves at B1=250,000 gives ~95% success probability.
 
 | Issue | Fix |
 |-------|-----|
-| Connection refused | Challenge instance may have expired — restart from HTB web interface |
+| Connection refused | Challenge instance may have expired :  restart from HTB web interface |
 | ECM times out | Increase `curves_per_proc` or `B1` |
 | Factor not found | Try larger B1 or more curves; ECM is probabilistic |
 | `libgmp` not found | Install `libgmp-dev` package |

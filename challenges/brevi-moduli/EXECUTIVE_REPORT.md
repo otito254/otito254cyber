@@ -1,11 +1,11 @@
-# Brevi Moduli — Executive Report
+# Brevi Moduli :  Executive Report
 
 **Challenge:** Brevi Moduli  
 **Platform:** Hack The Box (Challenges)  
 **Difficulty:** Very Easy  
 **Category:** Cryptography / RSA  
 **Target:** 154.57.164.76:36420  
-**Status:** Solver developed — server instance unreachable at time of writing  
+**Status:** Solver developed :  server instance unreachable at time of writing  
 
 ---
 

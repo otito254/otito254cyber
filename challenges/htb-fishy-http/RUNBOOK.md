@@ -1,4 +1,4 @@
-# RUNBOOK — HTB Fishy HTTP
+# RUNBOOK :  HTB Fishy HTTP
 
 **Challenge:** Fishy HTTP (Easy, 4.5, 260 XP)  
 **Files:** `sustraffic.pcapng`, `smphost.exe`  
@@ -28,7 +28,7 @@ The flag is split into two parts:
 
 ---
 
-## Step 1 — Extract POST Bodies from the PCAP
+## Step 1 :  Extract POST Bodies from the PCAP
 
 The pcap contains 18 TCP streams between client `10.142.0.4` and server `10.142.0.3:80`. Four POST requests on ports `49853`, `49855`, `49857`, `49859` carry feedback data:
 
@@ -49,7 +49,7 @@ pkts = rdpcap('sustraffic.pcapng')
 
 ---
 
-## Step 2 — Decode the Server Commands (`DecodeData`)
+## Step 2 :  Decode the Server Commands (`DecodeData`)
 
 ### Encoding algorithm
 
@@ -96,7 +96,7 @@ command = bytes.fromhex(hex_str).decode('ascii')
 
 ---
 
-## Step 3 — Decode the Client Responses (`EncodeData`)
+## Step 3 :  Decode the Client Responses (`EncodeData`)
 
 ### Encoding algorithm
 
@@ -122,14 +122,14 @@ decoded = base64.b64decode(b64 + '=' * ((4 - len(b64) % 4) % 4)).decode()
 
 ---
 
-## Step 4 — Recover the Flag
+## Step 4 :  Recover the Flag
 
 | Port | Decoded content | Flag part |
 |------|----------------|-----------|
-| 49853 | `windows-instanc\pakcyberbot` | — |
-| 49855 | systeminfo output | — |
+| 49853 | `windows-instanc\pakcyberbot` | |
+| 49855 | systeminfo output | |
 | 49857 | `dir C:\Temp` + `echo 'h77P_s73417hy_revSHELL}'` | **Part 2** |
-| 49859 | `dir C:\Temp` output | — |
+| 49859 | `dir C:\Temp` output | |
 
 **Flag Part 1** (from port 49856 command): `Th4ts_d07n37_`  
 **Flag Part 2** (from port 49857 command output): `h77P_s73417hy_revSHELL`
@@ -140,6 +140,6 @@ decoded = base64.b64decode(b64 + '=' * ((4 - len(b64) % 4) % 4)).decode()
 
 ## Notes
 
-- The binary `smphost.exe` is ReadyToRun native x64 — managed decompilers (dnSpy, ilspycmd on main assembly) fail; decompilation succeeded by targeting `MyProject.dll` as the single-file bundle entry point.
+- The binary `smphost.exe` is ReadyToRun native x64 :  managed decompilers (dnSpy, ilspycmd on main assembly) fail; decompilation succeeded by targeting `MyProject.dll` as the single-file bundle entry point.
 - Only non-dictionary OOV tokens in feedback bodies: `+`, `=` (base64 padding), rare `Fox`/`Yacht`.
 - The `810` digit string seen in some GET responses is a page counter, not flag data.

@@ -1,8 +1,8 @@
-# Echoes in Orbit — EXECUTIVE REPORT
+# Echoes in Orbit :  EXECUTIVE REPORT
 **Challenge:** Echoes in Orbit (HTB Satellite Exploitation Track)  
 **Target:** `154.57.164.73:37546` | **Difficulty:** Easy | **Status:** SOLVED  
 **Flag:** `HTB{2fda463da7b49ea41e7a1bd736747150}`  
-**Prepared:** 2026-12-20 | **Classification:** Internal — Authorized Lab Practice
+**Prepared:** 2026-12-20 | **Classification:** Internal :  Authorized Lab Practice
 
 ---
 

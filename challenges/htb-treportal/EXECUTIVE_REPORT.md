@@ -1,4 +1,4 @@
-# TreaPortal — EXECUTIVE_REPORT.md
+# TreaPortal :  EXECUTIVE_REPORT.md
 
 ## Executive Summary
 **Challenge:** TreaPortal (Easy, 4.6) | **Flag:** `HTB{a547b3b7113c9923a911b9e611f8d7b0}`
@@ -18,15 +18,15 @@ const node = xpath.select1(`//user[username='${username}']`, doc)
 ```
 
 Two insufficient protections exist:
-1. A `typeof` check that blocks querying other users — bypassed when `username` is a non-string (array).
-2. A denylist (`looksLikeXPathInjection`) using `String.includes()` — bypassed when input is an array because `Array.includes()` checks exact element equality, not substring presence.
+1. A `typeof` check that blocks querying other users :  bypassed when `username` is a non-string (array).
+2. A denylist (`looksLikeXPathInjection`) using `String.includes()` :  bypassed when input is an array because `Array.includes()` checks exact element equality, not substring presence.
 
 ## Attack Vector
 1. Register and log in as a normal employee (no special privileges required).
 2. Send duplicate `?username=` parameters to create a JavaScript array (e.g., `?username=attacker&username=' or '1'='1`).
 3. The array bypasses both the 403 check (`typeof [] === 'object'`) and the denylist (no element exactly matches blocked patterns).
 4. Array `toString()` joins elements with commas, producing an XPath that evaluates to `true` for all users.
-5. `xpath.select1` returns the first match — the administrator account — exposing the flag.
+5. `xpath.select1` returns the first match :  the administrator account :  exposing the flag.
 
 ## Remediation
 | Priority | Action |

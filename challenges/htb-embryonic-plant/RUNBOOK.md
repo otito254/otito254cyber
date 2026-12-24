@@ -1,4 +1,4 @@
-# Embryonic Plant — RUNBOOK.md
+# Embryonic Plant :  RUNBOOK.md
 ## Operational Guide
 
 ### Challenge Overview
@@ -9,7 +9,7 @@
 - **Files:** `crypto_embryonic_plant/server.py` (1078 bytes)
 
 ### Target
-No host to exploit — the challenge prints its parameters over the challenge service.
+No host to exploit :  the challenge prints its parameters over the challenge service.
 Retrieve them with:
 
 ```bash
@@ -47,7 +47,7 @@ The private exponent `d` is recoverable **without factoring `n`**, because the L
 1. **Recover `r`.** The recurrence is linear, so its first differences satisfy
    `Δ_i = s_i − s_{i−1} = p·Δ_{i−1} (mod r)`, i.e. `Δ_i = p^i·Δ_1 (mod r)`.
    Therefore `r` divides every quantity `Δ_i² − Δ_{i+1}·Δ_{i−1}`.
-   Take two of them and gcd — that yields `r` (768 bits) even though each value is ~1536 bits.
+   Take two of them and gcd :  that yields `r` (768 bits) even though each value is ~1536 bits.
 
 2. **Recover `p`, `q`.** Both are `< r`, so a residue modulo `r` is the exact number:
    - `p ≡ Δ_2 · Δ_1⁻¹ (mod r)`
@@ -55,7 +55,7 @@ The private exponent `d` is recoverable **without factoring `n`**, because the L
    Verify with `p*q*r == n`.
 
 3. **Recover `d` and decrypt.** `phi = (p−1)(q−1)(r−1)`, `d = e⁻¹ mod phi`,
-   `key = sha256(long_to_bytes(d))` — note this hashes the **integer** `d`,
+   `key = sha256(long_to_bytes(d))` :  note this hashes the **integer** `d`,
    not `phi` or `n`. AES-256-ECB decrypt and strip PKCS#7.
 
 ### Reproduction Steps
@@ -76,11 +76,11 @@ python3 solve.py out.txt
 - `p*q*r == n` must hold exactly (confirms all three primes are correct)
 - `(E*d) % phi == 1` must hold
 - Decrypted plaintext must carry valid PKCS#7 padding and start with `HTB{`
-- Re-run against a fresh `nc` session — identical flag (static instance)
+- Re-run against a fresh `nc` session :  identical flag (static instance)
 
 ### Pitfalls
 - **Do not factor `n`.** It is 2303 bits with three 768-bit primes; it is infeasible.
-  The LCG is the weakness — it leaks the factors instead.
+  The LCG is the weakness :  it leaks the factors instead.
 - **`long_to_bytes(d)`**, not `long_to_bytes(n)` or `phi`. The key is derived from `d`.
 - ECB mode means no IV; just decrypt the full ciphertext and unpad.
-- The seed `s0` is never needed — `q` is recoverable from any three consecutive outputs.
+- The seed `s0` is never needed :  `q` is recoverable from any three consecutive outputs.

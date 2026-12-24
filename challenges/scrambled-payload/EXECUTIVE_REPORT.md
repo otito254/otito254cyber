@@ -1,17 +1,17 @@
-# Scrambled Payload — Executive Report
+# Scrambled Payload :  Executive Report
 
 **Challenge:** Scrambled Payload  
 **Platform:** Hack The Box (Challenges)  
 **Difficulty:** Very Easy  
 **Category:** Malware Analysis / VBScript Deobfuscation  
 **Flag:** `HTB{ScR4MBL3D_VB_Scr1PT1NG}`  
-**Status:** Completed — Flag recovered
+**Status:** Completed :  Flag recovered
 
 ---
 
 ## 1. Executive Summary
 
-A VBScript payload recovered from a malware campaign was found to be heavily obfuscated ("scrambled"). Static deobfuscation reveals the script is a device-targeting logic bomb: it base64-encodes the local computer name and validates it against three hard-coded regular expressions. Only a machine whose computer name matches all patterns causes the script to print "Correct!" — on any other device it silently quits, which is why it "appears to do nothing." The specific computer name that satisfies all patterns is `HTB{ScR4MBL3D_VB_Scr1PT1NG}`, which is the flag.
+A VBScript payload recovered from a malware campaign was found to be heavily obfuscated ("scrambled"). Static deobfuscation reveals the script is a device-targeting logic bomb: it base64-encodes the local computer name and validates it against three hard-coded regular expressions. Only a machine whose computer name matches all patterns causes the script to print "Correct!" :  on any other device it silently quits, which is why it "appears to do nothing." The specific computer name that satisfies all patterns is `HTB{ScR4MBL3D_VB_Scr1PT1NG}`, which is the flag.
 
 ## 2. Technical Findings
 

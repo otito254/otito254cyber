@@ -1,4 +1,4 @@
-# Embryonic Plant — EXECUTIVE_REPORT.md
+# Embryonic Plant :  EXECUTIVE_REPORT.md
 ## Management Summary
 
 ### Outcome
@@ -16,7 +16,7 @@ also ran a linear congruential generator whose outputs were printed alongside `n
 That generator was the leak. Its recurrence `s_i = p·s_{i−1} + q (mod r)` is linear, and
 linear recurrences have a well-known property: the *second difference* of the output
 sequence reveals the modulus `r`. Once `r` is known, the two hidden primes `p` and `q`
-fall out arithmetically, because the code enforces `p, q < r` — a number reduced modulo
+fall out arithmetically, because the code enforces `p, q < r` :  a number reduced modulo
 `r` is the number itself.
 
 With `p`, `q`, `r` known, the private exponent `d` is a single modular inverse, and the
@@ -30,7 +30,7 @@ For a CTF this is a scoring win. In a real system the pattern matters more than 
   relied on for secrecy.
 - **Reusing one prime as both an RSA factor and an LCG modulus** creates a cross-domain
   leak: a weakness in the low-level generator undoes the high-level scheme.
-- **Hiding a prime with a size constraint** (`p, q < r`) is not a security measure — it
+- **Hiding a prime with a size constraint** (`p, q < r`) is not a security measure :  it
   is an invitation, because it makes the modulus recoverable by a short computation.
 
 ### Remediation (if this design were production)

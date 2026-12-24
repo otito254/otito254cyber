@@ -1,5 +1,5 @@
-# Suspicious Threat — WRITEUP.md
-# HTB Easy Forensics / Userland Rootkit Lab — Technical Deep-Dive
+# Suspicious Threat :  WRITEUP.md
+# HTB Easy Forensics / Userland Rootkit Lab :  Technical Deep-Dive
 
 **Target:** `154.57.164.75:39185`
 **Credentials:** `root:hackthebox`
@@ -19,7 +19,7 @@ sshpass -p hackthebox ssh -o StrictHostKeyChecking=no \
 ```
 
 Host details:
-- `uid=0(root)` — already root, no privesc needed.
+- `uid=0(root)` :  already root, no privesc needed.
 - Kernel `6.18.24-talos`, x86_64, containerized (overlay root, containerd mount).
 - Only `python3` available; no `gcc`, `strace`, `ltrace`, `readelf`, `objdump`, `strings`, `file`, `find` on-target.
 
@@ -51,8 +51,8 @@ objdump -d libc.hook.so.6
 ```
 
 **Dynamic symbols:**
-- `readdir`, `readdir64`, `fopen` — exported hooks
-- `orig_readdir`, `orig_readdir64`, `orig_fopen` — cached real-function pointers (`.bss`)
+- `readdir`, `readdir64`, `fopen` :  exported hooks
+- `orig_readdir`, `orig_readdir64`, `orig_fopen` :  cached real-function pointers (`.bss`)
 - Unresolved PLT: `strcmp`, `strstr`, `dlsym`, `__errno_location`
 
 **`.rodata` strings:**
@@ -91,7 +91,7 @@ Disassembly of `readdir` (0x1139):
 | `ldd` | dynamic linker | Shows rogue lib (the one thing *not* hidden) |
 | `ps`/`/proc` | `getdents64` on `/proc` | Not hooked at syscall level; process list is honest |
 
-Only **4 PIDs** exist (1, 7, 146, 157) — no hidden process. The hiding is purely filesystem/directory-level via `readdir`.
+Only **4 PIDs** exist (1, 7, 146, 157) :  no hidden process. The hiding is purely filesystem/directory-level via `readdir`.
 
 ---
 
@@ -208,7 +208,7 @@ Existing processes (sshd, python3 already running) still have the library mapped
 
 ## 6. Key Takeaways
 
-1. `/etc/ld.so.preload` is a powerful, silent persistence mechanism — audit it on every host.
+1. `/etc/ld.so.preload` is a powerful, silent persistence mechanism :  audit it on every host.
 2. A userland rootkit can make a directory "missing despite confirmed existence" by hooking `readdir`/`readdir64`.
 3. **Never trust libc-based tools on a compromised host.** Raw `getdents64`/`open`/`read` syscalls defeat `readdir`/`fopen` hooks.
 4. The rootkit was userland-only (no kernel module), so raw syscall enumeration and `/proc/*/maps` inspection reliably revealed the truth.

@@ -1,9 +1,9 @@
-# RUNBOOK.md — HTB Last Call
+# RUNBOOK.md :  HTB Last Call
 
 **Challenge:** Last Call (Easy, 4.4, 260 XP)
 **Target:** `154.57.164.70:42144`
 **Working directory:** `/home/scop/Documents/htb-lastcall`
-**Status:** Flag captured — `HTB{th3_l3ad3rb04rd_w4s_n3v3r_th3_p01nt}`
+**Status:** Flag captured :  `HTB{th3_l3ad3rb04rd_w4s_n3v3r_th3_p01nt}`
 
 ## Overview
 
@@ -52,7 +52,7 @@ nc 154.57.164.70 42144
 
 ### 2. Overwrite slot 10
 
-1. Send `1` (submit_score), then `10` (slot 10 — passes OOB bounds check).
+1. Send `1` (submit_score), then `10` (slot 10 :  passes OOB bounds check).
 2. Send exactly 48 bytes:
    - Bytes 0–3: `\x01\x00\x00\x00` (flag = 1)
    - Bytes 4–7: `\x00\x00\x00\x00` (padding)
@@ -66,7 +66,7 @@ nc 154.57.164.70 42144
 
 ## Exploit Script
 
-`/home/scop/Documents/htb-lastcall/exploit.py` — single-shot Python script performing leak + write + trigger.
+`/home/scop/Documents/htb-lastcall/exploit.py` :  single-shot Python script performing leak + write + trigger.
 
 ```bash
 python3 exploit.py

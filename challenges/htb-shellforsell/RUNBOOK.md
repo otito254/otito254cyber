@@ -1,4 +1,4 @@
-# ShellForSell — RUNBOOK.md
+# ShellForSell :  RUNBOOK.md
 # HTB Easy Sherlock / WordPress wp2shell Compromise Lab
 
 **Challenge:** ShellForSell (HTB Sherlock)
@@ -6,7 +6,7 @@
 **Difficulty:** Easy (4.7 / 26 ratings)
 **XP:** 591
 **Account:** ktito254
-**Status:** SOLVED — all 14 tasks answered
+**Status:** SOLVED :  all 14 tasks answered
 **Archive:** `/home/scop/Downloads/ShellForSell.zip` (pw: `hacktheblue`)
 **Image:** `ShellForSell/uac-admsrv01.tar.gz` (UAC triage of `admsrv01.htb`)
 **Extracted to:** `/home/scop/.hermes/cache/scratch/shellforsell/`
@@ -54,7 +54,7 @@ bodyfile/bodyfile.txt                    # TSK bodyfile (MAC times)
 
 ## 3. Task-by-Task Solution
 
-### Task 1 — When did enumeration start?
+### Task 1 :  When did enumeration start?
 **Answer:** `2026-07-31 09:09:22`
 
 First request from attacker `192.168.72.131` (WPScan):
@@ -63,62 +63,62 @@ First request from attacker `192.168.72.131` (WPScan):
 ```
 Corroborated by `debug.log` XML-extension notice at `09:09:23`.
 
-### Task 2 — Credential-stuffing attempts
+### Task 2 :  Credential-stuffing attempts
 **Answer:** `45`
 
 `POST /wp-login.php` storm from `192.168.72.131` between `09:10:04` and `09:10:06` (15 @ 04s + 25 @ 05s + 5 @ 06s). The 47th/48th wp-login POSTs at `09:16:04`/`09:16:20` are successful admin logins *after* exploitation, not stuffing.
 
-### Task 3 — Chained CVEs (ascending)
+### Task 3 :  Chained CVEs (ascending)
 **Answer:** `CVE-2026-60137, CVE-2026-63030`
 
-- `CVE-2026-63030` — WordPress REST API `/batch/v1` route confusion (pre-auth reach)
-- `CVE-2026-60137` — `WP_Query` `author__not_in` SQL injection
+- `CVE-2026-63030` :  WordPress REST API `/batch/v1` route confusion (pre-auth reach)
+- `CVE-2026-60137` :  `WP_Query` `author__not_in` SQL injection
 
 `debug.log` shows the batch request `serve_batch_request_v1` → `post_author NOT IN (1) AND 1=0 UNION ALL SELECT ...` and `WP_REST_Posts_Controller->get_items` → `WP_Query->get_posts`. Confirmed by public `wp2shell` advisories.
 
-### Task 4 — When was the vulnerability exploited?
+### Task 4 :  When was the vulnerability exploited?
 **Answer:** `2026-07-31 09:15:14`
 
 First `/?rest_route=/batch/v1` (20 batch requests total) from `192.168.72.131`.
 
-### Task 5 — Spoofed timestamp value
+### Task 5 :  Spoofed timestamp value
 **Answer:** `2020-01-01 00:00:00`
 
 Hex `0x323032302d30312d30312030303a30303a3030` injected as `post_date`/`post_date_gmt` in the UNION SELECT (decode → `2020-01-01 00:00:00`).
 
-### Task 6 — First OS-level RCE
+### Task 6 :  First OS-level RCE
 **Answer:** `2026-07-31 09:16:08`
 
 ```
 31/Jul/2026:09:16:08 GET /wp-content/plugins/wp2shell_3bc0ab20/wp2shell_3bc0ab20.php?t=...&c=id   200
 ```
 
-### Task 7 — Primary web shell path
+### Task 7 :  Primary web shell path
 **Answer:** `/var/www/html/wordpress/wp-content/plugins/wp2shell_767ea7d9/wp2shell_767ea7d9.php`
 
 Used for `pwd`, `uname -a`, `ls -la`, `cat /etc/passwd`, `ps aux` (majority of operations). First shell `wp2shell_3bc0ab20` was a test shell removed immediately after `c=id`.
 
-### Task 8 — Privileged login (password reuse)
+### Task 8 :  Privileged login (password reuse)
 **Answer:** `2026-07-31 09:23:10`
 
 `auth.log`: `Accepted password for root from 192.168.72.131` (blog credentials reused for SSH). Followed by logins at `09:32:06` and `09:33:41`.
 
-### Task 9 — Persistence file
+### Task 9 :  Persistence file
 **Answer:** `/root/.ssh/authorized_keys`
 
 Attacker added their SSH public key (comment `root@kali`) for persistent root access. `sshd_config`: `PermitRootLogin yes`.
 
-### Task 10 — DB credential-access file
+### Task 10 :  DB credential-access file
 **Answer:** `/var/www/html/wordpress/wp-config.php`
 
 `WPScan` got `HEAD /wp-config.php → 200`; `.bash_history` shows `cat /var/www/html/wordpress/wp-config.php`.
 
-### Task 11 — Full DB dump command
+### Task 11 :  Full DB dump command
 **Answer:** `mysqldump -u root -p --all-databases > config.sql`
 
 From `.bash_history` (the `wpuser` attempt preceded it; root dump succeeded).
 
-### Task 12 — When was the database dumped?
+### Task 12 :  When was the database dumped?
 **Answer:** `2026-07-31 09:27:23` (created) / `09:28:40` (completed)
 
 TSK `bodyfile` for `/root/config.sql` (1.4 MB):
@@ -126,12 +126,12 @@ TSK `bodyfile` for `/root/config.sql` (1.4 MB):
 - `mtime`/`ctime` = `1785490120` → `09:28:40 UTC`
 - `atime` = `1785490421` → `09:33:41 UTC` (re-read during SSH login)
 
-### Task 13 — WordPress admin username
+### Task 13 :  WordPress admin username
 **Answer:** `wp2_758d54eed8a9`
 
 Created via `wp_insert_user` at `09:16:20` (exploit → admin → plugin upload). Shell `wp2shell_767ea7d9` used for majority of operations; cleanup param `delete_user=wp2_758d54eed8a9&reassign=1` at `09:18:38`. (Secondary/test user `wp2_9340b7bbc696` created at `09:16:04` for the first test shell.)
 
-### Task 14 — Attacker machine user, hostname
+### Task 14 :  Attacker machine user, hostname
 **Answer:** `root, kali`
 
 SSH public-key comment in `authorized_keys`: `root@kali`; source IP `192.168.72.131`.
@@ -173,5 +173,5 @@ SSH public-key comment in `authorized_keys`: `root@kali`; source IP `192.168.72.
 
 - Offline triage images preserve evidence (logs, bodyfile, bash_history) that live response loses.
 - Correlate across sources: Apache logs (timeline), `debug.log` (exploit mechanics), `.bash_history` (attacker intent), `bodyfile` (MAC times), `authorized_keys` (persistence + identity).
-- The `wp2shell` chain needs both CVEs — neither alone gives pre-auth RCE.
+- The `wp2shell` chain needs both CVEs :  neither alone gives pre-auth RCE.
 - A `200` on `wp-config.php` via WPScan means DB credentials are already exposed.

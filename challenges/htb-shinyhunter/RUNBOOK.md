@@ -1,4 +1,4 @@
-# ShinyHunter — RUNBOOK
+# ShinyHunter :  RUNBOOK
 
 Operational guide to solving the ShinyHunter HTB challenge (Easy, 4.6, 260 XP).
 
@@ -63,6 +63,6 @@ LCG: `lcg(s) = (1664525*s + 1013904223) mod 2^32`.
 `solve.py` (see POC.md). Verified: solved on attempt 1 with `t=220`, Squirturtle.
 
 ## Files
-- `sim.py` — RNG replica (`lcg`, `generate_ids`, `starter_shiny`, `good_times`)
-- `solve.py` — live solver
-- `probe.py` — measures network delay D
+- `sim.py` :  RNG replica (`lcg`, `generate_ids`, `starter_shiny`, `good_times`)
+- `solve.py` :  live solver
+- `probe.py` :  measures network delay D

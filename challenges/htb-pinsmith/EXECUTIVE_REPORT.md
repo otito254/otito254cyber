@@ -1,4 +1,4 @@
-# EXECUTIVE REPORT — HTB PINsmith
+# EXECUTIVE REPORT :  HTB PINsmith
 
 **Challenge:** PINsmith  
 **Platform:** Hack The Box (Challenges)  
@@ -6,7 +6,7 @@
 **Target:** 154.57.164.66:34172  
 **Flag:** `HTB{3ff1c13nt_P1n_Cr4cK1nG}`  
 **Status:** SOLVED  
-**Author:** ktito254 — HTB  
+**Author:** ktito254 :  HTB  
 **Date:** 2026-12-21
 
 ---
@@ -60,5 +60,5 @@ PINsmith demonstrates how a narrow policy constraint (no adjacent repeated digit
 
 ---
 
-*Author: ktito254 — HTB*  
+*Author: ktito254 :  HTB*  
 *Date: 2026-12-21*

@@ -1,4 +1,4 @@
-# Noisy Vault — Technical Write-up
+# Noisy Vault :  Technical Write-up
 
 ## Challenge overview
 - **Name:** Noisy Vault
@@ -16,7 +16,7 @@ qubits (80 total) on `AerSimulator(method="matrix_product_state")` with a noise 
 ## How the vault works
 ### State preparation
 For each bit of the 64-bit `secret_key`, an `X` gate is applied to data qubit `i` when the
-bit is `"1"`. After preparation, data qubit `i` is in `|secret_key[i]>` — measuring it
+bit is `"1"`. After preparation, data qubit `i` is in `|secret_key[i]>` :  measuring it
 directly yields the key bit (modulo noise).
 
 ### The Oracle (one call only)
@@ -48,7 +48,7 @@ Use a CNOT from each data qubit `i` (0..15) to ancilla qubit `64 + (i % 4)`:
 ```
 CX:0,64;CX:1,65;...;CX:15,67
 ```
-This yields exactly 16 data-ancilla links and 4 active ancillas — meeting the validation
+This yields exactly 16 data-ancilla links and 4 active ancillas :  meeting the validation
 thresholds. Because the data qubit is the CNOT **control**, its computational-basis value is
 preserved; only noise disturbs it. Ancilla qubits are never measured, so entangling them does
 not alter the data readout.
@@ -62,7 +62,7 @@ negligible.
 ### Verification (local, before live)
 Simulated the full flow (prepare + CNOT circuit + idle cycles + noisy measurement) against 5
 random 64-bit keys with `qiskit`/`qiskit-aer`: 5/5 recovered exactly. Then connected to the
-live service — one oracle call, one unlock attempt, both succeeded.
+live service :  one oracle call, one unlock attempt, both succeeded.
 
 ## Live execution
 ```

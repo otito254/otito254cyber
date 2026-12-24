@@ -1,4 +1,4 @@
-# HTB Cyberpsychosis — Runbook (Operational Guide)
+# HTB Cyberpsychosis :  Runbook (Operational Guide)
 
 ## Objective
 Disarm the diamorphine LKM rootkit and retrieve the hidden flag from the target
@@ -6,9 +6,9 @@ Disarm the diamorphine LKM rootkit and retrieve the hidden flag from the target
 
 ## Target constraints
 - Shell is busybox `/bin/sh` on a serial console; `exit` panics the kernel
-  ("Attempted to kill init") — **never run `exit`**; reconnect via `nc` instead.
-- `/dev/null` is not writable — avoid redirections to `/dev/null`.
-- Long command lines are mangled by the serial shell — use short, single commands
+  ("Attempted to kill init") :  **never run `exit`**; reconnect via `nc` instead.
+- `/dev/null` is not writable :  avoid redirections to `/dev/null`.
+- Long command lines are mangled by the serial shell :  use short, single commands
   per `nc` connection.
 - One `nc` connection at a time; the VM needs boot time between connections.
 - The VM reboots between connections and may boot different kernels; the rootkit
@@ -41,14 +41,14 @@ short commands (one per line, < 80 chars):
 5. (Optional) Disarm: on a `5.15` boot, `kill -64 $$` to become root, then
    `kill -46 $$` to unhide the module, then `rmmod diamorphine` to restore the
    hooked syscalls (requires `CAP_SYS_MODULE`, which the serial-shell uid-0
-   context lacks — `CapEff: 0` — so `rmmod` returns EPERM; the data is still
+   context lacks :  `CapEff: 0` :  so `rmmod` returns EPERM; the data is still
    retrievable by direct path).
 
 ## Flag
 `HTB{N0w_Y0u_C4n_S33_m3_4nd_th3_r00tk1t_h4s_b33n_sUcc3ssfully_d3f34t3d!!}`
 
 ## Key files
-- `/home/scop/.hermes/cache/scratch/htb-cyberpsychosis/rev_cyberpsychosis/diamorphine.ko` — extracted rootkit
-- `disasm.txt` — objdump disassembly
-- `/opt/psychosis/flag.txt` (on target) — the flag
-- `/opt/psychosis/diamorphine.ko` (on target) — implanted rootkit copy
+- `/home/scop/.hermes/cache/scratch/htb-cyberpsychosis/rev_cyberpsychosis/diamorphine.ko` :  extracted rootkit
+- `disasm.txt` :  objdump disassembly
+- `/opt/psychosis/flag.txt` (on target) :  the flag
+- `/opt/psychosis/diamorphine.ko` (on target) :  implanted rootkit copy

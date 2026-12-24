@@ -1,4 +1,4 @@
-# Noise Codex — WRITEUP.md
+# Noise Codex :  WRITEUP.md
 ## Technical Deep-Dive
 
 ### Challenge Details
@@ -118,12 +118,12 @@ for i in range(0, len(bits), 8):
 | GCD of differences | `gcd(c_i - c_j)` yields small values; noise terms prevent anchor recovery |
 | Simple parity `c mod 2` | `c_i mod 2 = (d_i + b_i) mod 2`; `d_i mod 2` is random, masking `b_i` |
 | Continued fractions of `c_i/c_j` | Error `~2^-2557` too large for Legendre's theorem (`1/(2q^2) ~ 2^-4097`) |
-| Lattice (this approach) | **Succeeds** — directly targets the ACD structure |
+| Lattice (this approach) | **Succeeds** :  directly targets the ACD structure |
 
 ### Files
-- `source.py` — Challenge cipher implementation
-- `output.txt` — 328 ciphertext integers
-- `solve11.py` — Working lattice-based solver
-- `RUNBOOK.md` — Operational guide
-- `EXECUTIVE_REPORT.md` — Management summary
-- `POC.md` — Proof of concept
+- `source.py` :  Challenge cipher implementation
+- `output.txt` :  328 ciphertext integers
+- `solve11.py` :  Working lattice-based solver
+- `RUNBOOK.md` :  Operational guide
+- `EXECUTIVE_REPORT.md` :  Management summary
+- `POC.md` :  Proof of concept

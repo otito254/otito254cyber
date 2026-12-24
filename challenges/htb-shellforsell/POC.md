@@ -1,9 +1,9 @@
-# ShellForSell — POC.md
-# Working Solver / Exploit Verification — WordPress wp2shell Compromise
+# ShellForSell :  POC.md
+# Working Solver / Exploit Verification :  WordPress wp2shell Compromise
 
 **Challenge:** ShellForSell (HTB Sherlock)
 **Target:** `admsrv01.htb` (UTC)
-**Status:** SOLVED — all 14 task answers derived from the triage image
+**Status:** SOLVED :  all 14 task answers derived from the triage image
 **Extracted image:** `/home/scop/.hermes/cache/scratch/shellforsell/`
 
 ---
@@ -12,8 +12,8 @@
 
 This Sherlock provides an offline UAC triage image (no live target). The "POC" is two-fold:
 
-1. **Exploit-chain verification** — confirm the `wp2shell` chain (CVE-2026-63030 batch route confusion + CVE-2026-60137 `author__not_in` SQLi) reached OS-level RCE, using `debug.log` and Apache access logs.
-2. **Answer solver** — a Python script that re-derives all 14 Sherlock task answers directly from the extracted artifacts (access logs, `debug.log`, `.bash_history`, `authorized_keys`, TSK `bodyfile`).
+1. **Exploit-chain verification** :  confirm the `wp2shell` chain (CVE-2026-63030 batch route confusion + CVE-2026-60137 `author__not_in` SQLi) reached OS-level RCE, using `debug.log` and Apache access logs.
+2. **Answer solver** :  a Python script that re-derives all 14 Sherlock task answers directly from the extracted artifacts (access logs, `debug.log`, `.bash_history`, `authorized_keys`, TSK `bodyfile`).
 
 Neither CVE alone yields pre-auth RCE; the chain is: batch desync → unauthenticated SQLi → administrator creation → plugin webshell upload → OS command execution.
 
@@ -21,7 +21,7 @@ Neither CVE alone yields pre-auth RCE; the chain is: batch desync → unauthenti
 
 ## 2. Exploit-Chain Verification (from triage image)
 
-### 2.1 CVE-2026-63030 — REST API batch route confusion
+### 2.1 CVE-2026-63030 :  REST API batch route confusion
 
 `debug.log` records the batch processor dispatching the posts handler:
 ```
@@ -34,7 +34,7 @@ Access log confirms the unauthenticated trigger:
 31/Jul/2026:09:15:14 GET /?rest_route=/batch/v1  ...   (from 192.168.72.131)
 ```
 
-### 2.2 CVE-2026-60137 — `author__not_in` SQL injection
+### 2.2 CVE-2026-60137 :  `author__not_in` SQL injection
 
 `debug.log` shows the injected UNION SELECT reaching `WP_Query`:
 ```
@@ -45,7 +45,7 @@ Spoofed timestamp hex (decodes to `2020-01-01 00:00:00`):
 0x323032302d30312d30312030303a30303a3030
 ```
 
-### 2.3 RCE — administrator → plugin webshell
+### 2.3 RCE :  administrator → plugin webshell
 
 `wp_insert_user` warnings at `09:16:04` and `09:16:20` confirm admin creation. Plugin upload at `09:16:05`. First OS command execution:
 ```
@@ -62,7 +62,7 @@ Save as `solve_shellforsell.py` in the extracted image directory and run with `p
 ```python
 #!/usr/bin/env python3
 """
-ShellForSell Sherlock solver — re-derives all 14 task answers from the
+ShellForSell Sherlock solver :  re-derives all 14 task answers from the
 offline UAC triage image.
 
 Run from the extracted image directory:
@@ -232,7 +232,7 @@ def main():
 
     # ---------- Output ----------
     print("=" * 60)
-    print("ShellForSell Sherlock — Solver Output")
+    print("ShellForSell Sherlock :  Solver Output")
     print("=" * 60)
     print(f"Task 1  Enumeration start          : {t1_fmt}")
     print(f"Task 2  Credential-stuffing attempts: {t2}")
@@ -268,7 +268,7 @@ Expected output (all 14 answers):
 
 ```
 ============================================================
-ShellForSell Sherlock — Solver Output
+ShellForSell Sherlock :  Solver Output
 ============================================================
 Task 1  Enumeration start          : 2026-07-31 09:09:22
 Task 2  Credential-stuffing attempts: 45

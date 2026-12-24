@@ -1,4 +1,4 @@
-# ShinyHunter — POC (Proof of Concept / Working Solver)
+# ShinyHunter :  POC (Proof of Concept / Working Solver)
 
 **Target:** `154.57.164.68:33763`
 **Flag:** `HTB{th3_sh1n1ng_3x4mp13_0f_l0w_r4nd0mn3s5}`
@@ -14,7 +14,7 @@ cd /home/scop/.hermes/cache/scratch/htb-shinyhunter
 python3 -c "import sim; print('sim ok')"
 ```
 
-## 2. `sim.py` — offline RNG replica (validated against `chall.py`)
+## 2. `sim.py` :  offline RNG replica (validated against `chall.py`)
 ```python
 import random
 
@@ -55,7 +55,7 @@ def good_times(mac_int, tmin=18, tmax=200000):
     return out
 ```
 
-## 3. `solve.py` — live solver (final, solves on attempt 1)
+## 3. `solve.py` :  live solver (final, solves on attempt 1)
 ```python
 #!/usr/bin/env python3
 import socket, sys, time, re, select

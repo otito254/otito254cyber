@@ -1,12 +1,12 @@
-# Assistant — RUNBOOK.md
-# HTB Sherlock — Assistant (DFIR)
+# Assistant :  RUNBOOK.md
+# HTB Sherlock :  Assistant (DFIR)
 
 ## Source
-Research note reconstructed from public HTB metadata — no local solution artifacts on disk. The official HTB writeup is **locked** (encrypted per platform guidelines, available to recruiters on request; writeup locked until Sherlock retirement).
+Research note reconstructed from public HTB metadata :  no local solution artifacts on disk. The official HTB writeup is **locked** (encrypted per platform guidelines, available to recruiters on request; writeup locked until Sherlock retirement).
 Category: DFIR · Difficulty: Very Easy · Rating 4.4★ (71 votes) · 1422 points · 19 Nov 2026
 
 ## Challenge type
-catgrep-style DFIR investigation — players examine supplied forensic evidence and answer guided questions.
+catgrep-style DFIR investigation :  players examine supplied forensic evidence and answer guided questions.
 
 ## Publicly known facts
 - Name: Assistant

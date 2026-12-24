@@ -1,4 +1,4 @@
-# NoRadar — RUNBOOK.md
+# NoRadar :  RUNBOOK.md
 ## Operational Guide
 
 ### Challenge Overview
@@ -16,9 +16,9 @@
 - tag 4: texture table (`htb`, `floor`, `green_cube`)
 
 The game spawns three kinds of green cubes:
-- `green_cube1` — decoys, spawned where `(x+y) % 15 == 0 && y % 8 == 0`, and they chase the player.
-- `green_cube2` — decoys, spawned where `(x+y) % 5 == 0 && y % 3 == 0`, static.
-- `green_cube3` — the target. Called exactly once from `main`, and the only instance wired to `green_cube3_update`, which walks a hardcoded waypoint table in `.rodata`.
+- `green_cube1` :  decoys, spawned where `(x+y) % 15 == 0 && y % 8 == 0`, and they chase the player.
+- `green_cube2` :  decoys, spawned where `(x+y) % 5 == 0 && y % 3 == 0`, static.
+- `green_cube3` :  the target. Called exactly once from `main`, and the only instance wired to `green_cube3_update`, which walks a hardcoded waypoint table in `.rodata`.
 
 ### The Signal
 The flag is **not** in any texture or in the maze. It is encoded in the *trajectory* of the single `green_cube3` entity. The waypoint table is at file offset `0x5060` in `noradar`:
@@ -56,7 +56,7 @@ The flag is **not** in any texture or in the maze. It is encoded in the *traject
 
 ### Dependencies
 - Python 3 (standard library only: `struct`)
-- No SDL/game runtime required — pure static analysis
+- No SDL/game runtime required :  pure static analysis
 
 ### Notes
 - The map's first byte per cell is the collision value; the green/blue channels are decorative and do not carry the flag.

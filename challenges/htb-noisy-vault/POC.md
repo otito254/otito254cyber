@@ -1,4 +1,4 @@
-# Noisy Vault — Proof of Concept
+# Noisy Vault :  Proof of Concept
 
 ## Summary
 Solving script for the HTB "Noisy Vault" quantum challenge. Recovers the 64-bit vault access
@@ -101,10 +101,10 @@ $ qenv/bin/python solve.py
 - A CNOT with a data qubit as **control** leaves the data qubit's computational-basis value unchanged, so measuring the data qubits still reveals the key (control is untouched by an ideal CNOT).
 - CNOTs to ancilla qubits satisfy the oracle's structural-activity validation (`data_ancilla_links >= 16`, `active_ancillas >= 4`) without corrupting the data readout.
 - The noise model (~1% measurement, ~2% two-qubit, ~1.4% single-qubit depolarizing + amplitude damping, plus 6 idle `id` cycles) flips only a small fraction of shots per bit. With 4096 shots, per-bit majority vote recovers the key with overwhelming probability (verified 5/5 locally with random keys before connecting).
-- Only **one** oracle call and **one** unlock attempt are needed — both succeeded on the live service.
+- Only **one** oracle call and **one** unlock attempt are needed :  both succeeded on the live service.
 
 ## Files
-- `solve.py` — live solver used against `154.57.164.71:35512` (this POC)
-- `WRITEUP.md` — technical deep-dive
-- `RUNBOOK.md` — operational procedure
-- `EXECUTIVE_REPORT.md` — management summary
+- `solve.py` :  live solver used against `154.57.164.71:35512` (this POC)
+- `WRITEUP.md` :  technical deep-dive
+- `RUNBOOK.md` :  operational procedure
+- `EXECUTIVE_REPORT.md` :  management summary

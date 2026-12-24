@@ -17,10 +17,10 @@ A quantum internet prototype requires constructing a 5-qubit gate sequence that 
 4. No share is all-zeros or all-ones (trivial states rejected)
 
 ## Solution Approach
-1. **Understand the constraints** — Three qubits must be correlated, two must be correlated, groups must differ
-2. **Use Hadamard gates** — Create superposition on qubits 0 and 2 (avoids trivial all-0/all-1)
-3. **Use CNOT gates** — Copy measurements to create within-group correlations
-4. **Send the gate sequence** — `H:0;CX:0,1;CX:0,3;H:2;CX:2,4`
+1. **Understand the constraints** :  Three qubits must be correlated, two must be correlated, groups must differ
+2. **Use Hadamard gates** :  Create superposition on qubits 0 and 2 (avoids trivial all-0/all-1)
+3. **Use CNOT gates** :  Copy measurements to create within-group correlations
+4. **Send the gate sequence** :  `H:0;CX:0,1;CX:0,3;H:2;CX:2,4`
 
 ## Technical Implementation
 
@@ -39,17 +39,17 @@ H:0;CX:0,1;CX:0,3;H:2;CX:2,4
 ```
 
 ### How It Works
-- **H:0** — Hadamard on qubit 0: creates superposition (|0⟩ + |1⟩)/√2
-- **CX:0,1** — CNOT: qubit 1 becomes correlated with qubit 0 (same measurement)
-- **CX:0,3** — CNOT: qubit 3 becomes correlated with qubit 0 (same measurement)
-- **H:2** — Hadamard on qubit 2: independent superposition
-- **CX:2,4** — CNOT: qubit 4 becomes correlated with qubit 2
+- **H:0** :  Hadamard on qubit 0: creates superposition (|0⟩ + |1⟩)/√2
+- **CX:0,1** :  CNOT: qubit 1 becomes correlated with qubit 0 (same measurement)
+- **CX:0,3** :  CNOT: qubit 3 becomes correlated with qubit 0 (same measurement)
+- **H:2** :  Hadamard on qubit 2: independent superposition
+- **CX:2,4** :  CNOT: qubit 4 becomes correlated with qubit 2
 
 The two groups have independent superposition sources, so their measurement patterns differ across all 256 shots, while within each group all qubits produce identical patterns.
 
 ### Quantum Principles
-- **Hadamard gate (H)**: Creates superposition — essential to avoid trivial all-0/all-1 states
-- **CNOT gate (CX)**: Entangles two qubits — target takes the value of control (perfect correlation)
+- **Hadamard gate (H)**: Creates superposition :  essential to avoid trivial all-0/all-1 states
+- **CNOT gate (CX)**: Entangles two qubits :  target takes the value of control (perfect correlation)
 - **Measurement**: Running 256 shots produces a consistent bitstring for correlated qubits
 
 ## Execution Results
@@ -61,17 +61,17 @@ Hyperlink initialized successfully! Connection ID: HTB{4_57r4ng3_gr33nb3rg3r_h0r
 ```
 
 ## Security Implications
-1. **Quantum circuits must satisfy specific measurement correlations** — designed to verify correct entanglement patterns
-2. **Trivial states are rejected** — all-0/all-1 circuits are considered invalid (too easy)
-3. **CNOT provides perfect correlation** — target always matches control
-4. **Independent superposition sources produce different patterns** — satisfies the "groups must differ" constraint
+1. **Quantum circuits must satisfy specific measurement correlations** :  designed to verify correct entanglement patterns
+2. **Trivial states are rejected** :  all-0/all-1 circuits are considered invalid (too easy)
+3. **CNOT provides perfect correlation** :  target always matches control
+4. **Independent superposition sources produce different patterns** :  satisfies the "groups must differ" constraint
 
 ## Key Learnings
-1. Quantum circuits can encode validation logic — the server simulates and checks measurement statistics
+1. Quantum circuits can encode validation logic :  the server simulates and checks measurement statistics
 2. Hadamard creates randomness/superposition; CNOT creates deterministic correlation
 3. Combining both allows satisfying complex multi-qubit constraints
 4. The challenge teaches fundamental quantum computing concepts (superposition, entanglement, measurement correlation)
-5. Input validation is strict — format must be `<gate>:<params>` separated by semicolons
+5. Input validation is strict :  format must be `<gate>:<params>` separated by semicolons
 
 ## Artifacts
 - Exploit: `exploit.py`
@@ -81,8 +81,8 @@ Hyperlink initialized successfully! Connection ID: HTB{4_57r4ng3_gr33nb3rg3r_h0r
 For quantum challenges:
 1. Read the server logic to understand validation constraints
 2. Map constraints to quantum gates (superposition for randomness, CNOT for correlation)
-3. Avoid trivial states — always include H gates
-4. Test iteratively — the server gives immediate feedback
+3. Avoid trivial states :  always include H gates
+4. Test iteratively :  the server gives immediate feedback
 
 ## Flag
 `HTB{4_57r4ng3_gr33nb3rg3r_h0rn3_z31L1ng3r_57473_1n1714L1z35_7h3_hyp3rL1nk!}`

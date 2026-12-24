@@ -1,4 +1,4 @@
-# EXECUTIVE REPORT — HTB Fishy HTTP
+# EXECUTIVE REPORT :  HTB Fishy HTTP
 
 **Challenge:** Fishy HTTP (Easy, 4.5, 260 XP)  
 **Files analyzed:** `sustraffic.pcapng`, `smphost.exe`  
@@ -15,7 +15,7 @@ The Fishy HTTP challenge involves analyzing a suspicious program (`smphost.exe`)
 2. The **client** decodes the commands, executes them via `cmd.exe`, and POSTs the output back to the server.
 3. The command output is **base64-encoded and obfuscated** by interleaving random dictionary words between each base64 character.
 
-By extracting the four POST request bodies from the packet capture, decoding the server's HTML-encoded commands, and reversing the client's response encoding, both flag parts were recovered — Part 1 from the command itself on port 49856, Part 2 from the command output on port 49857.
+By extracting the four POST request bodies from the packet capture, decoding the server's HTML-encoded commands, and reversing the client's response encoding, both flag parts were recovered :  Part 1 from the command itself on port 49856, Part 2 from the command output on port 49857.
 
 ---
 

@@ -1,4 +1,4 @@
-# POC — HTB "Not Posixtive"
+# POC :  HTB "Not Posixtive"
 
 **Challenge:** Not Posixtive  
 **Target:** `154.57.164.78:33046`  
@@ -8,7 +8,7 @@
 
 ## 1. Exploit concept
 
-`server.py` evaluates `mode` via `eval()` after a denylist that bans `-` but not `~`. `eval("~0") == -1`, so `mode` goes negative. `z = -returncode`, so ordinary exit codes `{1, 2}` produce the required win pair `{-1, -2}` — no signals needed.
+`server.py` evaluates `mode` via `eval()` after a denylist that bans `-` but not `~`. `eval("~0") == -1`, so `mode` goes negative. `z = -returncode`, so ordinary exit codes `{1, 2}` produce the required win pair `{-1, -2}` :  no signals needed.
 
 `grep` provides rc 1 (pattern not found) and rc 2 (missing file) deterministically.
 
@@ -29,7 +29,7 @@ Winning tuple:
 ```python
 #!/usr/bin/env python3
 """
-Not Posixtive — HTB Misc / Coding (Easy)
+Not Posixtive :  HTB Misc / Coding (Easy)
 Solver: negative mode via unary ~ bypass; grep returncodes {1,2} -> {-1,-2}.
 
 Target: 154.57.164.78:33046

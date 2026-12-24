@@ -1,4 +1,4 @@
-# Scrambled Payload — Operational Runbook
+# Scrambled Payload :  Operational Runbook
 
 **Challenge:** Scrambled Payload  
 **Platform:** Hack The Box (Challenges)  
@@ -10,7 +10,7 @@
 
 ## 1. Objective
 
-Analyze a scrambled VBScript payload (`payload.vbs`, inside a ZIP protected with password `hackthebox`) recovered from a malware campaign. The payload appears to do nothing because it targets a specific device. Deobfuscate the script, reconstruct the validation logic, and determine the target computer name — which is the flag.
+Analyze a scrambled VBScript payload (`payload.vbs`, inside a ZIP protected with password `hackthebox`) recovered from a malware campaign. The payload appears to do nothing because it targets a specific device. Deobfuscate the script, reconstruct the validation logic, and determine the target computer name :  which is the flag.
 
 ## 2. Prerequisites
 
@@ -19,14 +19,14 @@ Analyze a scrambled VBScript payload (`payload.vbs`, inside a ZIP protected with
 
 ## 3. Step-by-Step Procedure
 
-### Step 1 — Extract the payload
+### Step 1 :  Extract the payload
 
 ```bash
 unzip -P hackthebox <challenge.zip> -d extracted/
 # extracting: payload.vbs  (60 KB, single line, no line terminators)
 ```
 
-### Step 2 — Identify the obfuscation
+### Step 2 :  Identify the obfuscation
 
 The VBScript:
 1. Builds object names via `Chr((a*b)mod 256)` arithmetic (e.g. `ADODB.Stream`, `MSXML2.DOMDocument`, `WScript.Network`, `RegExp`).
@@ -35,7 +35,7 @@ The VBScript:
    `d="":for i=0to N:d=d+Chr((Array(...)(i) OP OFF)mod 256):Next:Execute d`
    where OP ∈ {`+`, `*`, `xor`}.
 
-### Step 3 — Decode the outer base64 blob
+### Step 3 :  Decode the outer base64 blob
 
 ```python
 import base64, re
@@ -44,7 +44,7 @@ blob = re.search(r'A\.text\s*=\s*"([A-Za-z0-9+/]{80,}={0,2})"', code).group(1)
 layer0 = base64.b64decode(blob).decode()
 ```
 
-### Step 4 — Decode each scramble chunk
+### Step 4 :  Decode each scramble chunk
 
 Each chunk: `Chr((Array(arr)(i) OP OFF)mod 256)` for `i` in `0..N`.  
 Decode with cyclic array indexing `arr[i % len(arr)]`:
@@ -57,11 +57,11 @@ Decode with cyclic array indexing `arr[i % len(arr)]`:
 
 Concatenate all 9 decoded chunks in order → the full deobfuscated VBScript.
 
-### Step 5 — Resolve remaining `Chr()` expressions
+### Step 5 :  Resolve remaining `Chr()` expressions
 
 Replace `Chr((a*b)mod 256)` and `Chr(N)` with their literal characters to get plain VBScript.
 
-### Step 6 — Reconstruct the validation logic
+### Step 6 :  Reconstruct the validation logic
 
 The deobfuscated script:
 1. `b.WriteText(WScript.Network.ComputerName)` → ADODB.Stream
@@ -74,7 +74,7 @@ The 3 patterns:
 - Pattern 2: `^[{Sp][F7H][R1t]...[r39]$` (36 char-class positions)
 - Pattern 3: `^[WoS][cFe][_yR]...[of9]$` (36 char-class positions)
 
-### Step 7 — Solve for the target string
+### Step 7 :  Solve for the target string
 
 The target `n.text` = base64(computer name) must satisfy all 3 patterns. Intersect the char-class sets at each position:
 
@@ -82,7 +82,7 @@ The target `n.text` = base64(computer name) must satisfy all 3 patterns. Interse
 S = SFRCe1NjUjRNQkwzRF9WQl9TY3IxUFQxTkd9
 ```
 
-### Step 8 — Decode to recover the flag
+### Step 8 :  Decode to recover the flag
 
 ```python
 import base64
@@ -91,7 +91,7 @@ print(base64.b64decode(S).decode())
 # HTB{ScR4MBL3D_VB_Scr1PT1NG}
 ```
 
-The target computer name is `HTB{ScR4MBL3D_VB_Scr1PT1NG}` — this is the flag.
+The target computer name is `HTB{ScR4MBL3D_VB_Scr1PT1NG}` :  this is the flag.
 
 ## 4. Key Artifacts
 

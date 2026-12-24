@@ -1,4 +1,4 @@
-# HTB First Contact — Writeup
+# HTB First Contact :  Writeup
 
 ## Challenge Information
 - **Name**: First Contact
@@ -29,11 +29,11 @@ When will it be visible next?>
 ```
 
 Key observations:
-1. **Raw TCP** — Browser sends `GET /`, server tries to parse as timestamp → fails
-2. **3 rounds** — Sat 1, Sat 2, Sat 3 with fresh randomized TLEs each round
+1. **Raw TCP** :  Browser sends `GET /`, server tries to parse as timestamp → fails
+2. **3 rounds** :  Sat 1, Sat 2, Sat 3 with fresh randomized TLEs each round
 3. **24-hour prediction** from connection time
 4. **All windows** in 24h, not just the next one
-5. **Skip current window** — If satellite already >30° at epoch
+5. **Skip current window** :  If satellite already >30° at epoch
 
 ### Orbital Mechanics Background
 TLEs (Two-Line Elements) are **mean orbital elements fitted for the SGP4 propagator**. Using a Kepler solver (Newtonian two-body) introduces kilometers of position error because TLEs account for:
@@ -149,16 +149,16 @@ Round 4: Flag returned → HTB{s4tell1735_4r3_4_d15h_b357_53rv3d_c0ld!}
 | Missing current-window skip | Wrong first rise time | Filter sets without preceding rise |
 
 ## Edge Cases Encountered
-1. **0 windows** — Valid! Some sat/station combos never exceed 30° in 24h (inclination mismatch)
-2. **Long passes** — Up to 10+ minutes at high elevation
-3. **Multiple passes** — 3-5 windows typical per 24h for LEO satellites
+1. **0 windows** :  Valid! Some sat/station combos never exceed 30° in 24h (inclination mismatch)
+2. **Long passes** :  Up to 10+ minutes at high elevation
+3. **Multiple passes** :  3-5 windows typical per 24h for LEO satellites
 
 ## Flag
 `HTB{s4tell1735_4r3_4_d15h_b357_53rv3d_c0ld!}`
 
 ## Next Steps
-Proceed to **Baby Frame** — CCSDS space packet construction and spacecraft communication.
+Proceed to **Baby Frame** :  CCSDS space packet construction and spacecraft communication.
 
 ---
 
-*Solver available at `/tmp/sat_env/solve_find_events.py` — reusable for similar orbital pass prediction challenges.*
+*Solver available at `/tmp/sat_env/solve_find_events.py` :  reusable for similar orbital pass prediction challenges.*

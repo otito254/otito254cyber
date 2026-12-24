@@ -1,13 +1,13 @@
-# Quantum-Safe — RUNBOOK.md
+# Quantum-Safe :  RUNBOOK.md
 # HTB Crypto Challenge (Easy)
 
 ## Objective
 Recover the flag from `output.txt` given `source.sage`.
 
 ## Files
-- `crypto_quantum_safe/source.sage` — encryption algorithm + public key
-- `crypto_quantum_safe/output.txt` — 47 encrypted rows (one per flag char)
-- `solve.py` — brute-force solver
+- `crypto_quantum_safe/source.sage` :  encryption algorithm + public key
+- `crypto_quantum_safe/output.txt` :  47 encrypted rows (one per flag char)
+- `solve.py` :  brute-force solver
 
 ## Encryption (from source.sage)
 ```
@@ -48,4 +48,4 @@ adj(pubkey):
 - Unique solution (1 of 1331 candidates validated across all 47 rows).
 
 ## Verification
-Run `python3 solve.py` — prints the single solution and flag. All rows integral; `v[1],v[2]` ∈ [0,100]; `v[0]` printable ASCII.
+Run `python3 solve.py` :  prints the single solution and flag. All rows integral; `v[1],v[2]` ∈ [0,100]; `v[0]` printable ASCII.

@@ -1,4 +1,4 @@
-# Writeup — Protein Cookies
+# Writeup :  Protein Cookies
 
 ## Challenge
 HTB "Protein Cookies" (Easy). Web/crypto. Portal gates `/program` behind a cookie-based login.

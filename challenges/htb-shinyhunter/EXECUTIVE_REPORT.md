@@ -1,4 +1,4 @@
-# ShinyHunter — Executive Report
+# ShinyHunter :  Executive Report
 
 **Challenge:** ShinyHunter (HTB, Easy, 4.6 difficulty, 260 XP)
 **Status:** ✅ Solved
@@ -13,7 +13,7 @@ force `formatted_time` to a value at which a starter is shiny, select it, and
 receive the flag.
 
 ## Impact
-Retrieving the challenge flag. No production systems affected — this was an
+Retrieving the challenge flag. No production systems affected :  this was an
 authorized Hack The Box lab exercise.
 
 ## Root cause (business view)

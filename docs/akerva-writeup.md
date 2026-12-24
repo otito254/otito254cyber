@@ -3,7 +3,7 @@
 **Target:** Akerva Fortress (HTB Fortress), isolated lab instance
 **Date:** 2026-12-07
 **Author:** ktito254
-**Classification:** Lab writeup — flags and credentials withheld
+**Classification:** Lab writeup :  flags and credentials withheld
 
 > This is a sanitized writeup for a public/portfolio audience. The eight flag values and the
 > recovered account password are intentionally omitted. The full chain was executed and verified
@@ -83,7 +83,7 @@ as an unprivileged account, and remove arbitrary read from production.
 ## 6. The debug console
 
 The app ran Werkzeug's debug console with `debug=True`. The PIN is derived from machine-specific
-values — username, module, app name, module path, MAC address and machine ID — all of which were
+values :  username, module, app name, module path, MAC address and machine ID :  all of which were
 discoverable from the app or the network. Reconstructing the PIN gave Python code execution as the
 application user.
 
@@ -127,7 +127,7 @@ encoding is obfuscation, not protection.
 5. **Debug consoles are RCE.** Remove them from production; never expose them to a network.
 6. **Patch management is a security control.** An outdated `sudo` can undo every app-layer fix.
 7. **Defense in depth matters.** The instance had key-only SSH, authenticated file access, a PIN
-   on the console, and password-protected sudo — and it still fell, because each control was
+   on the console, and password-protected sudo :  and it still fell, because each control was
    bypassed or insufficient. Assume any single control can be bypassed and design for it.
 
 ---

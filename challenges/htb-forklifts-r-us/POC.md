@@ -1,4 +1,4 @@
-# POC — Forklifts R Us (HTB Challenge)
+# POC :  Forklifts R Us (HTB Challenge)
 
 **Challenge:** Forklifts R Us  
 **Target:** `154.57.164.68:31687`  
@@ -27,7 +27,7 @@ This PoC demonstrates that selecting menu option 3 ("Diagnostic tests") enters a
 ```python
 #!/usr/bin/env python3
 """
-Forklifts R Us — HTB Challenge PoC / Solver
+Forklifts R Us :  HTB Challenge PoC / Solver
 
 Connects to the management console, selects option 3 (Diagnostic tests)
 to enter the Forth interpreter, then uses `s" <cmd>" system` to execute

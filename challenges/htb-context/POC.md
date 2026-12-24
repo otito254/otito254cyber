@@ -1,5 +1,5 @@
-# Context — POC.md
-# HTB Fortress — Context — Proof of Concept / Solver Notes
+# Context :  POC.md
+# HTB Fortress :  Context :  Proof of Concept / Solver Notes
 
 ## Status
 No local solver script, flag hashes, or task answers exist for Context on disk.

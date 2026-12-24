@@ -1,4 +1,4 @@
-# Distract and Destroy — Executive Report
+# Distract and Destroy :  Executive Report
 
 ## Summary
 - **Challenge:** Distract and Destroy (HTB)

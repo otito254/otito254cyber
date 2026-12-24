@@ -1,4 +1,4 @@
-# WRITEUP — HTB "Not Posixtive"
+# WRITEUP :  HTB "Not Posixtive"
 
 **Challenge:** Not Posixtive  
 **Category:** Misc / Coding  
@@ -12,11 +12,11 @@
 ## 1. Challenge overview
 
 The service is a menu-driven Python program (`server.py`). The player sets:
-1. `mode` — an arithmetic operand (`eval`-ed)
-2. `bin` — a binary name (≤4 chars, `[a-zA-Z.]`)
-3. `args` — a comma pair `(arg1, arg2)` (≤13 chars each, `[a-zA-Z.]`)
-4. `switches` — a comma pair `(switch1, switch2)` (≤13 chars each, `[a-zA-Z.]`)
-5. `check_win` — runs the two subprocess calls and checks the win condition
+1. `mode` :  an arithmetic operand (`eval`-ed)
+2. `bin` :  a binary name (≤4 chars, `[a-zA-Z.]`)
+3. `args` :  a comma pair `(arg1, arg2)` (≤13 chars each, `[a-zA-Z.]`)
+4. `switches` :  a comma pair `(switch1, switch2)` (≤13 chars each, `[a-zA-Z.]`)
+5. `check_win` :  runs the two subprocess calls and checks the win condition
 
 `execute(bin, switch, compl, mode)` runs:
 ```python
@@ -63,7 +63,7 @@ So `mode = -1` passes validation. Then:
 ```
 z = returncode * mode = -returncode
 ```
-To get `z = {-1, -2}` we need returncodes `{1, 2}` — ordinary exit codes, no signals required.
+To get `z = {-1, -2}` we need returncodes `{1, 2}` :  ordinary exit codes, no signals required.
 
 `grep` is the ideal binary:
 - rc 0: pattern found
@@ -80,11 +80,11 @@ Target cwd is `/c` and `flag.txt` exists there (read by `check_win()`), so:
 
 | Menu | Value | `eval`/result | Subprocess | rc | z = rc × mode |
 |------|-------|---------------|------------|----|---------------|
-| 1 mode | `~0` | `-1` | — | — | `-1` |
-| 2 bin | `grep` | — | `grep zzzz flag.txt` | 1 | `-1` |
-| 3 args | `flag.txt,y` | — | `grep x y` | 2 | `-2` |
-| 4 switches | `zzzz,x` | — | — | — | — |
-| 5 check | — | — | — | — | WIN |
+| 1 mode | `~0` | `-1` | | :  | `-1` |
+| 2 bin | `grep` | | `grep zzzz flag.txt` | 1 | `-1` |
+| 3 args | `flag.txt,y` | | `grep x y` | 2 | `-2` |
+| 4 switches | `zzzz,x` | | :  | | :  |
+| 5 check | | :  | | :  | WIN |
 
 Verification:
 - `debug = (-1, -2)`
@@ -135,5 +135,5 @@ See `POC.md`. The driver connects over raw TCP, waits for each menu prompt, send
 
 1. **Denylists are fragile.** Blacklisting `-` but not `~` left a unary-operator escape hatch that `eval()` happily accepts.
 2. **Re-examine "impossible" constraints.** Signal deaths looked required, but a negative `mode` converted the problem to trivial exit codes `{1, 2}`.
-3. **`grep` is a reliable rc oracle.** rc 0/1/2 are deterministic and fast — ideal for precision returncode targeting.
+3. **`grep` is a reliable rc oracle.** rc 0/1/2 are deterministic and fast :  ideal for precision returncode targeting.
 4. **Always validate the computed value, not just the input characters.** A value check (`mode > 0`) would have closed this bypass entirely.

@@ -1,4 +1,4 @@
-# Quantum-Safe — POC.md
+# Quantum-Safe :  POC.md
 # Working solver / exploit
 
 ## How to run

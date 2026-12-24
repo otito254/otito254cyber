@@ -1,4 +1,4 @@
-# POC — TrueSecrets
+# POC :  TrueSecrets
 
 ## Solver script (bash)
 ```bash

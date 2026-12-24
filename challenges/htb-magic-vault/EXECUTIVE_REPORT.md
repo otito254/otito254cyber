@@ -1,4 +1,4 @@
-# Magic Vault — Executive Report
+# Magic Vault :  Executive Report
 
 ## Challenge
 HTB blockchain lab "Magic Vault" (Easy), target `154.57.164.81:38931`.

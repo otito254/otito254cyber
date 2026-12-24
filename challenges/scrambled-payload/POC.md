@@ -1,4 +1,4 @@
-# Scrambled Payload — Proof of Concept
+# Scrambled Payload :  Proof of Concept
 
 **Challenge:** Scrambled Payload  
 **Flag:** `HTB{ScR4MBL3D_VB_Scr1PT1NG}`  

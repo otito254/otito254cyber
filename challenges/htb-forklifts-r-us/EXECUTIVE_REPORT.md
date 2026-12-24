@@ -1,7 +1,7 @@
-# EXECUTIVE REPORT — Forklifts R Us (HTB Challenge)
+# EXECUTIVE REPORT :  Forklifts R Us (HTB Challenge)
 
 **Challenge:** Forklifts R Us  
-**Platform:** Hack The Box — authorized ethical-hacking lab  
+**Platform:** Hack The Box :  authorized ethical-hacking lab  
 **Target:** `154.57.164.68:31687`  
 **Difficulty:** Easy (3.9 / 17 user votes)  
 **Status:** Solved  

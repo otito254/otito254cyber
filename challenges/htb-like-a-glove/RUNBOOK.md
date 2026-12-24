@@ -1,4 +1,4 @@
-# Like a Glove — RUNBOOK.md
+# Like a Glove :  RUNBOOK.md
 ## Operational Guide
 
 ### Challenge Overview
@@ -15,10 +15,10 @@ Two AIs are speaking in metaphors we cannot understand. Each line of `chal.txt` 
 Like <A> is to <B>, <C> is to?
 ```
 
-The task: for every line, find `<D>` such that `A : B :: C : D` using the `glove-twitter-25` embedding model. Concatenating all 84 answers yields the flag (leetspeak-encoded, full-width digits present). The flag is fully ASCII and starts with `htb{`.
+The task: for every line, find `<D>` such that `A : B : C : D` using the `glove-twitter-25` embedding model. Concatenating all 84 answers yields the flag (leetspeak-encoded, full-width digits present). The flag is fully ASCII and starts with `htb{`.
 
 ### Attack Strategy
-Word-analogy vector arithmetic: if `A : B :: C : D`, then in embedding space
+Word-analogy vector arithmetic: if `A : B : C : D`, then in embedding space
 
 ```
 vec(D) ≈ vec(B) − vec(A) + vec(C)
@@ -60,7 +60,7 @@ After solving all 84 analogies, concatenate the answers and apply `unicodedata.n
    ```
    Output shows both `raw_arith` (correct) and `norm_arith` (incorrect) modes. The `raw_arith` NFKC-concatenated output is the flag.
 
-4. **Verify the flag** — it must be fully ASCII and start with `htb{`:
+4. **Verify the flag** :  it must be fully ASCII and start with `htb{`:
    ```
    htb{h4rm0n1ou5_hymn_0f_h1ghd1m3ns10n4l_subl1me_5ymph0ny_0f_num3r1cal_nuanc3_1n_tr3mend0u5_t4p3stry_0f_t3xtu4l_7r4n5f0rma7ion}
    ```

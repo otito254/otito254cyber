@@ -1,4 +1,4 @@
-# Like a Glove — WRITEUP.md
+# Like a Glove :  WRITEUP.md
 ## Technical Deep-Dive
 
 ### Challenge Details
@@ -29,7 +29,7 @@ Example lines:
 (The leading `N|` is added by the reader; the actual file has no line numbers.)
 
 ### Mathematical Formulation
-A word analogy `A : B :: C : D` is solved by vector arithmetic in the embedding space:
+A word analogy `A : B : C : D` is solved by vector arithmetic in the embedding space:
 
 ```
 vec(D) ≈ vec(B) − vec(A) + vec(C)
@@ -55,14 +55,14 @@ Only the raw-arithmetic path, followed by concatenation and NFKC normalization, 
 Several answers are full-width characters (e.g. `４`, `７`, `３０`). These are Unicode full-width digits (code points 0xFF10–0xFF19). Applying `unicodedata.normalize("NFKC", ...)` converts them to ASCII digits (`4`, `7`, `30`), which is required because the flag is fully ASCII.
 
 ### Worked Examples
-| # | Analogy A : B :: C : ? | D (raw arithmetic) | After NFKC |
+| # | Analogy A : B : C : ? | D (raw arithmetic) | After NFKC |
 |---|------------------------|--------------------|------------|
-| 1 | non-mainstream : efl :: battery-powered : ? | `htb` | `htb` |
-| 2 | sycophancy : بالشهادة :: cont : ? | `{` | `{` |
-| 3 | беспощадно : indépendance :: rs : ? | `eme` | `eme` |
-| 4 | ajaajjajaja : hahahahahahahahaahah :: ２ : ? | `１０` | `10` |
-| 45| هيتش : puuees :: flag : ? | `for` | `for` |
-| 84| raving : سگن :: happy : ? | `}` | `}` |
+| 1 | non-mainstream : efl : battery-powered : ? | `htb` | `htb` |
+| 2 | sycophancy : بالشهادة : cont : ? | `{` | `{` |
+| 3 | беспощадно : indépendance : rs : ? | `eme` | `eme` |
+| 4 | ajaajjajaja : hahahahahahahahaahah : ２ : ? | `１０` | `10` |
+| 45| هيتش : puuees : flag : ? | `for` | `for` |
+| 84| raving : سگن : happy : ? | `}` | `}` |
 
 Concatenating all 84 answers (raw arithmetic) and NFKC-normalizing:
 

@@ -1,10 +1,10 @@
-# HTB Flagportation — Runbook
+# HTB Flagportation :  Runbook
 
 ## Challenge Overview
 - **Platform**: HackTheBox
 - **Category**: Quantum Computing
 - **Difficulty**: Very Easy
-- **Target**: `154.57.164.64:32141` (TCP socket — QTT terminal)
+- **Target**: `154.57.164.64:32141` (TCP socket :  QTT terminal)
 - **Flag**: `HTB{c0mpL371ng_7h3_qu4n7um_73L3p0r74710n_pr070c0L!}`
 
 ## Prerequisites
@@ -55,10 +55,10 @@ Convert the 408-bit string to bytes → ASCII → flag
 
 | Issue | Solution |
 |-------|----------|
-| Trailing semicolon in instructions | Server splits by `;` — empty string causes "Invalid instruction" and connection close. Always `rstrip(";")` |
+| Trailing semicolon in instructions | Server splits by `;` :  empty string causes "Invalid instruction" and connection close. Always `rstrip(";")` |
 | No corrections needed (m0=0, m1=0) | Send a dummy gate like `X:0` (no semicolon) on an already-measured qubit |
 | Wrong qubit for corrections | Must be qubit **2** (Bob's qubit), not qubit 1 |
-| Empty instructions string | Server rejects and closes connection — always send at least one gate |
+| Empty instructions string | Server rejects and closes connection :  always send at least one gate |
 
 ## Files
 - Solver: `solve.py`

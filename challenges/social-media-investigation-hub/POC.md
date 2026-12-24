@@ -1,4 +1,4 @@
-# Social Media Investigation Hub — Proof of Concept
+# Social Media Investigation Hub :  Proof of Concept
 
 **Challenge:** Social Media Investigation Hub  
 **Target:** `154.57.164.67:36461`  

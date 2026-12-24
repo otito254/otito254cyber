@@ -1,4 +1,4 @@
-# Agriweb — POC.md
+# Agriweb :  POC.md
 
 ## Proof of Concept: Prototype Pollution → Admin Bypass
 
@@ -14,7 +14,7 @@ Prototype pollution in `deepMerge` at `routes/profile.js` allows an authenticate
 
 ---
 
-## POC #1 — Manual curl exploitation
+## POC #1 :  Manual curl exploitation
 
 ### 1. Register
 ```bash
@@ -54,7 +54,7 @@ Result: `HTB{pr0totyp3_p0llut10n_t0_4uth_byp4s5}`
 
 ---
 
-## POC #2 — Automated solver (Python)
+## POC #2 :  Automated solver (Python)
 
 Save as `solve_agriweb.py`:
 
@@ -146,7 +146,7 @@ Expected output:
 
 ---
 
-## POC #3 — Negative test (verifying the fix)
+## POC #3 :  Negative test (verifying the fix)
 
 After applying the remediation (filtering `__proto__`, `constructor`, `prototype` in `deepMerge`), repeat POC #1 Step 3. The profile update will still return `success`, but `req.user.isAdmin` will be `undefined` and Step 4 will return 403 / access denied. The flag will not be reachable.
 

@@ -1,4 +1,4 @@
-# WRITEUP — HTB "Powergrid"
+# WRITEUP :  HTB "Powergrid"
 
 **Challenge:** Powergrid (HTB Web, Easy, 260 XP)
 **Target:** `http://154.57.164.66:43261/challenge` (editor at `/`)
@@ -54,14 +54,14 @@ exploit/solver.py
 
 Key excerpts:
 
-**`index.js`** — mounts the auth router and views:
+**`index.js`** :  mounts the auth router and views:
 
 ```js
 app.use(`${config.baseRoute}/api/auth`, authRoutes);
 app.use(config.baseRoute, viewRoutes);
 ```
 
-**`routes/auth.js` (register, original)** — the raw body flows straight into the user store:
+**`routes/auth.js` (register, original)** :  the raw body flows straight into the user store:
 
 ```js
 router.post('/register', (req, res) => {
@@ -76,7 +76,7 @@ router.post('/register', (req, res) => {
 });
 ```
 
-**`utils/db.js` (write path)** — concatenation, no sanitization:
+**`utils/db.js` (write path)** :  concatenation, no sanitization:
 
 ```js
 export function writeUsers(users) {
@@ -111,7 +111,7 @@ export function addUser(username, password, role = 'operator') {
 }
 ```
 
-**`utils/db.js` (read path)** — line/pipe parsing:
+**`utils/db.js` (read path)** :  line/pipe parsing:
 
 ```js
 const lines = data.trim().split('\n').filter(line => line.trim());
@@ -128,7 +128,7 @@ for (const line of lines) {
 }
 ```
 
-**`utils/db.js` (auth)** — first matching record wins; role comes from the record:
+**`utils/db.js` (auth)** :  first matching record wins; role comes from the record:
 
 ```js
 export function findUserByUsername(username) {
@@ -148,7 +148,7 @@ export function authenticateUser(username, password) {
 }
 ```
 
-**`routes/views.js`** — server-side role gate for the admin template:
+**`routes/views.js`** :  server-side role gate for the admin template:
 
 ```js
 if (req.session.role === 'admin') {
@@ -211,7 +211,7 @@ Both lines are valid 3-field records. The first is the attacker-chosen username 
 check.
 
 With `sha256("PocPass1!") = 55bca3782daf4978cd7669d166a347119252fbf9f04f73dd62eaa9b377126050`,
-logging in as `poc` / `PocPass1!` resolves the first `poc` record — the admin one — and
+logging in as `poc` / `PocPass1!` resolves the first `poc` record :  the admin one :  and
 creates a session with `role: "admin"`.
 
 Note that the attacker does not need to know any existing password or hash: they choose the
@@ -299,7 +299,7 @@ depends on the in-memory `users` array and the write).
 
 ## 5. Remediation
 
-### 5.1 Root-cause fix — `routes/auth.js`
+### 5.1 Root-cause fix :  `routes/auth.js`
 
 Add a username allowlist and enforce it on both authentication paths:
 
@@ -320,7 +320,7 @@ if (!isValidUsername(username)) {
 This blocks `\n`, `\r`, `|`, spaces, and every other character outside the allowlist before
 the value reaches the user store.
 
-### 5.2 Defense in depth — `utils/db.js`
+### 5.2 Defense in depth :  `utils/db.js`
 
 Refuse to write a username that could break the record format, even if a caller bypasses the
 handler:
@@ -398,13 +398,13 @@ injection as rejected, skips the write, restarts, verifies, and runs the same re
 
 ---
 
-## Appendix A — Patched files
+## Appendix A :  Patched files
 
-- `patch/auth.patched.js` — full `routes/auth.js` with the allowlist and checks
-- `patch/db.patched.js` — full `utils/db.js` with the `addUser` guard
-- `poc_powergrid.py` — end-to-end exploit/patch/verify/regression solver
+- `patch/auth.patched.js` :  full `routes/auth.js` with the allowlist and checks
+- `patch/db.patched.js` :  full `utils/db.js` with the `addUser` guard
+- `poc_powergrid.py` :  end-to-end exploit/patch/verify/regression solver
 
-## Appendix B — Key hashes
+## Appendix B :  Key hashes
 
 ```
 sha256("PocPass1!") = 55bca3782daf4978cd7669d166a347119252fbf9f04f73dd62eaa9b377126050

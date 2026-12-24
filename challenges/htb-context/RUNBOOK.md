@@ -1,11 +1,11 @@
-# Context — RUNBOOK.md
-# HTB Fortress — Context (7 / 7 flags)
+# Context :  RUNBOOK.md
+# HTB Fortress :  Context (7 / 7 flags)
 
 ## Source
-Reconstructed from HTB fortress completion record. No local writeup or solver artifacts on disk — documentation based on the completed flag list and fortress description provided by the operator.
+Reconstructed from HTB fortress completion record. No local writeup or solver artifacts on disk :  documentation based on the completed flag list and fortress description provided by the operator.
 
 ## Fortress overview
-Context is a certified cybersecurity consultancy (now part of Accenture Security) focused on helping organizations avoid breaches and respond to sophisticated cyber-attacks. Teignton Safes, a long-standing physical security company, has electronified their records and processes and engaged Context to perform a full penetration test — starting externally and attempting to compromise the internal domain.
+Context is a certified cybersecurity consultancy (now part of Accenture Security) focused on helping organizations avoid breaches and respond to sophisticated cyber-attacks. Teignton Safes, a long-standing physical security company, has electronified their records and processes and engaged Context to perform a full penetration test :  starting externally and attempting to compromise the internal domain.
 
 ## Completion status
 - Flags captured: 7 / 7

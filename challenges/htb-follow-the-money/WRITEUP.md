@@ -1,4 +1,4 @@
-# WRITEUP — HTB "Follow The Money" (OSINT / Blockchain Forensics)
+# WRITEUP :  HTB "Follow The Money" (OSINT / Blockchain Forensics)
 
 **Challenge:** Follow The Money  
 **Category:** OSINT  
@@ -104,24 +104,24 @@ KYC block (Chainalysis, Level 2, registered 2024-02-15):
 
 ## 4. Question-by-Question Resolution
 
-### Q1 — Primary funding source exchange
+### Q1 :  Primary funding source exchange
 **Blocker:** `methodology_error: missing tools [chainalysis, crystal, arkham]`. The app requires tool usage to be tracked before Q1 is accepted.
 
 **Fix:** POST `/api/track-tool-usage` for all six tools (chainalysis, blockscout, crystal, arkham, oxt, wallet-explorer) against the suspect address, then submit **Binance**. Result: `correct: true`.
 
-### Q2 — Total victim payment amount
+### Q2 :  Total victim payment amount
 Sum of T1–T7 CHARLIE = **0.01891004** BTC. Result: `correct: true`.
 
-### Q3 — Mixing service protocol
+### Q3 :  Mixing service protocol
 OXT `mixingProtocol` = "Wasabi CoinJoin". Submitting "Wasabi CoinJoin" returned `wrong_answer`; the expected value is **Wasabi**. Result: `correct: true`.
 
-### Q4 — KYC email address
+### Q4 :  KYC email address
 Bundle redacts email as `j****.crypto.****@proton.me`. Name "James Mitchell Chen" + scenario context ("TechReviewer2024", crypto theme) → candidate **james.crypto.2024@proton.me**. Result: `correct: true`.
 
-### Q5 — Suspect real name
+### Q5 :  Suspect real name
 KYC `nameVerification`: "James Mitchell Chen (92% match)". Result: **James Mitchell Chen** → `correct: true`.
 
-### Q6 — Operational coordinates
+### Q6 :  Operational coordinates
 KYC `geographicIntel`: **37.774929, -122.419416** (San Francisco Bay Area). Result: `correct: true`.
 
 ---

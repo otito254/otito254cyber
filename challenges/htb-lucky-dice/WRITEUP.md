@@ -1,4 +1,4 @@
-# HTB Lucky Dice — Writeup
+# HTB Lucky Dice :  Writeup
 
 ## Challenge Information
 - **Name**: Lucky Dice
@@ -28,10 +28,10 @@ A speed-based dice game where you must compute the round winner (highest dice su
 ### Key Insight: Timing Bypass
 The 0.3s timeout starts **after** `input("> ")` is called, not when the question is asked. The server prints player lines with `time.sleep(0.1)` between them, giving ~1 second per round to pre-compute the winner.
 
-By sending the answer immediately after `Who wins this round?` appears (before the `>` prompt), the answer sits in the TCP buffer and is read instantly when `input()` executes — making the effective response time ~0ms.
+By sending the answer immediately after `Who wins this round?` appears (before the `>` prompt), the answer sits in the TCP buffer and is read instantly when `input()` executes :  making the effective response time ~0ms.
 
 ### Tiebreaker Rule
-Python's `sorted(dice_sum.items(), key=lambda x: x[1])[-1]` performs a stable sort. With ties, the last element in dict order wins — which is the highest-numbered player.
+Python's `sorted(dice_sum.items(), key=lambda x: x[1])[-1]` performs a stable sort. With ties, the last element in dict order wins :  which is the highest-numbered player.
 
 ```python
 max_sum = max(players.values())
@@ -70,7 +70,7 @@ for rnd in range(100):
             best_sum = total
             best_player = pn
     
-    # Send answer IMMEDIATELY — before waiting for ">"
+    # Send answer IMMEDIATELY :  before waiting for ">"
     s.sendall(f"{best_player}\n".encode())
     
     # Read "Correct!" response

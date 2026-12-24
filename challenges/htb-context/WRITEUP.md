@@ -1,8 +1,8 @@
-# Context — WRITEUP.md
-# HTB Fortress — Context — Technical Deep-Dive
+# Context :  WRITEUP.md
+# HTB Fortress :  Context :  Technical Deep-Dive
 
 ## Fortress overview
-HTB Fortress "Context" — a certified cybersecurity consultancy (now part of Accenture Security). Teignton Safes engaged Context to perform a full penetration test, starting externally and working toward compromising the internal domain.
+HTB Fortress "Context" :  a certified cybersecurity consultancy (now part of Accenture Security). Teignton Safes engaged Context to perform a full penetration test, starting externally and working toward compromising the internal domain.
 
 ## Completion
 - Flags: 7 / 7

@@ -1,4 +1,4 @@
-# CubeMadness2 — WRITEUP.md
+# CubeMadness2 :  WRITEUP.md
 
 ## Technical Deep-Dive
 
@@ -61,7 +61,7 @@ public class m : MonoBehaviour {
 
 So the game embeds images as base64 strings. `FlagCheck : m` only has a
 constructor that calls `base..ctor()`; the actual image data is not serialized
-on the scene object (its `level0` blob is 32 bytes — just script + GameObject
+on the scene object (its `level0` blob is 32 bytes :  just script + GameObject
 pointers). The string must come from the game's obfuscated static string table.
 
 The `j` (`CubeCounter`) class builds its text from a string cache. For example,
@@ -78,16 +78,16 @@ same obfuscated blob.
 The class `<PrivateImplementationDetails>{9BE6900D-7F10-415B-A050-2A610C27C39D}.a`
 contains:
 
-- `static a_ a_` — a 19,992-byte static blob
-- `static byte[] a__` — the decoded byte array (19,992 bytes)
-- `static string[] a___` — a 16-entry cache of decoded strings
-- `static string a_(int cacheIndex, int offset, int length)` — returns
+- `static a_ a_` :  a 19,992-byte static blob
+- `static byte[] a__` :  the decoded byte array (19,992 bytes)
+- `static string[] a___` :  a 16-entry cache of decoded strings
+- `static string a_(int cacheIndex, int offset, int length)` :  returns
   `Encoding.UTF8.GetString(a__, offset, length)` and caches it in `a___[cacheIndex]`
 
 The `.cctor` (RVA `0x18073E6E0`) does:
 
 1. Allocate `byte[19992]` and a `string[16]`.
-2. `RuntimeHelpers.InitializeArray(a__, <static blob>)` — the static blob is
+2. `RuntimeHelpers.InitializeArray(a__, <static blob>)` :  the static blob is
    the 19,992-byte initializer.
 3. Loop over every byte:
 
@@ -161,7 +161,7 @@ Verification details:
 The obfuscation is a static, position-dependent XOR with an index-derived key.
 The initializer blob is present in the constructor's static data, and the decode
 routine is trivial. The base64 PNG is then a standard encoded image, so the
-flag is recoverable purely statically — no game execution or memory access is
+flag is recoverable purely statically :  no game execution or memory access is
 needed.
 
 ### 6. Reproducibility

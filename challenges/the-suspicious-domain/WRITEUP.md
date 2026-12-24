@@ -1,4 +1,4 @@
-# The Suspicious Domain — Technical Writeup
+# The Suspicious Domain :  Technical Writeup
 
 **Challenge:** The Suspicious Domain  
 **Platform:** Hack The Box (Challenges)  
@@ -33,7 +33,7 @@ dig alexmorgan-reviews.net ANY +short
 # (no records)
 ```
 
-The domain does not exist in the public registry and has no DNS records — all WHOIS/intelligence data is simulated and embedded inside the challenge application bundle.
+The domain does not exist in the public registry and has no DNS records :  all WHOIS/intelligence data is simulated and embedded inside the challenge application bundle.
 
 ### 2.3 Bundle Analysis
 
@@ -93,7 +93,7 @@ The bundle's "Website Preview & Content Analysis" section shows the actor's site
 | CloudSync Enterprise | 5/5 | "Best solution we've tested for enterprise needs..." |
 | TechFlow Analytics Suite | 1/5 | "Terrible customer support and buggy interface..." |
 
-TechFlow products receive negative reviews while competitor CloudSync Enterprise is praised — confirming TechFlow as the targeted company.
+TechFlow products receive negative reviews while competitor CloudSync Enterprise is praised :  confirming TechFlow as the targeted company.
 
 The "DNS Records" section lists 4 GitHub Pages A-record IPs: `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`.
 
@@ -153,13 +153,13 @@ All nine submissions returned `"correct":true`. Final response:
 
 ## 7. Tools Used
 
-- `curl` — HTTP client, cookie handling, API submission
-- `whois`, `dig` — confirmed domain is not in public registry (simulated data)
-- `grep` / byte-offset extraction — static analysis of minified JS bundle
+- `curl` :  HTTP client, cookie handling, API submission
+- `whois`, `dig` :  confirmed domain is not in public registry (simulated data)
+- `grep` / byte-offset extraction :  static analysis of minified JS bundle
 
 ## 8. Lessons Learned
 
 - **Disabled WHOIS privacy is an information goldmine:** Full name, org, address, phone, and email were exposed with no redaction.
 - **Disposable email is a red flag:** `tempmail.com` indicates an actor avoiding attribution, yet the email domain still links to a disposable-email infrastructure cluster.
 - **Frontend bundles leak full datasets:** Like the previous challenge, all investigation data was embedded client-side; real-world implications mirror this (SPAs often over-expose context in JavaScript).
-- **Cross-reference content with registration:** The targeted company (TechFlow) was only identifiable from the site's review content, not the WHOIS record — registration data identifies the actor, content reveals the victim.
+- **Cross-reference content with registration:** The targeted company (TechFlow) was only identifiable from the site's review content, not the WHOIS record :  registration data identifies the actor, content reveals the victim.

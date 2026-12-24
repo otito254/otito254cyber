@@ -1,4 +1,4 @@
-# POC — Token to Wonderland
+# POC :  Token to Wonderland
 
 ## Prerequisites
 - Python 3 with `web3` and `eth_account`

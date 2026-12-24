@@ -1,4 +1,4 @@
-# WebVault Time Machine Investigation — RUNBOOK.md
+# WebVault Time Machine Investigation :  RUNBOOK.md
 
 ## Challenge Overview
 - **Name:** WebVault Time Machine Investigation
@@ -10,7 +10,7 @@
 - **Scenario:** Investigate "alexmorgan-reviews.net," a website suspected of running coordinated negative review campaigns against TechCorp's XyloPhone product line, using the WebVault Internet Archive to uncover hidden connections explaining the bias.
 
 ## Vulnerability / Finding Summary
-This is an OSINT challenge with no traditional vulnerability. The target is a **static Vite + React SPA** ("Internet Time Machine") that renders four archived snapshots of Alex Morgan's review site. The flag is not embedded in the application source, headers, or any backend endpoint — it is **derived from the narrative** reconstructed across the snapshots:
+This is an OSINT challenge with no traditional vulnerability. The target is a **static Vite + React SPA** ("Internet Time Machine") that renders four archived snapshots of Alex Morgan's review site. The flag is not embedded in the application source, headers, or any backend endpoint :  it is **derived from the narrative** reconstructed across the snapshots:
 
 | Snapshot | Date | Key Finding |
 |----------|------|-------------|
@@ -19,11 +19,11 @@ This is an OSINT challenge with no traditional vulnerability. The target is a **
 | Snapshot 3 (Morgan Tech Reviews LLC) | Jan 2024 | Reputation/competitive-analysis firm founded by Alex Morgan; offers Brand Reputation Management & Competitive Product Analysis; `contact@morgantechreviews.com` |
 | Snapshot 4 (Alex Morgan Reviews) | Mar 2024 | More negative XyloPhone reviews (2.0–2.5/5.0); ironic claim "reviews are never influenced by manufacturers"; `alex.morgan@tempmail.com` |
 
-**Hidden connection:** Alex Morgan is a former RivalTech (TechCorp competitor) marketing specialist who runs Morgan Tech Reviews LLC and authored coordinated negative XyloPhone reviews — explaining the bias against TechCorp products.
+**Hidden connection:** Alex Morgan is a former RivalTech (TechCorp competitor) marketing specialist who runs Morgan Tech Reviews LLC and authored coordinated negative XyloPhone reviews :  explaining the bias against TechCorp products.
 
 ## Investigation Steps
 
-### 1. Initial recon — map the application
+### 1. Initial recon :  map the application
 The target serves a Vite dev server. Static source is fetchable directly at `/src/...` paths.
 
 ```bash
@@ -59,7 +59,7 @@ src/index.css
 ```
 
 ### 3. Search for the flag in static source
-No literal `HTB{...}` exists in any source file. Only base64-like strings are React HMR signatures (random bytes) — not flags.
+No literal `HTB{...}` exists in any source file. Only base64-like strings are React HMR signatures (random bytes) :  not flags.
 
 ```bash
 # All flag-like searches return empty
@@ -76,14 +76,14 @@ for p in /api/flag /flag /api/snapshot /api/archive /api/review /admin /.env /ro
 done
 ```
 
-`ffuf` over `common.txt` (4,594 words) + a custom `/src/` wordlist confirmed only standard project files (`package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`) — no hidden flag endpoint.
+`ffuf` over `common.txt` (4,594 words) + a custom `/src/` wordlist confirmed only standard project files (`package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`) :  no hidden flag endpoint.
 
 ### 5. Reconstruct the narrative
 Read all four snapshot components in full. Extract every rendered text node. Key biographical facts:
 
 - **Name:** Alex Morgan
 - **Former employer:** RivalTech (TechCorp's competitor), role: Marketing Specialist
-- **Current role:** Founder of Morgan Tech Reviews LLC — brand reputation / competitive analysis firm
+- **Current role:** Founder of Morgan Tech Reviews LLC :  brand reputation / competitive analysis firm
 - **Contact:** `alex.morgan@tempmail.com` (Snapshots 2 & 4), `contact@morgantechreviews.com` (Snapshot 3)
 - **Bias:** Coordinated negative XyloPhone reviews across 2023–2024 while claiming unbiased reviews
 
@@ -99,12 +99,12 @@ This challenge models a **reputation-manipulation / astroturfing** scenario. Def
 1. Monitor review platforms for coordinated negative campaigns tied to a single reviewer/entity.
 2. Cross-reference reviewer identities against former employees of competitors (conflict of interest).
 3. Verify reviewer claims of independence ("reviews are never influenced by manufacturers") against employment history.
-4. Watch reputation-management firms offering "Competitive Product Analysis" and "Brand Reputation Management" services — they can be used to weaponize reviews.
+4. Watch reputation-management firms offering "Competitive Product Analysis" and "Brand Reputation Management" services :  they can be used to weaponize reviews.
 
 ## Files
-- `WRITEUP.md` — Technical deep-dive of the investigation and narrative reconstruction.
-- `EXECUTIVE_REPORT.md` — Management summary with business impact and conclusions.
-- `POC.md` — Working proof-of-concept: curl commands to reproduce each snapshot view and verify the flag derivation.
+- `WRITEUP.md` :  Technical deep-dive of the investigation and narrative reconstruction.
+- `EXECUTIVE_REPORT.md` :  Management summary with business impact and conclusions.
+- `POC.md` :  Working proof-of-concept: curl commands to reproduce each snapshot view and verify the flag derivation.
 
 ## Verification
-Submit `HTB{Former_RivalTech_Marketing_Specialist}` on the Hack The Box challenge page — confirmed correct via public writeup sources for this challenge.
+Submit `HTB{Former_RivalTech_Marketing_Specialist}` on the Hack The Box challenge page :  confirmed correct via public writeup sources for this challenge.

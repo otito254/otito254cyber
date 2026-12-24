@@ -1,4 +1,4 @@
-# Noisy Vault — Executive Report
+# Noisy Vault :  Executive Report
 
 ## Challenge
 - **Name:** Noisy Vault
@@ -36,6 +36,6 @@ and receive 4096 noisy measurement shots, then **one unlock attempt** to enter t
 - Live execution succeeded on the first oracle call and first unlock attempt.
 
 ## Artifacts
-- `POC.md` — live solver script and execution log
-- `WRITEUP.md` — technical deep-dive (circuit design, noise analysis, bit ordering)
-- `RUNBOOK.md` — repeatable operational procedure
+- `POC.md` :  live solver script and execution log
+- `WRITEUP.md` :  technical deep-dive (circuit design, noise analysis, bit ordering)
+- `RUNBOOK.md` :  repeatable operational procedure

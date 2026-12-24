@@ -1,4 +1,4 @@
-# TreaPortal — RUNBOOK.md
+# TreaPortal :  RUNBOOK.md
 
 ## Challenge Overview
 - **Name:** TreaPortal
@@ -13,7 +13,7 @@
 
 The route extracts `username` from `req.query` and applies two checks before querying the user database:
 
-1. **403 access control:** `if (typeof username === 'string' && username !== tokenPayload.username)` — blocks querying other users.
+1. **403 access control:** `if (typeof username === 'string' && username !== tokenPayload.username)` :  blocks querying other users.
 2. **Blacklist:** `looksLikeXPathInjection()` blocks `'`, `;`, `or`, `and`, `)`, `(`, `/`, `doc` via `String.prototype.includes()` (substring match).
 
 Both checks can be bypassed simultaneously by sending **duplicate `?username=` parameters**, which Node's `querystring.parse` (used by Fastify v5) coalesces into an **array**:
@@ -24,8 +24,8 @@ Both checks can be bypassed simultaneously by sending **duplicate `?username=` p
 
 ## Exploitation
 Send duplicate `?username=` parameters:
-- Element 1: `attacker` — sits inside the XPath string literal (comma-joined, no quote).
-- Element 2: `' or '1'='1` — the leading `'` closes the template's opening quote; `or '1'='1'` is always true.
+- Element 1: `attacker` :  sits inside the XPath string literal (comma-joined, no quote).
+- Element 2: `' or '1'='1` :  the leading `'` closes the template's opening quote; `or '1'='1'` is always true.
 
 Resulting XPath:
 ```

@@ -1,11 +1,11 @@
-# HTB Jigsaw — Runbook (Operational Guide)
+# HTB Jigsaw :  Runbook (Operational Guide)
 
 ## Challenge
 - **Name:** Jigsaw
 - **Platform:** Hack The Box (Mobile / Reverse Engineering)
 - **URL:** https://app.hackthebox.com/challenges/Jigsaw
 - **Difficulty:** Easy (4.8★), 260 XP
-- **Flag:** `HTB{It's_great_to_puzzle_the_pieces}` — VERIFIED by decryption
+- **Flag:** `HTB{It's_great_to_puzzle_the_pieces}` :  VERIFIED by decryption
 
 ## Deliverable
 Recover the `HTB{...}` flag from the Android APK (`Jigsaw.apk`), a Flutter application whose secret is split across Dart/Kotlin/native pieces and reassembled via AES-CBC decryption.
@@ -15,7 +15,7 @@ Recover the `HTB{...}` flag from the Android APK (`Jigsaw.apk`), a Flutter appli
 - Work dir: `/home/scop/.hermes/cache/scratch/htb-jigsaw/`
 - Portfolio/docs: `/home/scop/Documents/htb-portfolio/challenges/htb-jigsaw/`
 - Tools used: `unzip`, `strings`, `readelf`, `jadx` (v1.5.7), `capstone` (Python), `pycryptodome`
-- No `apktool`/`jadx`/`dart` SDK preinstalled — `jadx` was downloaded from GitHub and run locally.
+- No `apktool`/`jadx`/`dart` SDK preinstalled :  `jadx` was downloaded from GitHub and run locally.
 
 ## Files of interest
 | Path | Role |
@@ -48,7 +48,7 @@ Symbols (arm64-v8a): `randFunc1` (0x7a0), `randFunc2` (0x7d8), `partthree_1` (0x
 - `randFunc2(src, dst, key, m)` = `dst[i] = rotR8(src[i] ^ key[i], 3)` for `i in [0, m)`.
 - `partthree_1()` → writes `randFunc2(rodata[0:32], rodata[0x40:0x60], 32)` into `.bss@0x2b60`, returns pointer → **AES key part (32 B)**.
 - `partthree_2()` → writes `randFunc2(rodata[0x20:0x30], rodata[0x30:0x40], 16)` into `.bss@0x2b80`, returns pointer → **AES IV part (16 B)**.
-- `.rodata` is at file offset `0x588`, size `0x60`. `.bss` is at vaddr `0x2b60` (48 zeroed bytes), writable — confirmed via `readelf -l`.
+- `.rodata` is at file offset `0x588`, size `0x60`. `.bss` is at vaddr `0x2b60` (48 zeroed bytes), writable :  confirmed via `readelf -l`.
 
 > Note: disassemble with Python `capstone` (system `objdump`/`gdb` cannot decode AArch64 on this host).
 
@@ -57,10 +57,10 @@ Symbols (arm64-v8a): `randFunc1` (0x7a0), `randFunc2` (0x7d8), `partthree_1` (0x
 jadx -d jadx_out Jigsaw.apk
 ```
 Key classes:
-- `piecesOf` — `tB(i,p)` = `rotR8(i[k] ^ p[k%len], 3)` using **Kotlin signed-byte** `rR` (critical: signed `>>` differs from unsigned for high-bit bytes). `parttwo_1 = tB(oB1,xP1)` (32 B), `parttwo_2 = tB(oB2,xP2)` (16 B).
-- `AESService` — `MethodChannel('parttwo')`, `getparttwo()` returns `{"key": parttwo_1[:18], "iv": parttwo_2[:7]}`.
-- `AESNativeLib` — `DynamicLibrary.open('libmenascyber.so')`; `getAESKey()` = `partthree_1` (32 B via `asTypedList(32)`), `getAESIV()` = `partthree_2` (16 B).
-- `AESCombinedService` — `partone()` shuffles hardcoded material; `getflag()` assembles:
+- `piecesOf` :  `tB(i,p)` = `rotR8(i[k] ^ p[k%len], 3)` using **Kotlin signed-byte** `rR` (critical: signed `>>` differs from unsigned for high-bit bytes). `parttwo_1 = tB(oB1,xP1)` (32 B), `parttwo_2 = tB(oB2,xP2)` (16 B).
+- `AESService` :  `MethodChannel('parttwo')`, `getparttwo()` returns `{"key": parttwo_1[:18], "iv": parttwo_2[:7]}`.
+- `AESNativeLib` :  `DynamicLibrary.open('libmenascyber.so')`; `getAESKey()` = `partthree_1` (32 B via `asTypedList(32)`), `getAESIV()` = `partthree_2` (16 B).
+- `AESCombinedService` :  `partone()` shuffles hardcoded material; `getflag()` assembles:
   - `combinedKey = partone.key[:8] + parttwo.key[:8] + partthreeKey[:16]` (8+8+16 = **32 B**, AES-256)
   - `combinedIV  = partone.iv[:4]  + parttwo.iv[:4]  + partthreeIV[:8]`      (4+4+8  = **16 B**, CBC IV)
 
@@ -83,7 +83,7 @@ The app source is embedded as readable text in `kernel_blob.bin` (`file:///C:/Us
 Kotlin's `rR(byte v, int c)` = `(byte)((v >> c) | (v << (8 - c)))` uses **signed** `byte` with arithmetic `>>`. A naïve unsigned rotate produces wrong `parttwo_1`/`parttwo_2` and the decryption fails. Replicate the signed semantics to reproduce the key.
 
 ## Verification
-`solve.py` prints `b"HTB{It's_great_to_puzzle_the_pieces}"`. Plaintext is valid English `HTB{...}` — flag confirmed.
+`solve.py` prints `b"HTB{It's_great_to_puzzle_the_pieces}"`. Plaintext is valid English `HTB{...}` :  flag confirmed.
 
 ## Submitting
 Enter `HTB{It's_great_to_puzzle_the_pieces}` in the HTB "Submit challenge Flag" field for the Jigsaw challenge.

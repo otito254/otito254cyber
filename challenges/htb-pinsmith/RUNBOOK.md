@@ -1,4 +1,4 @@
-# RUNBOOK — HTB PINsmith
+# RUNBOOK :  HTB PINsmith
 
 **Challenge:** PINsmith  
 **Platform:** Hack The Box (Challenges)  
@@ -86,5 +86,5 @@ Expected response:
 
 ---
 
-*Author: ktito254 — HTB*  
+*Author: ktito254 :  HTB*  
 *Date: 2026-12-21*

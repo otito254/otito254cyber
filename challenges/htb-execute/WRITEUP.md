@@ -1,4 +1,4 @@
-# Execute — WRITEUP.md
+# Execute :  WRITEUP.md
 ## Technical Deep-Dive
 
 ### Challenge Details
@@ -50,7 +50,7 @@ int main(){
 
 ### Vulnerability Analysis
 
-**1. Executable stack.** Compiled with `-z execstack`, the stack page carries the `executable` permission. `main` ends with `((void(*)())buf)()` — an indirect call into our input buffer.
+**1. Executable stack.** Compiled with `-z execstack`, the stack page carries the `executable` permission. `main` ends with `((void(*)())buf)()` :  an indirect call into our input buffer.
 
 **2. The blacklist (`check`).** For each byte `a[i]` in the 16-byte blacklist and each input byte `b[j]`, if they match → return 0 → `exit(1337)`. Otherwise return 1337 (pass). So **any single forbidden byte anywhere in the input fails it.** Disassembled blacklist:
 ```
@@ -59,11 +59,11 @@ int main(){
 ```
 This blocks `/bin/sh` (needs `b i n s h`), the word `flag` (needs `f l a g`), `_`, `;`, `T`, plus high bytes `f6 d2 c0 c9`. It also effectively blocks emitting `0x3b` (the `execve` syscall number) as an immediate byte, and blocks the common `xor reg,reg` encodings that need `0xc0`.
 
-**3. The critical weakness — check scope.** The blacklist only inspects the result of the **first** `read(0, buf, 60)`. It is never re-run on any subsequent input. Because the stack is executable and the process is a normal Linux process, our shellcode can invoke `read(0, ...)` itself to receive a **second payload directly from the socket**. That second payload is never passed through `check()`, so it may contain any bytes — including `/bin/sh` and `execve` (`0x3b`).
+**3. The critical weakness :  check scope.** The blacklist only inspects the result of the **first** `read(0, buf, 60)`. It is never re-run on any subsequent input. Because the stack is executable and the process is a normal Linux process, our shellcode can invoke `read(0, ...)` itself to receive a **second payload directly from the socket**. That second payload is never passed through `check()`, so it may contain any bytes :  including `/bin/sh` and `execve` (`0x3b`).
 
 ### Exploit: Two-Stage Stager
 
-**Stage 1 (34 bytes, blacklist-clean).** It does not run the shell — it re-reads from stdin into the executable stack and jumps there:
+**Stage 1 (34 bytes, blacklist-clean).** It does not run the shell :  it re-reads from stdin into the executable stack and jumps there:
 ```asm
 mov  eax, 0              ; syscall number 0 = read
 mov  edi, 0              ; fd 0 = stdin
@@ -79,7 +79,7 @@ b800000000 bf00000000 488db42480000000 ba00100000 0f05 4881c480000000 ffe4
 ```
 None of these bytes appear in the blacklist, so `check()` passes.
 
-> **Encoding gotcha:** the correct `lea rsi,[rsp+0x80]` is `48 8d b4 24 80 00 00 00`. A naive `48 8d 74 24 80` encodes disp8 `0x80` = **−128**, i.e. `rsp−0x80`, and the trailing `00 00 00` become stray instructions — it crashes. Likewise `add rsp,0x80` must be imm32 `48 81 c4 80 00 00 00`; `48 83 c4 80` uses imm8 `0x80` = **−128** and moves rsp the wrong way. Always assemble with `nasm` and diff the bytes.
+> **Encoding gotcha:** the correct `lea rsi,[rsp+0x80]` is `48 8d b4 24 80 00 00 00`. A naive `48 8d 74 24 80` encodes disp8 `0x80` = **−128**, i.e. `rsp−0x80`, and the trailing `00 00 00` become stray instructions :  it crashes. Likewise `add rsp,0x80` must be imm32 `48 81 c4 80 00 00 00`; `48 83 c4 80` uses imm8 `0x80` = **−128** and moves rsp the wrong way. Always assemble with `nasm` and diff the bytes.
 
 **Stage 2 (27 bytes, unrestricted).** Classic `execve("/bin/sh", NULL, NULL)`:
 ```asm
@@ -122,9 +122,9 @@ Flag read from `/home/ctf/flag.txt` as user `ctf` (uid 1000).
 A single-stage `execve("/bin/sh")` shellcode is impossible to fit cleanly: the letters `b i n s h` and `f l a g` are forbidden, and `0x3b` (execve) can't be emitted as an immediate without arithmetic tricks that are fragile and tight within 60 bytes. Splitting into an unchecked second stage via the program's own `read()` sidesteps the entire denylist.
 
 ### Files
-- `execute.c` — challenge source
-- `execute` — provided ELF64 PIE binary (execstack, not stripped)
-- `solve.py` — working remote solver (two-stage stager)
-- `RUNBOOK.md` — operational guide
-- `EXECUTIVE_REPORT.md` — management summary
-- `POC.md` — proof of concept with the full exploit and output
+- `execute.c` :  challenge source
+- `execute` :  provided ELF64 PIE binary (execstack, not stripped)
+- `solve.py` :  working remote solver (two-stage stager)
+- `RUNBOOK.md` :  operational guide
+- `EXECUTIVE_REPORT.md` :  management summary
+- `POC.md` :  proof of concept with the full exploit and output

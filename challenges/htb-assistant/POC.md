@@ -1,5 +1,5 @@
-# Assistant — POC.md
-# HTB Sherlock — Assistant — Proof of Concept / Solver Notes
+# Assistant :  POC.md
+# HTB Sherlock :  Assistant :  Proof of Concept / Solver Notes
 
 ## Status
 No local solver script, flag, or task answers exist for Assistant. The official HTB writeup is locked until the Sherlock retires.

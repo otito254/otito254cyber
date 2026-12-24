@@ -1,4 +1,4 @@
-# Writeup — Token to Wonderland
+# Writeup :  Token to Wonderland
 
 ## Challenge
 HTB blockchain challenge. Goal: make `Setup.isSolved(player)` return true by becoming owner of the Golden Key (Shop item index 2).
@@ -12,7 +12,7 @@ HTB blockchain challenge. Goal: make `Setup.isSolved(player)` return true by bec
 `transfer()` has no effective balance check; underflow inflates `_balances[from]`. Combined with max-allowance bypass, lets us afford the 25,000,000-priced key.
 
 ## Exploit
-1. `silverCoin.approve(shop, 2^256-1)` — max allowance so `_spendAllowance` skips.
+1. `silverCoin.approve(shop, 2^256-1)` :  max allowance so `_spendAllowance` skips.
 2. `silverCoin.transfer(shop, 200)` with balance 100 → underflow → balance ≈ 2²⁵⁶.
 3. `shop.buyItem(2)` → `_transferFrom` passes (huge balance) → player owns Golden Key.
 4. `GET /flag` → `HTB{und32f10w_70_937_7h3_k3y}`.

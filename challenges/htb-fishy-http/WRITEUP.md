@@ -1,4 +1,4 @@
-# WRITEUP — HTB Fishy HTTP
+# WRITEUP :  HTB Fishy HTTP
 
 **Challenge:** Fishy HTTP (Easy, 4.5, 260 XP)  
 **Files:** `sustraffic.pcapng`, `smphost.exe`  
@@ -16,7 +16,7 @@
 
 ---
 
-## Part 1 — PCAP Analysis
+## Part 1 :  PCAP Analysis
 
 ### Traffic Overview
 
@@ -51,7 +51,7 @@ The `feedback` value contains the base64-encoded command output, obfuscated by i
 
 ---
 
-## Part 2 — Binary Analysis
+## Part 2 :  Binary Analysis
 
 ### File Identification
 
@@ -102,7 +102,7 @@ The binary is ReadyToRun native x64 machine code, so managed decompilers (dnSpy,
 
 ---
 
-## Part 3 — Encoding Schemes
+## Part 3 :  Encoding Schemes
 
 ### Server → Client: `DecodeData`
 
@@ -121,7 +121,7 @@ The server sends HTML responses containing shell commands encoded via `tagHex`. 
 | 49856 | `646972202626206364205c55736572735c70616b6379626572626f745c446f63756d656e74735c2026262074797065204854427b54683474735f6430376e33375f` | `dir && cd \Users\pakcyberbot\Documents\ && type HTB{Th4ts_d07n37_` |
 | 49858 | `646972202626206364205c55736572735c70616b6379626572626f74202626206563686f2027796f7520617265206861636b656427203e206e6f7465732e747874` | `dir && cd \Users\pakcyberbot && echo 'you are hacked' > notes.txt` |
 
-**Flag Part 1** — The command on port 49856 references a file named `HTB{Th4ts_d07n37_`, giving the first flag fragment: `Th4ts_d07n37_`
+**Flag Part 1** :  The command on port 49856 references a file named `HTB{Th4ts_d07n37_`, giving the first flag fragment: `Th4ts_d07n37_`
 
 ### Client → Server: `EncodeData`
 
@@ -151,16 +151,16 @@ decoded = base64.b64decode(b64 + '=' * ((4 - len(b64) % 4) % 4)).decode()
 
 | Port | Decoded content | Flag part |
 |------|----------------|-----------|
-| 49853 | `windows-instanc\pakcyberbot` | — |
-| 49855 | systeminfo output | — |
+| 49853 | `windows-instanc\pakcyberbot` | |
+| 49855 | systeminfo output | |
 | 49857 | `dir C:\Temp` + `echo 'h77P_s73417hy_revSHELL}'` | **Part 2** |
-| 49859 | `dir C:\Temp` output | — |
+| 49859 | `dir C:\Temp` output | |
 
-**Flag Part 2** — The command output on port 49857 contains `h77P_s73417hy_revSHELL`, giving the second flag fragment.
+**Flag Part 2** :  The command output on port 49857 contains `h77P_s73417hy_revSHELL`, giving the second flag fragment.
 
 ---
 
-## Part 4 — Flag Recovery
+## Part 4 :  Flag Recovery
 
 The flag is split into two parts:
 
@@ -177,7 +177,7 @@ The flag is split into two parts:
 
 1. **Don't assume a single flag part:** The challenge explicitly states "Flag has two parts." Part 1 was embedded in the server's command itself (a `type` command referencing a flag-named file), while Part 2 was returned as command output.
 
-2. **Verify decoding by re-encoding:** The reconstructed base64 string was validated by re-encoding the decoded output and confirming an exact match — this catches dropped or misread characters.
+2. **Verify decoding by re-encoding:** The reconstructed base64 string was validated by re-encoding the decoded output and confirming an exact match :  this catches dropped or misread characters.
 
 3. **ReadyToRun binaries resist decompilation:** Native x64 code cannot be decompiled by standard .NET tools; ilspycmd only worked by targeting the embedded `MyProject.dll` bundle entry point.
 

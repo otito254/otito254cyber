@@ -1,5 +1,5 @@
-# CincoDeTiburon — Executive Report
-# HTB Sherlock — Network Forensics (PCAP) Lab
+# CincoDeTiburon :  Executive Report
+# HTB Sherlock :  Network Forensics (PCAP) Lab
 
 ## 1. Executive Summary
 
@@ -18,7 +18,7 @@ is **`MomStillThinksImGood123`**. All 11 challenge tasks were answered and
 verified against the packet data.
 
 **Difficulty:** Sherlock forensics (medium)
-**Assessment Status:** Complete — all answers confirmed
+**Assessment Status:** Complete :  all answers confirmed
 
 ---
 
@@ -26,10 +26,10 @@ verified against the packet data.
 
 | Impact Area | Assessment |
 |---|---|
-| **Confidentiality** | HIGH — A personal file (`SECRET.txt`) containing a password/secret was exfiltrated to an external server (`209.94.62.96:4321`). |
-| **Integrity** | MEDIUM — Malware executed and process activity was redirected (migration into `explorer.exe`), indicating code execution and possible tampering. |
-| **Availability** | LOW — No denial-of-service or destructive action was evident in the capture. |
-| **Detection/Response** | HIGH value — The capture reveals a full kill chain: download → execution → C2 → migration → exfiltration, enabling targeted detection rules. |
+| **Confidentiality** | HIGH :  A personal file (`SECRET.txt`) containing a password/secret was exfiltrated to an external server (`209.94.62.96:4321`). |
+| **Integrity** | MEDIUM :  Malware executed and process activity was redirected (migration into `explorer.exe`), indicating code execution and possible tampering. |
+| **Availability** | LOW :  No denial-of-service or destructive action was evident in the capture. |
+| **Detection/Response** | HIGH value :  The capture reveals a full kill chain: download → execution → C2 → migration → exfiltration, enabling targeted detection rules. |
 
 The exfiltration endpoint (`209.94.62.96:4321`) is **external** to the internal
 C2 (`10.0.0.6:9876`), indicating the actor used a separate staging/exfil server
@@ -47,14 +47,14 @@ and that monitoring must cover both.
 ### 3.2 Execution & Process Behavior
 Process telemetry embedded in the capture (custom `0x00000BAD` / decimal 2989
 blocks; tshark "UNK2989") shows:
-- `RobRunAimBot.exe` — PID 11164, parent `firefox.exe` (PID 8368), start
+- `RobRunAimBot.exe` :  PID 11164, parent `firefox.exe` (PID 8368), start
   `2026-12-07 02:02:40 UTC`, user `DESKTOP-795CAQN\Blue`,
   path `C:\Users\Blue\Downloads\RobRunAimBot.exe`.
 - C2: `10.0.0.6:9876` (TLS).
 
 ### 3.3 Migration
 Activity was redirected into the already-running `explorer.exe` (PID 4680,
-started 01:39:17), coincident with a network port change at 02:06:19 —
+started 01:39:17), coincident with a network port change at 02:06:19 : 
 indicative of process injection/hollowing / migration.
 
 ### 3.4 Exfiltration
@@ -93,7 +93,7 @@ indicative of process injection/hollowing / migration.
    hosts contacting either endpoint.
 4. **Harden:** restrict unsigned executables in `Downloads`; application
    allowlisting; monitor the custom process-telemetry block type on endpoints
-   (it is a deliberate telemetry channel — ensure it is not spoofable).
+   (it is a deliberate telemetry channel :  ensure it is not spoofable).
 5. **Detection engineering:** map the 11 TTPs to detection rules (download URI,
    process parent = firefox → executable in Downloads, C2 TLS, process migration
    to explorer, PowerShell XOR exfil POST).
@@ -106,4 +106,4 @@ The capture fully documents a credible malware intrusion with a complete
 download → execution → C2 → migration → exfiltration kill chain. The secret
 (`MomStillThinksImGood123`) was recovered by decrypting the exfiltrated,
 XOR-obfuscated file using the key embedded in the PowerShell command line.
-**Assessment complete — all answers verified.**
+**Assessment complete :  all answers verified.**

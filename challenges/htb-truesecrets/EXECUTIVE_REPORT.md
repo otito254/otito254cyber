@@ -1,4 +1,4 @@
-# Executive Report — TrueSecrets
+# Executive Report :  TrueSecrets
 
 ## Summary
 A memory capture from an APT leader's workstation was analyzed. The attacker used TrueCrypt to protect a development volume containing a custom C2 server (AgentServer.cs). The volume password was cached in memory and recovered; the volume was mounted, and encrypted session logs were decrypted using hardcoded DES credentials found in the source code. The flag was recovered from one session log.

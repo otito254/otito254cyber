@@ -1,4 +1,4 @@
-# WRITEUP — RSAisEasy
+# WRITEUP :  RSAisEasy
 
 ## Challenge
 HTB crypto challenge "RSAisEasy". Given `RSAisEasy.py` and `output.txt`. Two flags encrypted under two RSA moduli sharing a prime factor; the second modulus is hidden inside `(n1*E)+n2`.
@@ -14,7 +14,7 @@ e  = 0x10001
 ```
 
 ## Weakness
-Classic **common-factor (shared prime) attack**. Because `n1` and `n2` share `q`, `gcd(n1, n2) = q` splits both moduli. The twist is that `n2` is not given directly — only `X = n1*E + n2`. But `n1*E` is a multiple of `n1`, so:
+Classic **common-factor (shared prime) attack**. Because `n1` and `n2` share `q`, `gcd(n1, n2) = q` splits both moduli. The twist is that `n2` is not given directly :  only `X = n1*E + n2`. But `n1*E` is a multiple of `n1`, so:
 ```
 gcd(n1, X) = gcd(n1, n1*E + n2) = gcd(n1, n2) = q
 ```

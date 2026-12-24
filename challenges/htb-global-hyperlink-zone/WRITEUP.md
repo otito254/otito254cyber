@@ -1,4 +1,4 @@
-# HTB Global Hyperlink Zone — Writeup
+# HTB Global Hyperlink Zone :  Writeup
 
 ## Challenge Information
 - **Name**: Global Hyperlink Zone
@@ -8,7 +8,7 @@
 - **Target**: `154.57.164.80:44577` (TCP socket)
 
 ## Description
-Beneath Qubitrix's corporate towers lies the Global Hyperlink Zone — their prototype quantum internet. Its five access nodes authenticate through specific quantum gate patterns. Retrieve the sequence, stabilize the hyperlink, and force entry into their hidden backbone. One wrong move, and the link collapses.
+Beneath Qubitrix's corporate towers lies the Global Hyperlink Zone :  their prototype quantum internet. Its five access nodes authenticate through specific quantum gate patterns. Retrieve the sequence, stabilize the hyperlink, and force entry into their hidden backbone. One wrong move, and the link collapses.
 
 ## Solution Overview
 
@@ -20,9 +20,9 @@ The server:
 1. Builds a QuantumCircuit(5) from your gate instructions
 2. Runs 256 shots on the QASM simulator
 3. Checks:
-   - `shares[0] == shares[1] == shares[3]` — qubits 0, 1, 3 must match
-   - `shares[2] == shares[4]` — qubits 2, 4 must match
-   - `shares[4] != shares[0]` — groups must differ
+   - `shares[0] == shares[1] == shares[3]` :  qubits 0, 1, 3 must match
+   - `shares[2] == shares[4]` :  qubits 2, 4 must match
+   - `shares[4] != shares[0]` :  groups must differ
    - No share is all-0x00 or all-0xFF (trivial states rejected)
 
 ### Solution
@@ -52,14 +52,14 @@ Specify the instructions :
 
 ### Step 3: Design the Circuit
 
-**Group A (qubits 0,1,3)** — Start with superposition on qubit 0, then CNOT to copy:
+**Group A (qubits 0,1,3)** :  Start with superposition on qubit 0, then CNOT to copy:
 ```
 H:0         → qubit 0 in superposition
 CX:0,1      → qubit 1 matches qubit 0
 CX:0,3      → qubit 3 matches qubit 0
 ```
 
-**Group B (qubits 2,4)** — Independent superposition on qubit 2, then CNOT to copy:
+**Group B (qubits 2,4)** :  Independent superposition on qubit 2, then CNOT to copy:
 ```
 H:2         → qubit 2 in superposition (independent from qubit 0)
 CX:2,4      → qubit 4 matches qubit 2
@@ -93,8 +93,8 @@ Qubit 4: ────────────X──
 
 ### Gate Format
 The server parses instructions in `<gate>:<params>` format, semicolon-separated:
-- `H:<target>` — Hadamard gate
-- `CX:<control>,<target>` — CNOT gate (control and target must differ)
+- `H:<target>` :  Hadamard gate
+- `CX:<control>,<target>` :  CNOT gate (control and target must differ)
 
 ### Why This Satisfies All Constraints
 
@@ -111,7 +111,7 @@ The server parses instructions in `<gate>:<params>` format, semicolon-separated:
 
 **Constraint 3**: `shares[4] != shares[0]`
 - Group A (0,1,3) and Group B (2,4) have independent Hadamard gates
-- The random measurement sequences are independent — they will differ
+- The random measurement sequences are independent :  they will differ
 - With 256 shots, the probability of two independent sequences being identical is ~2^-256
 
 **Constraint 4**: No all-0x00 or all-0xFF shares
@@ -119,19 +119,19 @@ The server parses instructions in `<gate>:<params>` format, semicolon-separated:
 - The CNOT gates propagate these non-trivial patterns
 
 ### Quantum Principles Illustrated
-1. **Superposition** — Hadamard gate creates (|0⟩ + |1⟩)/√2
-2. **Entanglement** — CNOT creates correlated states (control and target measure identically)
-3. **Measurement correlation** — Running 256 shots produces consistent bitstrings for entangled qubits
-4. **Independence** — Separate Hadamard sources produce independent random sequences
+1. **Superposition** :  Hadamard gate creates (|0⟩ + |1⟩)/√2
+2. **Entanglement** :  CNOT creates correlated states (control and target measure identically)
+3. **Measurement correlation** :  Running 256 shots produces consistent bitstrings for entangled qubits
+4. **Independence** :  Separate Hadamard sources produce independent random sequences
 
 ## Common Pitfalls
 
 | Pitfall | Solution |
 |---------|----------|
-| No Hadamard gate | All-0 or all-1 states are rejected — always include H gates |
+| No Hadamard gate | All-0 or all-1 states are rejected :  always include H gates |
 | Wrong gate format | Must be `H:<target>` or `CX:<control>,<target>` |
 | Single group only | Need both groups (3 qubits + 2 qubits) |
-| CNOT control = target | Server rejects — parameters must differ |
+| CNOT control = target | Server rejects :  parameters must differ |
 | Not sending newline | Ensure the instruction ends with `\n` |
 
 ## Key Takeaways

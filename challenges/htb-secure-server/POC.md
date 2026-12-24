@@ -1,4 +1,4 @@
-# Secure Server — Proof of Concept
+# Secure Server :  Proof of Concept
 
 **Challenge:** Secure Server (HTB, Easy)  
 **Target:** `154.57.164.82:38295`  
@@ -50,7 +50,7 @@ curl -s -m 20 -H "User-Agent: $UA" \
 
 ---
 
-## 3. Alternative POC — SMB web shell
+## 3. Alternative POC :  SMB web shell
 
 The `/www/app` directory is a guest-writable Samba share on port 43822:
 

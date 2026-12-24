@@ -1,11 +1,11 @@
-# Akerva Fortress — Technical Assessment Report
+# Akerva Fortress :  Technical Assessment Report
 
 **Engagement:** Authorized lab penetration test / CTF fortress solve
 **Target:** Akerva Fortress, `<target>` (isolated HTB instance)
 **Date:** 2026-12-07
 **Prepared by:** ktito254
 **Version:** 1.0
-**Classification:** Confidential — lab exercise. Sanitize before external distribution.
+**Classification:** Confidential :  lab exercise. Sanitize before external distribution.
 **Companion documents:** `akerva-assessment-report.md`, `akerva-runbook.md`, `poc/`, `writeup/`, `flags-private.md` (0600)
 
 > **Sanitization:** this report contains no flag values, no account passwords and no tokens.
@@ -79,7 +79,7 @@ UDP service. The surface is small and entirely explainable.
 
 ## 4. Detailed findings
 
-### F-01 — Secret disclosed in HTML source (Informational)
+### F-01 :  Secret disclosed in HTML source (Informational)
 
 **Description.** The WordPress homepage contains an HTML comment with a flag. The same value is
 present in `wp-content/themes/twentyfifteen/header.php`.
@@ -102,7 +102,7 @@ public; add CI secret scanning; review theme/core files before deployment.
 
 ---
 
-### F-02 — SNMPv2c default community exposes process command lines (Medium)
+### F-02 :  SNMPv2c default community exposes process command lines (Medium)
 
 **Description.** UDP/161 answers SNMPv2c with the default community `public`. A full walk exposes
 the system description, interfaces, installed software and the process table, including
@@ -130,7 +130,7 @@ secrets as process arguments; restrict UDP/161 to management networks.
 
 ---
 
-### F-03 — HTTP method restriction bypass exposes protected script source (Medium)
+### F-03 :  HTTP method restriction bypass exposes protected script source (Medium)
 
 **Description.** `/scripts/backup_every_17minutes.sh` returns 401 for `GET`/`HEAD` but 200 with
 the full source for `POST`. Other methods return 405. The source includes a flag and the backup
@@ -159,7 +159,7 @@ in block mode.
 
 ---
 
-### F-04 — Predictable backups and a secret embedded in source (High)
+### F-04 :  Predictable backups and a secret embedded in source (High)
 
 **Description.** The backup job runs every 17 minutes and writes
 `/var/www/html/backups/backup_<YYYYMMDDHHMMSS>.zip` containing the entire web root. The
@@ -195,7 +195,7 @@ root and backups; credential rotation confirmed.
 
 ---
 
-### F-05 — Unvalidated file-read parameter allows arbitrary read as the app user (High)
+### F-05 :  Unvalidated file-read parameter allows arbitrary read as the app user (High)
 
 **Description.** The Flask `/file` route passes the `filename` query parameter directly to
 `open()` and returns the contents. It is protected by HTTP Basic auth, but the auth credential is
@@ -231,7 +231,7 @@ rejected; review the process's file permissions.
 
 ---
 
-### F-06 — Exposed Werkzeug debug console with a reconstructable PIN (Critical)
+### F-06 :  Exposed Werkzeug debug console with a reconstructable PIN (Critical)
 
 **Description.** The Flask app runs with `debug=True` on port 5000. The Werkzeug debugger exposes
 `/console`, protected by a PIN. The PIN is derived from `getpass.getuser()`, the module name, the
@@ -270,7 +270,7 @@ access review; retest from an untrusted segment.
 
 ---
 
-### F-07 — sudo 1.8.21p2 is vulnerable to CVE-2019-18634 (Critical)
+### F-07 :  sudo 1.8.21p2 is vulnerable to CVE-2019-18634 (Critical)
 
 **Description.** The host runs `sudo` 1.8.21p2 (Ubuntu 18.04.3), which is affected by
 CVE-2019-18634, a heap overflow in the `pwfeedback` handling. With a crafted input and a pty, an
@@ -302,7 +302,7 @@ replica; configuration and patch-management review.
 
 ---
 
-### F-08 — Root-only note protected by a custom, weak encoding (Low)
+### F-08 :  Root-only note protected by a custom, weak encoding (Low)
 
 **Description.** `/root/secured_note.md` is root-only, but its protection is a base64 blob followed
 by a Vigenère cipher using a reduced alphabet and a recoverable key. Once root was obtained, the
@@ -312,7 +312,7 @@ note decoded immediately. The encoding is obfuscation, not encryption.
 alphabet `ACDEFGHIKLMNOPRSTUVWY` produced the plaintext message and the final flag.
 
 **Impact.** Low in isolation: the file was already root-only. It matters as a defense-in-depth
-failure — a custom cipher was used in place of proper access control and encryption.
+failure :  a custom cipher was used in place of proper access control and encryption.
 
 **Remediation.** Remove custom cryptography; use vetted libraries and proper encryption at rest
 with key management; restrict root-only files to `0600`/owner; do not rely on obfuscation for
@@ -428,25 +428,25 @@ behavior; add file-integrity monitoring on `/etc/sudoers`, `sudo` binaries and `
 
 | Tactic | Technique | Notes |
 |-------|-----------|-------|
-| Reconnaissance | T1595.002 — Active Scanning: Web Scanning | nmap/web enumeration |
-| Discovery | T1082 — System Information Discovery | SNMP/system MIBs |
-| Discovery | T1083 — File and Directory Discovery | backup listing, directory probing |
-| Collection | T1552.001 — Credentials In Files | secret in `space_dev.py` |
-| Collection | T1005 — Data from Local System | LFI `/file` |
-| Execution | T1059.004 — Python | Werkzeug console |
-| Privilege Escalation | T1548.003 — Sudo and Sudo Caching | CVE-2019-18634 |
-| Privilege Escalation | T1068 — Exploitation for Privilege Escalation | sudo overflow |
-| Defense Evasion | T1601? / T1027 — Obfuscated Files or Information | base64/Vigenère note |
+| Reconnaissance | T1595.002 :  Active Scanning: Web Scanning | nmap/web enumeration |
+| Discovery | T1082 :  System Information Discovery | SNMP/system MIBs |
+| Discovery | T1083 :  File and Directory Discovery | backup listing, directory probing |
+| Collection | T1552.001 :  Credentials In Files | secret in `space_dev.py` |
+| Collection | T1005 :  Data from Local System | LFI `/file` |
+| Execution | T1059.004 :  Python | Werkzeug console |
+| Privilege Escalation | T1548.003 :  Sudo and Sudo Caching | CVE-2019-18634 |
+| Privilege Escalation | T1068 :  Exploitation for Privilege Escalation | sudo overflow |
+| Defense Evasion | T1601? / T1027 :  Obfuscated Files or Information | base64/Vigenère note |
 
 ### C. CIS Controls mapping (selected)
 
-- CIS 3 — Data Protection: protect data at rest/in transit; secrets management.
-- CIS 4 — Configuration Management: secure configuration, disable debug/services.
-- CIS 5 — Account Management: least privilege, unique credentials, no secret-as-flag.
-- CIS 7 — Continuous Vulnerability Management: patch sudo and OS components.
-- CIS 9 — Email and Web Browser Protections? (not directly applicable; include only if the estate extends to email/web).
-- CIS 12 — Network Infrastructure Management: segmentation, SNMP restrictions.
-- CIS 16 — Application Software Security: secure SDLC, secret scanning, input validation.
+- CIS 3 :  Data Protection: protect data at rest/in transit; secrets management.
+- CIS 4 :  Configuration Management: secure configuration, disable debug/services.
+- CIS 5 :  Account Management: least privilege, unique credentials, no secret-as-flag.
+- CIS 7 :  Continuous Vulnerability Management: patch sudo and OS components.
+- CIS 9 :  Email and Web Browser Protections? (not directly applicable; include only if the estate extends to email/web).
+- CIS 12 :  Network Infrastructure Management: segmentation, SNMP restrictions.
+- CIS 16 :  Application Software Security: secure SDLC, secret scanning, input validation.
 
 ### D. Evidence index
 

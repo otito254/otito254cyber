@@ -1,5 +1,5 @@
-# Suspicious Threat — POC.md
-# Working Exploit / Solver — Userland Rootkit Bypass
+# Suspicious Threat :  POC.md
+# Working Exploit / Solver :  Userland Rootkit Bypass
 
 **Target:** `154.57.164.75:39185`
 **Credentials:** `root:hackthebox`
@@ -11,7 +11,7 @@
 
 The lab installs a userland rootkit via `/etc/ld.so.preload`, preloading `libc.hook.so.6` into every process. That library hooks `readdir`/`readdir64`/`fopen` to hide `pr3l04d_` and `ld.so.preload` itself from all libc-based tools (`ls`, `cat`, `find`, etc.).
 
-Because all standard tools are subverted, the proof of concept bypasses libc entirely by issuing **raw `getdents64`, `open`, and `read` syscalls** through `python3` + `ctypes` — the only interpreter present on target.
+Because all standard tools are subverted, the proof of concept bypasses libc entirely by issuing **raw `getdents64`, `open`, and `read` syscalls** through `python3` + `ctypes` :  the only interpreter present on target.
 
 ---
 
@@ -32,7 +32,7 @@ Save locally as `solve.py`, then `scp` to target and run:
 ```python
 #!/usr/bin/env python3
 """
-Suspicious Threat POC — bypass userland rootkit via raw syscalls.
+Suspicious Threat POC :  bypass userland rootkit via raw syscalls.
 
 The target preloads /lib/x86_64-linux-gnu/libc.hook.so.6 via
 /etc/ld.so.preload, hooking readdir/readdir64/fopen to hide the
@@ -195,4 +195,4 @@ ls /var              # pr3l04d_ now visible
 
 **Flag captured:** `HTB{Us3rL4nd_R00tK1t_R3m0v3dd!}`
 
-The POC demonstrates that userland rootkits hooking libc are defeated by raw kernel syscall enumeration — `ls` and `cat` lie, but `getdents64` tells the truth.
+The POC demonstrates that userland rootkits hooking libc are defeated by raw kernel syscall enumeration :  `ls` and `cat` lie, but `getdents64` tells the truth.

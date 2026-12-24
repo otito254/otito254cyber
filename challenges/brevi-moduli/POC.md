@@ -1,4 +1,4 @@
-# Brevi Moduli — Proof of Concept
+# Brevi Moduli :  Proof of Concept
 
 **Challenge:** Brevi Moduli  
 **Target:** 154.57.164.76:36420  
@@ -177,6 +177,6 @@ Server: Correct!
 ## 5. Notes
 
 - ZIP password: `hackthebox`
-- Server blocks on `input()` — no time limit per round
-- ECM is probabilistic — may need multiple attempts with different parameters
+- Server blocks on `input()` :  no time limit per round
+- ECM is probabilistic :  may need multiple attempts with different parameters
 - Challenge server must be accessible (may need restart from HTB interface)

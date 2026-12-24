@@ -1,4 +1,4 @@
-# Suspicious Threat — Executive Report
+# Suspicious Threat :  Executive Report
 # HTB Easy Forensics / Userland Rootkit Lab
 
 ## 1. Executive Summary
@@ -9,7 +9,7 @@ The rootkit hooks `readdir`, `readdir64`, and `fopen` to conceal a directory nam
 
 **Difficulty:** Easy (rated 4.5 / user-voted Easy)
 **XP Reward:** 260
-**Assessment Status:** Complete — flag captured.
+**Assessment Status:** Complete :  flag captured.
 
 ---
 
@@ -17,10 +17,10 @@ The rootkit hooks `readdir`, `readdir64`, and `fopen` to conceal a directory nam
 
 | Impact Area | Assessment |
 |---|---|
-| **Integrity** | HIGH — System binaries and library resolution are subverted; `ls`, `cat`, `find`, and even the SSH daemon itself cannot be trusted to report accurate filesystem state. |
-| **Confidentiality** | MEDIUM — Hidden directories can store exfiltrated data, credentials, or additional tooling invisible to administrators. |
-| **Availability** | LOW — No denial of service observed; linking errors are noisy but non-fatal. |
-| **Detectability** | HIGH to standard tools — All user-mode enumeration (`ls`, `find`, `stat`) is filtered; only kernel-level or raw-syscall enumeration reveals the truth. |
+| **Integrity** | HIGH :  System binaries and library resolution are subverted; `ls`, `cat`, `find`, and even the SSH daemon itself cannot be trusted to report accurate filesystem state. |
+| **Confidentiality** | MEDIUM :  Hidden directories can store exfiltrated data, credentials, or additional tooling invisible to administrators. |
+| **Availability** | LOW :  No denial of service observed; linking errors are noisy but non-fatal. |
+| **Detectability** | HIGH to standard tools :  All user-mode enumeration (`ls`, `find`, `stat`) is filtered; only kernel-level or raw-syscall enumeration reveals the truth. |
 
 The rootkit is **userland-only** (no kernel module, no SSDT/DKOM), which limits its stealth: it cannot hide from raw `getdents64` syscalls, `/proc/*/maps` inspection, or offline filesystem analysis.
 
@@ -62,7 +62,7 @@ Because the target provided only `python3` (no `gcc`, `strace`, `strings`, `read
 4. Raw listing of `/var` surfaced the hidden directory `/var/pr3l04d_`.
 5. Raw read of `/var/pr3l04d_/flag.txt` returned `HTB{Us3rL4nd_R00tK1t_R3m0v3dd!}`.
 
-No privilege escalation was required — the SSH credentials already granted root.
+No privilege escalation was required :  the SSH credentials already granted root.
 
 ---
 

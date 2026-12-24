@@ -1,4 +1,4 @@
-# Embryonic Plant — POC.md
+# Embryonic Plant :  POC.md
 ## Proof of Concept / Working Solver
 
 Recovers the RSA private key from the leaked LCG outputs and decrypts the AES-ECB flag.
@@ -112,5 +112,5 @@ print(unpad(pt, 16))
 - Solver re-run on a re-downloaded/re-connected parameter set → same flag
 
 ### 6. Files
-- `solve.py` — this solver
-- `out.txt` — captured challenge output (n, s, enc_flag)
+- `solve.py` :  this solver
+- `out.txt` :  captured challenge output (n, s, enc_flag)

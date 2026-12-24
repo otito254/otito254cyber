@@ -14,12 +14,12 @@ Successfully solved the **Scalped Platform** hardware forensics challenge on Hac
 A satellite OBC was recovered from a damaged flatsat. Missing components prevent normal boot, but configuration traces may survive in I2C EEPROMs. Objective: access the U-Boot console, enumerate I2C devices, recover encrypted flag and AES key material, decrypt to obtain flag.
 
 ## Solution Approach
-1. **Instance Provisioning** — Spawn dedicated challenge instance via HTB web UI
-2. **U-Boot Access** — Connect via TCP to exposed serial console
-3. **Environment Recon** — `printenv` reveals `env_offset=0x800`
-4. **I2C Enumeration** — Probe buses 0 and 1; identify EEPROMs (0x50), board IDs (0x18), RTC (0x68)
-5. **Data Recovery** — Read encrypted flag from Bus 1 EEPROM @ offset 0x800; read AES key/IV from Bus 0 EEPROM @ offset 0x100
-6. **Decryption** — AES-256-CBC with PKCS#7 padding yields flag
+1. **Instance Provisioning** :  Spawn dedicated challenge instance via HTB web UI
+2. **U-Boot Access** :  Connect via TCP to exposed serial console
+3. **Environment Recon** :  `printenv` reveals `env_offset=0x800`
+4. **I2C Enumeration** :  Probe buses 0 and 1; identify EEPROMs (0x50), board IDs (0x18), RTC (0x68)
+5. **Data Recovery** :  Read encrypted flag from Bus 1 EEPROM @ offset 0x800; read AES key/IV from Bus 0 EEPROM @ offset 0x100
+6. **Decryption** :  AES-256-CBC with PKCS#7 padding yields flag
 
 ## Technical Highlights
 | Aspect | Implementation |
@@ -41,11 +41,11 @@ Decryption:                SUCCESS → HTB{33pr0m_d035n7_f0rg37!}
 ```
 
 ## Key Learnings
-1. **EEPROMs survive board damage** — Non-volatile I2C EEPROMs retain data even when boot devices (MMC, SPI, USB) are missing
-2. **U-Boot env_offset** — Points to persistent environment storage location in EEPROM
-3. **I2C addressing modes** — EEPROMs require 2-byte addressing (`i2c olen 0x50 2`)
-4. **Key separation** — Ciphertext and key material stored on different I2C buses (defense-in-depth simulation)
-3. **Flag is leetspeak** — "eeprom doesn't forget" → `33pr0m_d035n7_f0rg37!`
+1. **EEPROMs survive board damage** :  Non-volatile I2C EEPROMs retain data even when boot devices (MMC, SPI, USB) are missing
+2. **U-Boot env_offset** :  Points to persistent environment storage location in EEPROM
+3. **I2C addressing modes** :  EEPROMs require 2-byte addressing (`i2c olen 0x50 2`)
+4. **Key separation** :  Ciphertext and key material stored on different I2C buses (defense-in-depth simulation)
+3. **Flag is leetspeak** :  "eeprom doesn't forget" → `33pr0m_d035n7_f0rg37!`
 
 ## Operational Impact
 - Demonstrates hardware-level forensics on satellite OBC
@@ -59,4 +59,4 @@ Decryption:                SUCCESS → HTB{33pr0m_d035n7_f0rg37!}
 - Runtime: ~2 minutes end-to-end
 
 ## Recommendation
-Proceed to **Antenna Pointing** (Challenge 8) — satellite attitude determination and control.
+Proceed to **Antenna Pointing** (Challenge 8) :  satellite attitude determination and control.

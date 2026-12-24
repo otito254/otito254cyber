@@ -1,4 +1,4 @@
-# Echoes in Orbit — RUNBOOK
+# Echoes in Orbit :  RUNBOOK
 **Challenge:** Echoes in Orbit (HTB Satellite Exploitation Track)  
 **Difficulty:** Easy | **Category:** Space Systems / Protocol Exploitation  
 **Target:** `154.57.164.73:37546` (per-instance; rotates)  
@@ -19,7 +19,7 @@ Recover the flag from a simulated spacecraft onboard service. The service speaks
 
 ## 2. Prerequisites
 
-- Python 3 with `struct`, `re`, `socket` (stdlib only — no pwntools required).
+- Python 3 with `struct`, `re`, `socket` (stdlib only :  no pwntools required).
 - Network reachability to the challenge host/port.
 - The three identifiers confirmed from the server banner: `SCID=12`, `VCID=4`, `APID=83`.
 
@@ -49,12 +49,12 @@ TCP socket
 | Counter | Layer | BEGIN | After ACK | GETFLAG | Purpose |
 |---|---|---|---|---|---|
 | Application counter | Payload text | `0x00` | `0x01` (ACK consumes it) | `0x02` | App-level command state |
-| SpacePacket sequence count | CCSDS header | `0` | — | `1` | Packet ordering |
-| VCFC | TC frame header | `0` | — | `1` | Frame ordering |
+| SpacePacket sequence count | CCSDS header | `0` | | `1` | Packet ordering |
+| VCFC | TC frame header | `0` | | `1` | Frame ordering |
 
 **Trap:** After the spacecraft replies `0x01:ACK`, the *next* expected application counter is `0x02`, not `0x01`. Sending `0x01:GETFLAG` yields `APPLICATION: invalid payload or sequence state.`
 
-Payload format is the ASCII string `0xNN:CMD` (e.g. `0x00:BEGIN`, `0x02:GETFLAG`) — **not** a raw `\x00` byte.
+Payload format is the ASCII string `0xNN:CMD` (e.g. `0x00:BEGIN`, `0x02:GETFLAG`) :  **not** a raw `\x00` byte.
 
 ---
 
@@ -64,7 +64,7 @@ Payload format is the ASCII string `0xNN:CMD` (e.g. `0x00:BEGIN`, `0x02:GETFLAG`
 1. Connect to TCP host:port.
 2. Read banner until "Awaiting telecommand frame..." appears.
    (The server sometimes sends banner+prompt together; sometimes only the
-   banner — send an empty line first if needed to elicit the prompt.)
+   banner :  send an empty line first if needed to elicit the prompt.)
 3. Send TC frame #1:
    VCFC=0, SP seq=0, payload="0x00:BEGIN"
 4. Receive telemetry; regex `0x([0-9a-fA-F]{1,2}):ACK` → counter=1.
@@ -73,10 +73,10 @@ Payload format is the ASCII string `0xNN:CMD` (e.g. `0x00:BEGIN`, `0x02:GETFLAG`
 6. Receive telemetry; regex `HTB\{[^}\r\n]*\}` → flag.
 ```
 
-If the server returns `MODEM: No valid TC frame found, CRC check failed.` — the CRC or outer frame is wrong.  
-If it returns `Expected TC frame with VCFC 1 but got 0` — VCFC is wrong.  
-If it returns `Expected SpacePacket with sequence count 1 but got 0` — seq count is wrong.  
-If it returns `APPLICATION: invalid payload or sequence state.` — transport is fine; payload counter is wrong.
+If the server returns `MODEM: No valid TC frame found, CRC check failed.` :  the CRC or outer frame is wrong.  
+If it returns `Expected TC frame with VCFC 1 but got 0` :  VCFC is wrong.  
+If it returns `Expected SpacePacket with sequence count 1 but got 0` :  seq count is wrong.  
+If it returns `APPLICATION: invalid payload or sequence state.` :  transport is fine; payload counter is wrong.
 
 ---
 

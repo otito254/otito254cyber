@@ -42,7 +42,7 @@ against XyloPhone Inc. Evidence must include direct approval, budget authorizati
 Challenge successfully solved. The investigation platform presented an OSINT identification
 task requiring analysis of a military vehicle's specifications (type, manufacturer, service
 entry date, country of origin, passenger capacity). The flag combines "combining real world
-and self contained OSINT" — reflecting the challenge's methodology.
+and self contained OSINT" :  reflecting the challenge's methodology.
 
 ## Timeline
 1. Started challenge session

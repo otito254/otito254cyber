@@ -1,11 +1,11 @@
-# Low Logic — Executive Report
+# Low Logic :  Executive Report
 
 **Challenge:** Low Logic  
 **Platform:** Hack The Box (Challenges)  
 **Difficulty:** Very Easy  
 **Category:** Hardware / Digital Logic  
 **Flag:** `HTB{4_G00d_Cm05_3x4mpl3}`  
-**Status:** Completed — Flag recovered
+**Status:** Completed :  Flag recovered
 
 ---
 
@@ -61,7 +61,7 @@ The 192 output bits (one per input row) are packed MSB-first into 24 bytes:
 HTB{4_G00d_Cm05_3x4mpl3}
 ```
 
-This is leet-speak for "A Good CMOS example" — a play on the chip being a CMOS/RTL logic circuit.
+This is leet-speak for "A Good CMOS example" :  a play on the chip being a CMOS/RTL logic circuit.
 
 ## 5. Conclusion
 

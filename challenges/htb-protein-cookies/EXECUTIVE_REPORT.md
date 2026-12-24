@@ -1,4 +1,4 @@
-# Executive Report — Protein Cookies
+# Executive Report :  Protein Cookies
 
 ## Summary
 The Swole Eagle gym portal gated its workout program behind a login cookie. The cookie's integrity check used a raw SHA-512 hash over `secret || payload` instead of an HMAC, allowing a length-extension forgery that flipped `isLoggedIn` to `True` without knowing the secret.

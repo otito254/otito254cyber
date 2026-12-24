@@ -1,4 +1,4 @@
-# HTB Sherlock — Phantom — Runbook
+# HTB Sherlock :  Phantom :  Runbook
 
 Target: Linux memory dump (`dump_srv.mem`, ~6.9 GB), Ubuntu 6.8.0-87-generic
 Symbols: `Ubuntu_6.8.0-87-generic.json` (Volatility 3 ISF)
@@ -32,13 +32,13 @@ vol -q -f dump_srv.mem -s /home/scop/htb-phantom/symbols <PLUGIN> > <PLUGIN>.out
 | 14 | Suspicious privilege-escalation env var value | access |
 
 ## Key plugins used
-- `linux.hidden_modules` — found hidden module `singularity` (0xffffc0b42640, 0x19000 bytes, taints OOT_MODULE,UNSIGNED_MODULE)
-- `linux.kmsg` — module load timestamp + loading task PID
-- `linux.tracing.tracepoints.CheckTracepoints` — sched_process_fork hook
-- `linux.tracing.ftrace.CheckFtrace` — 82 ftrace hooks, central callback 0xffffc0b3aac0
-- `linux.sockscan` — C2 socket 192.168.200.164:8081
-- `linux.lsof` — compromised bash PIDs 2693/2695/2698 (socket fds)
-- `linux.envars` — OPERATOR=access on bash 2792
+- `linux.hidden_modules` :  found hidden module `singularity` (0xffffc0b42640, 0x19000 bytes, taints OOT_MODULE,UNSIGNED_MODULE)
+- `linux.kmsg` :  module load timestamp + loading task PID
+- `linux.tracing.tracepoints.CheckTracepoints` :  sched_process_fork hook
+- `linux.tracing.ftrace.CheckFtrace` :  82 ftrace hooks, central callback 0xffffc0b3aac0
+- `linux.sockscan` :  C2 socket 192.168.200.164:8081
+- `linux.lsof` :  compromised bash PIDs 2693/2695/2698 (socket fds)
+- `linux.envars` :  OPERATOR=access on bash 2792
 
 ## Notes
 - `linux.module_extract` failed on the hidden module struct (ELF reconstruction); hooking is via ftrace/tracepoint, not the syscall table (`check_syscall` clean), netfilter, or afinfo.

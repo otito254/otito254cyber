@@ -1,4 +1,4 @@
-# HTB Ether Tag — Proof of Concept
+# HTB Ether Tag :  Proof of Concept
 
 ## Working Exploit
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB Ether Tag — Automated Exploit
+HTB Ether Tag :  Automated Exploit
 Reads the FLAG tag from an Allen-Bradley PLC over EtherNet/IP.
 """
 from pylogix import PLC
@@ -115,9 +115,9 @@ HTB{3th3rn3t1p_pwn3d}
 | Issue | Solution |
 |-------|----------|
 | `failed to open a connection` | Verify instance is spawned from HTB web UI |
-| `AttributeError: value` | Use `result.Value` (capital V) — pylogix API |
+| `AttributeError: value` | Use `result.Value` (capital V) :  pylogix API |
 | Returns single integer | Always specify count: `Read('FLAG', 50)` |
-| `Connection refused` | Target may be down — restart the challenge instance |
+| `Connection refused` | Target may be down :  restart the challenge instance |
 | Wrong port | This challenge uses 31060 (non-standard EtherNet/IP port) |
 | pylogix not installed | `pip install pylogix` |
 

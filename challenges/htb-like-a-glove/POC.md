@@ -1,4 +1,4 @@
-# Like a Glove — POC.md
+# Like a Glove :  POC.md
 ## Proof of Concept
 
 ### Flag
@@ -10,7 +10,7 @@
 
 ```python
 """
-Like a Glove — HTB challenge solver.
+Like a Glove :  HTB challenge solver.
 
 Solves 84 word analogies of the form "Like A is to B, C is to?" using the
 glove-twitter-25 embedding model.
@@ -73,7 +73,7 @@ def main():
             continue
         D, score = solve(A, B, C)
         answers.append(D)
-        print(f"{idx:02d} | {A:25s} : {B:35s} :: {C:25s} => {D:30s} (cos={score:.4f})")
+        print(f"{idx:02d} | {A:25s} : {B:35s} : {C:25s} => {D:30s} (cos={score:.4f})")
 
     raw = "".join(answers)
     flag = unicodedata.normalize("NFKC", raw)

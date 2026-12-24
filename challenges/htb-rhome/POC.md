@@ -1,4 +1,4 @@
-# POC — Rhome (working solver)
+# POC :  Rhome (working solver)
 
 A complete, runnable exploit. Save as `solve.py` and run against the live instance. It requires `pycryptodome`.
 
@@ -153,5 +153,5 @@ python3 solve.py
 ```
 
 ## Notes
-- If the connection is refused, the instance has restarted/reassigned — update `HOST,PORT` and re-run.
+- If the connection is refused, the instance has restarted/reassigned :  update `HOST,PORT` and re-run.
 - Do not choose menu option `2` between getting params and getting the ciphertext, or the key will differ from the ciphertext.

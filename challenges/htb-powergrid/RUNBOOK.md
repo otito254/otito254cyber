@@ -1,11 +1,11 @@
-# Powergrid — RUNBOOK.md
+# Powergrid :  RUNBOOK.md
 
 ## Challenge Overview
 
 | Item | Value |
 |------|-------|
 | Name | Powergrid |
-| Platform / category | Hack The Box — Web, Easy (260 XP) |
+| Platform / category | Hack The Box :  Web, Easy (260 XP) |
 | Target | `http://154.57.164.66:43261/challenge` (app); `/` is the in-browser source editor |
 | Flag | `HTB{l3g4cy_db_w1th_crlf_2_pr1v_3sc4l4t10n}` |
 | Root cause | Newline (`\n`) injection in the registration `username` → extra row in the line-based `users.txt` → `admin` role |
@@ -18,9 +18,9 @@ No source zip is required. The editor on `/` exposes every application source fi
 
 ## 1. Target Layout
 
-- **`/`** — "HTB Editor" SPA: file explorer, Monaco editor (auto-save over Socket.IO), Restart, Verify.
-- **`/challenge`** — the actual PowerGrid app: Express + `express-session`, serving the login/register page, operator dashboard, and admin panel.
-- **`/api/*`** — challenge API used by the app (`/challenge/api/auth/*`) and by the editor (`/api/file`, `/api/directory`, `/api/create-file`, `/api/delete`, `/api/rename`, `/api/restart`, `/api/verify`).
+- **`/`** :  "HTB Editor" SPA: file explorer, Monaco editor (auto-save over Socket.IO), Restart, Verify.
+- **`/challenge`** :  the actual PowerGrid app: Express + `express-session`, serving the login/register page, operator dashboard, and admin panel.
+- **`/api/*`** :  challenge API used by the app (`/challenge/api/auth/*`) and by the editor (`/api/file`, `/api/directory`, `/api/create-file`, `/api/delete`, `/api/rename`, `/api/restart`, `/api/verify`).
 
 Files visible in the editor:
 
@@ -149,7 +149,7 @@ this reason.
 
 ### 4.1 Patch summary
 
-**`routes/auth.js`** — allowlist the username at the trust boundary (login and register):
+**`routes/auth.js`** :  allowlist the username at the trust boundary (login and register):
 
 ```js
 const USERNAME_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
@@ -165,7 +165,7 @@ if (!isValidUsername(username)) {
 }
 ```
 
-**`utils/db.js`** — defense in depth in the write path (`addUser`):
+**`utils/db.js`** :  defense in depth in the write path (`addUser`):
 
 ```js
 if (typeof username !== 'string' || /[\r\n|]/.test(username) || username.length > 64) {
@@ -248,19 +248,19 @@ Automated end-to-end: `python3 poc_powergrid.py` → exit code `0`, prints the f
 
 ## 6. Troubleshooting
 
-- **`/api/verify` still returns 400** — the patch is not live. Check for the markers in the
+- **`/api/verify` still returns 400** :  the patch is not live. Check for the markers in the
   served files (`/api/file?path=routes/auth.js`), then `POST /api/restart` and wait ~6 s.
-- **`create-file` returns "File already exists"** — the editor API does not overwrite; delete
+- **`create-file` returns "File already exists"** :  the editor API does not overwrite; delete
   the path first (the script does this).
-- **Normal signup suddenly returns `Invalid username`** — the allowlist is deliberately strict
+- **Normal signup suddenly returns `Invalid username`** :  the allowlist is deliberately strict
   (`A-Z a-z 0-9 . _ -`, 1–64 chars). If the app legitimately needs other characters, tighten
   the injection defenses elsewhere rather than loosening the newline/pipe rejection.
-- **Dashboard shows the operator page after login** — the session resolved an operator record
+- **Dashboard shows the operator page after login** :  the session resolved an operator record
   (e.g. a pre-existing account with the same username). Use a fresh username or inspect
   `users.txt` ordering.
-- **Restart seems to lose changes** — it restarts the app process, not the container; file
+- **Restart seems to lose changes** :  it restarts the app process, not the container; file
   edits persist. If the container is rebuilt from the original image, reapply the patch.
-- **Exploit phase reports "unexpected result"** — confirm you are hitting `/challenge/dashboard`
+- **Exploit phase reports "unexpected result"** :  confirm you are hitting `/challenge/dashboard`
   (not the editor root, which returns the SPA `index.html`).
 
 ---
@@ -268,8 +268,8 @@ Automated end-to-end: `python3 poc_powergrid.py` → exit code `0`, prints the f
 ## 7. Flag and Artifacts
 
 - Flag: `HTB{l3g4cy_db_w1th_crlf_2_pr1v_3sc4l4t10n}`
-- `poc_powergrid.py` — auto-detecting exploit/patch/verify/regression solver
-- `patch/auth.patched.js`, `patch/db.patched.js` — exact patched sources
-- `RUNBOOK.md`, `EXECUTIVE_REPORT.md`, `WRITEUP.md`, `POC.md` — this deliverable set
+- `poc_powergrid.py` :  auto-detecting exploit/patch/verify/regression solver
+- `patch/auth.patched.js`, `patch/db.patched.js` :  exact patched sources
+- `RUNBOOK.md`, `EXECUTIVE_REPORT.md`, `WRITEUP.md`, `POC.md` :  this deliverable set
 
 The target was left patched; `/api/verify` returns the flag and the injection returns `400`.

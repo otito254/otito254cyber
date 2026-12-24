@@ -1,8 +1,8 @@
-# HTB No Errors — Executive Report
+# HTB No Errors :  Executive Report
 
 **Challenge:** No Errors  
 **Category:** Space / Ground-link protocol (CCSDS)  
-**Platform:** Hack The Box — Satellite Exploitation Track  
+**Platform:** Hack The Box :  Satellite Exploitation Track  
 **Difficulty:** Easy  
 **Target:** `154.57.164.65:44234`  
 **Status:** Solved  
@@ -14,11 +14,11 @@
 
 ## 1. Summary
 
-The "No Errors" challenge simulates a spacecraft telecommand (TC) link in **protected transmission mode**. The onboard diagnostic service (spacecraft ID 12, APID 42, virtual channel 3) only accepts **fully valid CCSDS transfer frames** whose **Frame Error Control Field (FECF)** — a CRC-16 per CCSDS TC Space Data Link Protocol §4.1.4 — validates correctly. A malformed frame is silently rejected with `MODEM: No valid TC frame found`; a structurally valid frame with a bad CRC yields `..., CRC check failed`.
+The "No Errors" challenge simulates a spacecraft telecommand (TC) link in **protected transmission mode**. The onboard diagnostic service (spacecraft ID 12, APID 42, virtual channel 3) only accepts **fully valid CCSDS transfer frames** whose **Frame Error Control Field (FECF)** :  a CRC-16 per CCSDS TC Space Data Link Protocol §4.1.4 :  validates correctly. A malformed frame is silently rejected with `MODEM: No valid TC frame found`; a structurally valid frame with a bad CRC yields `..., CRC check failed`.
 
 By constructing a spec-compliant TC transfer frame wrapping a CCSDS space packet carrying the payload `GIVE-ME-THE-FLAG`, with a correctly computed FECF, the service responded with the flag.
 
-**Result:** Flag obtained — `HTB{c7c8de2dd86323803124539ce3b61f47}`.
+**Result:** Flag obtained :  `HTB{c7c8de2dd86323803124539ce3b61f47}`.
 
 ---
 
@@ -47,9 +47,9 @@ Independent verification: computing CRC-16/CCITT-FALSE over the full 29-byte fra
 ### 2.3 Root cause of initial failures
 
 Early attempts were rejected because:
-1. **Frame length field mis-set** — `frame_length` must equal `total_frame_octets − 1` (28), not `len(payload)`. An incorrect length causes the server to misread the frame boundary and reject it before CRC evaluation.
-2. **Space packet type** — must be `1` (telecommand/application command), not `0`.
-3. **Header format** — the 5-octet TC transfer frame header is required; the 6-octet classic/TM header is not recognized by this service.
+1. **Frame length field mis-set** :  `frame_length` must equal `total_frame_octets − 1` (28), not `len(payload)`. An incorrect length causes the server to misread the frame boundary and reject it before CRC evaluation.
+2. **Space packet type** :  must be `1` (telecommand/application command), not `0`.
+3. **Header format** :  the 5-octet TC transfer frame header is required; the 6-octet classic/TM header is not recognized by this service.
 
 ---
 
@@ -57,9 +57,9 @@ Early attempts were rejected because:
 
 Although framed as a satellite link exercise, the underlying lesson is directly applicable to embedded, ICS/OT, and aerospace environments:
 
-- **Protocol strictness matters.** Many embedded/field devices validate framing and integrity fields before processing payloads. A single miscalculated length or CRC byte causes the entire message to be dropped — effectively a denial of service for legitimate commands and a barrier to unauthorized injection.
+- **Protocol strictness matters.** Many embedded/field devices validate framing and integrity fields before processing payloads. A single miscalculated length or CRC byte causes the entire message to be dropped :  effectively a denial of service for legitimate commands and a barrier to unauthorized injection.
 - **Integrity fields are an enforcement boundary.** The FECF acts as a gatekeeper: without the correct CRC, the spacecraft never reaches application-layer logic. This mirrors real-world systems where message authentication codes (MACs) or CRCs gate access to safety-critical functions.
-- **Precision in bit-packed headers.** Space and OT protocols pack multiple fields into single octets. Off-by-one bit errors (e.g. misplacing SCID or VCID) render messages invalid — a common source of both operational faults and failed intrusion attempts.
+- **Precision in bit-packed headers.** Space and OT protocols pack multiple fields into single octets. Off-by-one bit errors (e.g. misplacing SCID or VCID) render messages invalid :  a common source of both operational faults and failed intrusion attempts.
 
 ---
 
@@ -76,6 +76,6 @@ For organizations operating satellite, aerospace, or OT ground links:
 
 ## 5. Conclusion
 
-The challenge was solved by building a spec-compliant CCSDS TC transfer frame with a correct CRC-16/CCITT-FALSE FECF. No vulnerability exploitation was required — success depended entirely on protocol discipline (correct header bit-packing, length-field semantics, and CRC parameters). The flag `HTB{c7c8de2dd86323803124539ce3b61f47}}` was retrieved from the spacecraft diagnostic service.
+The challenge was solved by building a spec-compliant CCSDS TC transfer frame with a correct CRC-16/CCITT-FALSE FECF. No vulnerability exploitation was required :  success depended entirely on protocol discipline (correct header bit-packing, length-field semantics, and CRC parameters). The flag `HTB{c7c8de2dd86323803124539ce3b61f47}}` was retrieved from the spacecraft diagnostic service.
 
 The actual flag is `HTB{c7c8de2dd86323803124539ce3b61f47}`.

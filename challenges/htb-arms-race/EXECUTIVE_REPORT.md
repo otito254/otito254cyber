@@ -1,10 +1,10 @@
-# ARMs Race — Executive Report
+# ARMs Race :  Executive Report
 
 **Challenge:** ARMs Race  
 **Platform:** Hack The Box (user: ktito254)  
-**Difficulty / Rating:** Easy — 4.7 ★ (46 votes) / 260 XP  
+**Difficulty / Rating:** Easy :  4.7 ★ (46 votes) / 260 XP  
 **Target:** `154.57.164.74:35321`  
-**Status:** SOLVED — flag captured  
+**Status:** SOLVED :  flag captured  
 **Flag:** `HTB{un1c0Rn_0R_C4p5T0nE_0R_qeMU_5ubPR0cE55_0r_F0r90TTen_0Ld_R45berry_4NyTH1N9_BUt_n0_M4nu4LLy}`  
 **Assessment date:** 2026-12-23  
 **Method:** Unicorn-based ARM emulation + Capstone disassembly  
@@ -26,7 +26,7 @@ The challenge was solved by emulating each level's ARM blob with the Unicorn eng
 | Goal | Execute 50 ARM code snippets, return final `r0` for each, capture flag |
 | Target scope | Single TCP service, port 35321 |
 | Allowed tooling | Local emulation (Unicorn/Capstone), socket client |
-| Restrictions | No source code, no symbols — black-box machine code only |
+| Restrictions | No source code, no symbols :  black-box machine code only |
 
 ---
 
@@ -34,7 +34,7 @@ The challenge was solved by emulating each level's ARM blob with the Unicorn eng
 
 1. **Recon:** Bare `nc` confirmed the `Level N/50: <hex>` / `Register r0:` protocol.
 2. **Parsing:** Each level's hex string was extracted from the socket stream and converted to raw bytes.
-3. **Disassembly (sanity check):** Capstone confirmed straight-line ARM-32 (little-endian) — `movw`/`movt`/`mul`/`orr`/`eor`/`add`/`sub`/`rsb` constructing `r0`. No branches, syscalls, or memory accesses observed.
+3. **Disassembly (sanity check):** Capstone confirmed straight-line ARM-32 (little-endian) :  `movw`/`movt`/`mul`/`orr`/`eor`/`add`/`sub`/`rsb` constructing `r0`. No branches, syscalls, or memory accesses observed.
 4. **Emulation:** Unicorn (`UC_ARCH_ARM`, ARM mode, little-endian) executed each blob from `PC = 0x10000` with `R0 = 0`; a code hook halted execution once PC left the code region.
 5. **Submission:** The decimal `r0` value was sent back; the buffer was trimmed through the prompt to prevent cross-level parsing drift.
 6. **Completion:** Level 50 returned the flag.
@@ -73,6 +73,6 @@ The challenge was solved by emulating each level's ARM blob with the Unicorn eng
 
 ## 7. Artifacts
 
-- `solve.py` — ARM emulator client (POC)
-- `RUNBOOK.md` — operational procedure
-- `WRITEUP.md` — technical deep-dive
+- `solve.py` :  ARM emulator client (POC)
+- `RUNBOOK.md` :  operational procedure
+- `WRITEUP.md` :  technical deep-dive

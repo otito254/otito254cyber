@@ -1,17 +1,17 @@
-# The Suspicious Domain — Executive Report
+# The Suspicious Domain :  Executive Report
 
 **Challenge:** The Suspicious Domain  
 **Platform:** Hack The Box (Challenges)  
 **Difficulty:** Very Easy  
 **Target:** `154.57.164.74:35188`  
 **Flag:** `HTB{alexmorgantempmailcom_20240120_morgantechreviewsllc}`  
-**Status:** Completed — Flag captured
+**Status:** Completed :  Flag captured
 
 ---
 
 ## 1. Executive Summary
 
-The domain `alexmorgan-reviews.net` — linked to the earlier `TechReviewer2024` astroturfing campaign — was investigated via its WHOIS registration record. The domain is registered to **Alex Morgan** of **Morgan Tech Reviews LLC**, using a disposable **TempMail** address (`alex.morgan@tempmail.com`) and a San Jose, California address. WHOIS privacy is disabled, exposing full registrant contact details. The domain was created **2024-01-20**, is locked with `clientTransferProhibited`, and is hosted on GitHub Pages infrastructure. The associated review site pans **TechFlow** products while promoting competitor CloudSync Enterprise, confirming a coordinated competitor-driven review manipulation campaign.
+The domain `alexmorgan-reviews.net` :  linked to the earlier `TechReviewer2024` astroturfing campaign :  was investigated via its WHOIS registration record. The domain is registered to **Alex Morgan** of **Morgan Tech Reviews LLC**, using a disposable **TempMail** address (`alex.morgan@tempmail.com`) and a San Jose, California address. WHOIS privacy is disabled, exposing full registrant contact details. The domain was created **2024-01-20**, is locked with `clientTransferProhibited`, and is hosted on GitHub Pages infrastructure. The associated review site pans **TechFlow** products while promoting competitor CloudSync Enterprise, confirming a coordinated competitor-driven review manipulation campaign.
 
 ## 2. Key Findings
 

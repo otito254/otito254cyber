@@ -1,4 +1,4 @@
-# RUNBOOK — APKey (HTB Challenge)
+# RUNBOOK :  APKey (HTB Challenge)
 
 ## Objective
 Recover the hidden key (flag) from the Android APK `APKey.apk`.

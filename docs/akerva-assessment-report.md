@@ -1,11 +1,11 @@
-# Akerva Fortress — Executive Assessment Report
+# Akerva Fortress :  Executive Assessment Report
 
 **Engagement:** Authorized lab penetration test / CTF fortress solve
 **Target:** Akerva Fortress, `<target>` (isolated HTB instance)
 **Date:** 2026-12-07
 **Prepared by:** ktito254
-**Classification:** Confidential — lab exercise. Do not publish without sanitization.
-**Status:** Complete — all 8 flags captured and root demonstrated.
+**Classification:** Confidential :  lab exercise. Do not publish without sanitization.
+**Status:** Complete :  all 8 flags captured and root demonstrated.
 
 ---
 
@@ -33,7 +33,7 @@ configuration and patch management, not by exotic exploitation.
 
 **Business impact.** A successful chain of this kind gives an attacker the application user's
 data, the ability to read arbitrary files as that user, code execution in the application
-process, and — through the vulnerable `sudo` build — root on the host. That means full confidentiality,
+process, and :  through the vulnerable `sudo` build :  root on the host. That means full confidentiality,
 integrity and availability loss for everything the host can reach, including any credentials or
 data stored on it. In a real engagement, the same chain would also be a likely stepping stone
 into internal systems. The business impact is not the lab flags; it is the demonstration that
@@ -68,19 +68,19 @@ they were simply insufficient or bypassed by design flaws.
 
 The assessment followed a standard external-attack lifecycle:
 
-1. **Connectivity gate** — confirm the VPN tunnel, the interface address, the route, and target
+1. **Connectivity gate** :  confirm the VPN tunnel, the interface address, the route, and target
    reachability before scanning.
-2. **Discovery** — full TCP connect scan, service/version detection, and a UDP/161 check.
-3. **Enumerate** — web source review, theme/file enumeration, SNMP walks (system and process MIBs),
+2. **Discovery** :  full TCP connect scan, service/version detection, and a UDP/161 check.
+3. **Enumerate** :  web source review, theme/file enumeration, SNMP walks (system and process MIBs),
    and application route discovery.
-4. **Analyze** — compare exposed behavior against expected configuration; identify information
+4. **Analyze** :  compare exposed behavior against expected configuration; identify information
    disclosure, access-control flaws, debug exposure and patch-level weaknesses.
-5. **Exploit** — only the confirmed path: source comment, SNMP process arguments, HTTP method
+5. **Exploit** :  only the confirmed path: source comment, SNMP process arguments, HTTP method
    tampering, backup prediction, authenticated file read, debug-console PIN reconstruction, and
    the documented `sudo` vulnerability.
-6. **Escalate** — use the application user's code execution to run the local privilege-escalation
+6. **Escalate** :  use the application user's code execution to run the local privilege-escalation
    PoC and confirm root.
-7. **Document** — capture evidence, record flags/credentials in a private file, and produce the
+7. **Document** :  capture evidence, record flags/credentials in a private file, and produce the
    runbook, reports, PoC and writeups.
 
 Tools: nmap, net-snmp, curl (including HTTP method tampering), Python 3 (PIN computation, console
@@ -112,7 +112,7 @@ prior credentials beyond what the backup itself discloses.
 1. **Look at the source.** The WordPress homepage contained an HTML comment with a flag. This
    established that secrets were left in client-readable files.
 2. **Ask the network questions.** SNMP was reachable with the default community. A walk revealed
-   the backup script's command line — including a second flag and the exact path of a web-served
+   the backup script's command line :  including a second flag and the exact path of a web-served
    script.
 3. **Use the wrong HTTP method.** The script required authentication for `GET`, but `POST`
    returned the source. That source showed the backup schedule, the save directory, and the
@@ -124,7 +124,7 @@ prior credentials beyond what the backup itself discloses.
    the file as the app user. This disclosed the user's flag and a hidden flag file.
 6. **Exploit the debugger.** The app ran Werkzeug's debug console. Its PIN is derived from
    discoverable values (username, module, app name, module path, MAC address and machine ID).
-   Reconstructing the PIN gave code execution as the app user — a general-purpose foothold.
+   Reconstructing the PIN gave code execution as the app user :  a general-purpose foothold.
 7. **Escalate locally.** The host ran `sudo` 1.8.21p2, vulnerable to CVE-2019-18634. A crafted
    `pwfeedback` payload corrupted sudo's state and caused it to re-execute the helper as root,
    yielding the root flag and a root-only note.
@@ -132,7 +132,7 @@ prior credentials beyond what the backup itself discloses.
    reduced alphabet and a recoverable key. The final flag was recovered.
 
 The chain is deliberately ordinary: no zero-days, no client interaction, and no credentials
-that had to be guessed — the password came from the backup itself.
+that had to be guessed :  the password came from the backup itself.
 
 ---
 

@@ -1,4 +1,4 @@
-# WRITEUP — Forklifts R Us (HTB Challenge)
+# WRITEUP :  Forklifts R Us (HTB Challenge)
 
 **Challenge:** Forklifts R Us  
 **Platform:** Hack The Box (authorized ethical-hacking lab)  
@@ -11,7 +11,7 @@
 
 ## 1. Challenge Description
 
-> "Something's off with the forklift firmware. The diagnostic terminal runs a Forth interpreter — and it seems to accept more than just the standard commands."
+> "Something's off with the forklift firmware. The diagnostic terminal runs a Forth interpreter :  and it seems to accept more than just the standard commands."
 
 The service exposes a management console over TCP. One menu option leads to a Forth interpreter. The hint ("accept more than just the standard commands") points to dangerous extension words being exposed in the dictionary.
 
@@ -35,7 +35,7 @@ Management console:
 >
 ```
 
-### 2.2 Menu option 3 — Diagnostic tests
+### 2.2 Menu option 3 :  Diagnostic tests
 
 Selecting `3` produces:
 
@@ -55,11 +55,11 @@ The session is now inside a Forth interpreter. The mention of `diag-complete` co
 
 Sending `words` dumps the full dictionary. Notable dangerous words present:
 
-- `system` — stack effect `( c-addr u -- )`, executes a string via the host shell.
-- `execute`, `evaluate`, `include`, `include-file` — runtime code evaluation.
-- `read-file`, `write-file`, `open-file`, `close-file`, `delete-file` — file I/O.
-- `peek`, `poke`, `memory-*` — raw memory access.
-- `getenv`, `argc`, `argv` — process environment access.
+- `system` :  stack effect `( c-addr u -- )`, executes a string via the host shell.
+- `execute`, `evaluate`, `include`, `include-file` :  runtime code evaluation.
+- `read-file`, `write-file`, `open-file`, `close-file`, `delete-file` :  file I/O.
+- `peek`, `poke`, `memory-*` :  raw memory access.
+- `getenv`, `argc`, `argv` :  process environment access.
 
 ### 3.2 The `system` word
 
@@ -128,7 +128,7 @@ A short Python driver automates the full chain (banner → option 3 → `system`
 
 ## 6. Why This Works
 
-Forth blurs the line between data and code: the interpreter reads tokens, looks them up in the dictionary, and executes their associated machine code. Because `system` is defined in the dictionary and reachable from the interactive prompt, an attacker can supply arbitrary strings that the interpreter hands to the OS shell. This is a classic "language-based sandbox escape" — the interpreter was never intended as a security boundary, yet it exposes host capabilities directly.
+Forth blurs the line between data and code: the interpreter reads tokens, looks them up in the dictionary, and executes their associated machine code. Because `system` is defined in the dictionary and reachable from the interactive prompt, an attacker can supply arbitrary strings that the interpreter hands to the OS shell. This is a classic "language-based sandbox escape" :  the interpreter was never intended as a security boundary, yet it exposes host capabilities directly.
 
 ---
 

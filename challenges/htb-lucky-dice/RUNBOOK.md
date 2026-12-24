@@ -1,4 +1,4 @@
-# HTB Lucky Dice — Runbook
+# HTB Lucky Dice :  Runbook
 
 ## Challenge Overview
 - **Platform**: HackTheBox

@@ -1,4 +1,4 @@
-# True Length — Technical Writeup (Public Copy)
+# True Length :  Technical Writeup (Public Copy)
 
 **Platform:** Hack The Box · **Category:** Pwn · **Difficulty:** Medium · **Reward:** 390 XP
 **Target:** HTB spawn (address withheld in this public copy)

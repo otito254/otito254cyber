@@ -1,4 +1,4 @@
-# The Suspicious Domain — Operational Runbook
+# The Suspicious Domain :  Operational Runbook
 
 **Challenge:** The Suspicious Domain  
 **Platform:** Hack The Box (Challenges)  
@@ -11,7 +11,7 @@
 
 ## 1. Objective
 
-Investigate the domain `alexmorgan-reviews.net` — flagged as part of the same astroturfing campaign as the `TechReviewer2024` social media profile — and uncover the contact details hidden in its WHOIS record. Answer nine WHOIS-analysis questions via the challenge API to retrieve the flag.
+Investigate the domain `alexmorgan-reviews.net` :  flagged as part of the same astroturfing campaign as the `TechReviewer2024` social media profile :  and uncover the contact details hidden in its WHOIS record. Answer nine WHOIS-analysis questions via the challenge API to retrieve the flag.
 
 ## 2. Prerequisites
 
@@ -21,7 +21,7 @@ Investigate the domain `alexmorgan-reviews.net` — flagged as part of the same 
 
 ## 3. Step-by-Step Procedure
 
-### Step 1 — Recon the target
+### Step 1 :  Recon the target
 
 Confirm the service and identify the stack.
 
@@ -32,7 +32,7 @@ curl -s -I http://154.57.164.74:35188/
 
 Public WHOIS and DNS return empty (domain not in real registry), confirming the data lives inside the app.
 
-### Step 2 — Download the application bundle
+### Step 2 :  Download the application bundle
 
 ```bash
 cd /home/scop/.hermes/cache/scratch
@@ -40,7 +40,7 @@ curl -s http://154.57.164.74:35188/ -o index.html
 curl -s http://154.57.164.74:35188/assets/index-Dc0M1x5e.js -o app.js
 ```
 
-### Step 3 — Identify API endpoints
+### Step 3 :  Identify API endpoints
 
 ```bash
 grep -oE '/api/[a-z-]+' app.js | sort -u
@@ -49,7 +49,7 @@ grep -oE '/api/[a-z-]+' app.js | sort -u
 # /api/submit-answer
 ```
 
-### Step 4 — Start the challenge
+### Step 4 :  Start the challenge
 
 ```bash
 curl -s -c cookies.txt -b cookies.txt -X POST http://154.57.164.74:35188/api/start-challenge \
@@ -58,7 +58,7 @@ curl -s -c cookies.txt -b cookies.txt -X POST http://154.57.164.74:35188/api/sta
 
 Capture the `session_id` and the 9 questions.
 
-### Step 5 — Extract the embedded WHOIS data
+### Step 5 :  Extract the embedded WHOIS data
 
 Locate the WHOIS block in the bundle:
 
@@ -92,11 +92,11 @@ Technical Contact: [Same as Registrant]
 Domain Status: clientTransferProhibited
 ```
 
-Also from the bundle's Website Preview / Latest Reviews section: the actor gives negative reviews to **TechFlow** products (TechFlow Pro X1: 2/5; TechFlow Analytics Suite: 1/5) and a glowing review to competitor CloudSync Enterprise (5/5) — so TechFlow is the targeted company.
+Also from the bundle's Website Preview / Latest Reviews section: the actor gives negative reviews to **TechFlow** products (TechFlow Pro X1: 2/5; TechFlow Analytics Suite: 1/5) and a glowing review to competitor CloudSync Enterprise (5/5) :  so TechFlow is the targeted company.
 
 DNS section: 4 GitHub Pages IPs configured (185.199.108.153, .109.153, .110.153, .111.153).
 
-### Step 6 — Answer the nine questions
+### Step 6 :  Answer the nine questions
 
 | # | Question | Answer | Source |
 |---|----------|--------|--------|
@@ -121,7 +121,7 @@ curl -s -b cookies.txt -c cookies.txt -X POST http://154.57.164.74:35188/api/sub
   -d "{\"session_id\":\"$SID\",\"question_id\":<id>,\"answer\":\"<answer>\"}"
 ```
 
-### Step 7 — Retrieve the flag
+### Step 7 :  Retrieve the flag
 
 ```bash
 curl -s -b cookies.txt -c cookies.txt -X POST http://154.57.164.74:35188/api/get-flag \
@@ -137,7 +137,7 @@ curl -s -b cookies.txt -c cookies.txt -X POST http://154.57.164.74:35188/api/get
 | Q8 rejected with "tempmail.com" | Use "TempMail" instead. |
 | "The question is already answered" | That question was already submitted correctly; move on. |
 | `get-flag` says not all correct | Re-verify each answer; Q3 needs `YYYY-MM-DD` format only. |
-| Public WHOIS returns "No match" | Expected — data is simulated inside the app bundle. |
+| Public WHOIS returns "No match" | Expected :  data is simulated inside the app bundle. |
 
 ## 5. Key Artifacts
 

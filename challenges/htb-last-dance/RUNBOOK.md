@@ -1,8 +1,8 @@
-# The Last Dance — HTB Crypto (Very Easy)
-## RUNBOOK.md — Operational Guide
+# The Last Dance :  HTB Crypto (Very Easy)
+## RUNBOOK.md :  Operational Guide
 
 ### Challenge
-HTB "The Last Dance" — Crypto, Very Easy, 130 XP.
+HTB "The Last Dance" :  Crypto, Very Easy, 130 XP.
 URL: https://app.hackthebox.com/challenges/The%2520Last%2520Dance
 Flag: `HTB{und3r57AnD1n9_57R3aM_C1PH3R5_15_51mPl3_a5_7Ha7}`
 
@@ -26,7 +26,7 @@ FLAG      = C_flag XOR keystream
 
 ### Execution
 1. Extract the zip with password `hackthebox`.
-2. Read `out.txt` — three lines: `iv.hex()`, `encrypted_message.hex()`, `encrypted_flag.hex()`.
+2. Read `out.txt` :  three lines: `iv.hex()`, `encrypted_message.hex()`, `encrypted_flag.hex()`.
 3. Recover the known plaintext `P_message` from `source.py`.
 4. XOR `C_message` with `P_message` to get the keystream.
 5. XOR `C_flag` with the keystream to recover the flag.

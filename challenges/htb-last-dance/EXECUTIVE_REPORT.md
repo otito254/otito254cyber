@@ -1,5 +1,5 @@
-# The Last Dance — HTB Crypto (Very Easy)
-## EXECUTIVE_REPORT.md — Management Summary
+# The Last Dance :  HTB Crypto (Very Easy)
+## EXECUTIVE_REPORT.md :  Management Summary
 
 ### Challenge overview
 - **Name:** The Last Dance
@@ -9,7 +9,7 @@
 - **Flag:** `HTB{und3r57AnD1n9_57R3aM_C1PH3R5_15_51mPl3_a5_7Ha7}`
 
 ### Finding
-The enemy agency's "secret communications" tool encrypts messages with ChaCha20 using a randomly generated 32-byte key and 12-byte nonce, but **reuses the same key and nonce for every encryption**, including the flag. Because ChaCha20 is a stream cipher (ciphertext = plaintext XOR keystream), reusing the key+nonce pair reuses the keystream. One known plaintext/ciphertext pair completely exposes the keystream, which then decrypts every other message encrypted under the same key — including the flag.
+The enemy agency's "secret communications" tool encrypts messages with ChaCha20 using a randomly generated 32-byte key and 12-byte nonce, but **reuses the same key and nonce for every encryption**, including the flag. Because ChaCha20 is a stream cipher (ciphertext = plaintext XOR keystream), reusing the key+nonce pair reuses the keystream. One known plaintext/ciphertext pair completely exposes the keystream, which then decrypts every other message encrypted under the same key :  including the flag.
 
 ### Root cause
 Developer error in `crypto_the_last_dance/source.py`: `os.urandom(32)` / `os.urandom(12)` generate fresh key and nonce, but both are reused across `encryptMessage(message, key, iv)` and `encryptMessage(FLAG, key, iv)` in the same run.

@@ -1,4 +1,4 @@
-# POC — HTB "Follow The Money" Solver
+# POC :  HTB "Follow The Money" Solver
 
 **Challenge:** Follow The Money  
 **Target:** `http://154.57.164.64:39525`  
@@ -20,7 +20,7 @@ Save as `solve.py` in the challenge directory:
 ```python
 #!/usr/bin/env python3
 """
-HTB 'Follow The Money' — end-to-end solver.
+HTB 'Follow The Money' :  end-to-end solver.
 Drives the challenge REST API: start session, track tools, answer Q1-Q6,
 retrieve flag. No external dependencies (stdlib only).
 """
@@ -117,9 +117,9 @@ class Challenge:
             print(f"    Q{qid}: HTTP {status} non-JSON: {body[:120]}")
             return False
         if result.get("correct"):
-            print(f"    Q{qid}: CORRECT — {result.get('explanation','')}")
+            print(f"    Q{qid}: CORRECT :  {result.get('explanation','')}")
             return True
-        print(f"    Q{qid}: FAILED — {result.get('error', result)}")
+        print(f"    Q{qid}: FAILED :  {result.get('error', result)}")
         return False
 
     def get_flag(self):
@@ -139,7 +139,7 @@ class Challenge:
         self.start()
         self.track_tools()
 
-        # Answer sequentially — Q(n+1) is gated on Q(n)
+        # Answer sequentially :  Q(n+1) is gated on Q(n)
         for q in self.questions:
             qid = q["id"]
             answer = ANSWERS.get(qid)
@@ -182,22 +182,22 @@ python3 solve.py
     wallet-explorer: HTTP 200 {"status":"tracked"}
 [*] Q1 (Exchange name (case-sensitive)): Analyze transaction clusters...
     → submitting: Binance
-    Q1: CORRECT — Correct! Professional blockchain analysis identified the primary funding source.
+    Q1: CORRECT :  Correct! Professional blockchain analysis identified the primary funding source.
 [*] Q2 (Total BTC amount (format: 0.00000000)): Calculate the total victim payment...
     → submitting: 0.01891004
-    Q2: CORRECT — Excellent work! You correctly calculated the total payment amount from the evidence.
+    Q2: CORRECT :  Excellent work! You correctly calculated the total payment amount from the evidence.
 [*] Q3 (Protocol name (case-sensitive)): Identify the mixing service protocol...
     → submitting: Wasabi
-    Q3: CORRECT — Outstanding detective work! You identified the obfuscation method used.
+    Q3: CORRECT :  Outstanding detective work! You identified the obfuscation method used.
 [*] Q4 (Email address): Determine the email address associated with the primary suspect...
     → submitting: james.crypto.2024@proton.me
-    Q4: CORRECT — Brilliant analysis! You successfully correlated the suspect's identity through KYC data.
+    Q4: CORRECT :  Brilliant analysis! You successfully correlated the suspect's identity through KYC data.
 [*] Q5 (Full name): Determine the primary suspect's real name...
     → submitting: James Mitchell Chen
-    Q5: CORRECT — Exceptional investigative work! You identified the primary suspect through comprehensive analysis.
+    Q5: CORRECT :  Exceptional investigative work! You identified the primary suspect through comprehensive analysis.
 [*] Q6 (GPS coordinates (XX.XXXXXX, -XXX.XXXXXX)): Determine precise operational coordinates...
     → submitting: 37.774929, -122.419416
-    Q6: CORRECT — Perfect! You successfully determined the operational location through advanced forensic techniques.
+    Q6: CORRECT :  Perfect! You successfully determined the operational location through advanced forensic techniques.
 
 [+] FLAG CAPTURED: HTB{binance_wasabi_jamesmitchellchen}
     Congratulations! You have successfully completed "Follow the Money" ...

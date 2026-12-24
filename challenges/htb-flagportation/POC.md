@@ -1,10 +1,10 @@
-# HTB Flagportation — Proof of Concept
+# HTB Flagportation :  Proof of Concept
 
 ## Working Exploit (`solve.py`)
 ```python
 #!/usr/bin/env python3
 """
-HTB Flagportation — Quantum Teleportation Solver
+HTB Flagportation :  Quantum Teleportation Solver
 
 Usage: python3 solve.py [host] [port]
 Default: 154.57.164.64:32141
@@ -33,7 +33,7 @@ for i in range(204):
     q1 = io.recv(1)
     io.recvuntil(b"Specify the instructions :")
     
-    # Pauli corrections on qubit 2 — NO trailing semicolon!
+    # Pauli corrections on qubit 2 :  NO trailing semicolon!
     instructions = ""
     if q1 == b"1":
         instructions += "X:2;"

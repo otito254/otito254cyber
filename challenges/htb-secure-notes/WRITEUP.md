@@ -1,14 +1,14 @@
-# Secure Notes — Technical Writeup
+# Secure Notes :  Technical Writeup
 
 ## Challenge overview
-Secure Notes is a Node.js/Express note-taking application backed by MongoDB (Mongoose). The flag endpoint `GET /flag` is intentionally restricted to localhost (`req.connection.remoteAddress === 127.0.0.1` / `::1` / `::ffff:127.0.0.1`). The objective is to bypass that restriction from an external client.
+Secure Notes is a Node.js/Express note-taking application backed by MongoDB (Mongoose). The flag endpoint `GET /flag` is intentionally restricted to localhost (`req.connection.remoteAddress === 127.0.0.1` / `:1` / `:ffff:127.0.0.1`). The objective is to bypass that restriction from an external client.
 
 ## Attack surface analysis
 Endpoints:
-- `GET /flag` — flag, localhost-only.
-- `POST /create` — creates a note (`title`, `content`; both validated as strings).
-- `GET /get/:noteId` — returns a note by `_id`.
-- `POST /update` — `Note.findByIdAndUpdate(noteId, req.body)`; the whole body is the update document.
+- `GET /flag` :  flag, localhost-only.
+- `POST /create` :  creates a note (`title`, `content`; both validated as strings).
+- `GET /get/:noteId` :  returns a note by `_id`.
+- `POST /update` :  `Note.findByIdAndUpdate(noteId, req.body)`; the whole body is the update document.
 
 No server-side fetch/SSRF, no XSS (all output uses `escapeHtml`/`.textContent`/`.value`), no other routes, MongoDB not exposed externally. The only interesting sink is `/update`.
 

@@ -1,4 +1,4 @@
-# Executive Report — Token to Wonderland
+# Executive Report :  Token to Wonderland
 
 ## Summary
 A vulnerability in the `SilverCoin` token contract allowed a player to inflate their balance to effectively infinite via an unsigned-integer underflow in `transfer()`, then purchase the Golden Key item from the `Shop` contract. The challenge is solved when the player owns the Golden Key (item index 2).

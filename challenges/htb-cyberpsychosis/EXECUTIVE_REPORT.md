@@ -1,9 +1,9 @@
-# HTB Cyberpsychosis — Executive Report
+# HTB Cyberpsychosis :  Executive Report
 
 ## Engagement summary
 - **Challenge:** Cyberpsychosis (Easy, 4.9★, 260 XP)
 - **Target:** `154.57.164.73:34653` (QEMU SeaBIOS/iPXE serial console)
-- **Result:** SOLVED — flag retrieved
+- **Result:** SOLVED :  flag retrieved
 - **Flag:** `HTB{N0w_Y0u_C4n_S33_m3_4nd_th3_r00tk1t_h4s_b33n_sUcc3ssfully_d3f34t3d!!}`
 
 ## Findings

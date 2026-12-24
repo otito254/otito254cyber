@@ -1,4 +1,4 @@
-# EXECUTIVE_REPORT.md — HTB Last Call
+# EXECUTIVE_REPORT.md :  HTB Last Call
 
 **Challenge:** Last Call (Easy, 4.4, 260 XP)
 **Target:** `154.57.164.70:42144`
@@ -50,4 +50,4 @@ By combining a PIE base leak (via `view_slot` slot 0's function pointer at offse
 
 ## Conclusion
 
-The challenge demonstrates a classic off-by-one leading to out-of-bounds write, combined with an unvalidated indirect call and an information leak. The exploit chain — leak PIE base → overwrite function pointer → trigger indirect call — is reliable and requires no brute force. The flag was captured from the live service on the first successful attempt.
+The challenge demonstrates a classic off-by-one leading to out-of-bounds write, combined with an unvalidated indirect call and an information leak. The exploit chain :  leak PIE base → overwrite function pointer → trigger indirect call :  is reliable and requires no brute force. The flag was captured from the live service on the first successful attempt.

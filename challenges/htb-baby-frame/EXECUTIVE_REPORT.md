@@ -15,10 +15,10 @@ A spacecraft (ID 12) has an active diagnostic application on APID 42 over virtua
 
 ## Solution Approach
 Implemented a CCSDS-compliant frame construction following official specifications:
-1. **CCSDS Space Packet Protocol (133.0-B-2)** — Built 17-byte space packet with 6-byte primary header + 11-byte payload
-2. **CCSDS TC Space Data Link Protocol (232.0-B-4)** — Built 5-byte TC Transfer Frame primary header
-3. **Frame Assembly** — Concatenated TC header (5 bytes) + Space Packet (17 bytes) = 22-byte frame
-4. **Transmission** — Sent via raw TCP to spacecraft simulator
+1. **CCSDS Space Packet Protocol (133.0-B-2)** :  Built 17-byte space packet with 6-byte primary header + 11-byte payload
+2. **CCSDS TC Space Data Link Protocol (232.0-B-4)** :  Built 5-byte TC Transfer Frame primary header
+3. **Frame Assembly** :  Concatenated TC header (5 bytes) + Space Packet (17 bytes) = 22-byte frame
+4. **Transmission** :  Sent via raw TCP to spacecraft simulator
 
 ## Technical Implementation
 
@@ -54,10 +54,10 @@ Response received: SPACECRAFT: HTB{9be1ff04ec865b0508210d014a2f8260}
 ```
 
 ## Key Learnings
-1. **Frame Length Field** — Contains total frame length minus 1 (including header), not just payload length
-2. **Header Bit Packing** — SCID (10 bits) and VCID (6 bits) span across header word boundaries
-3. **CCSDS Off-by-One** — Both space packet length and frame length use "length minus 1" encoding
-4. **No CRC Required** — Challenge validator checks frame structure only, not CRC
+1. **Frame Length Field** :  Contains total frame length minus 1 (including header), not just payload length
+2. **Header Bit Packing** :  SCID (10 bits) and VCID (6 bits) span across header word boundaries
+3. **CCSDS Off-by-One** :  Both space packet length and frame length use "length minus 1" encoding
+4. **No CRC Required** :  Challenge validator checks frame structure only, not CRC
 
 ## Operational Impact
 - Demonstrated ability to implement real-world satellite telecommand protocols
@@ -70,4 +70,4 @@ Response received: SPACECRAFT: HTB{9be1ff04ec865b0508210d014a2f8260}
 - Documentation: RUNBOOK.md, WRITEUP.md, POC.md
 
 ## Recommendation
-Proceed to **No Errors** (Challenge 4) — Full CCSDS frame validation including CRC-16-CCITT.
+Proceed to **No Errors** (Challenge 4) :  Full CCSDS frame validation including CRC-16-CCITT.

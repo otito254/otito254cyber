@@ -1,7 +1,7 @@
-# EXECUTIVE REPORT — HTB "Not Posixtive"
+# EXECUTIVE REPORT :  HTB "Not Posixtive"
 
 **Challenge:** Not Posixtive (Misc / Coding)  
-**Difficulty:** Easy — 4.8/25 — 260 XP  
+**Difficulty:** Easy :  4.8/25 :  260 XP  
 **Target:** `154.57.164.78:33046`  
 **Status:** SOLVED  
 **Flag:** `HTB{ret_n3gativ3s_Ar3_b4d_P0SIX_kn3w!}`  
@@ -16,7 +16,7 @@ The "Not Posixtive" challenge presents a menu-driven network service (`server.py
 
 A naive reading suggests `mode = 1` and signal-killed subprocesses (returncodes `-1` SIGHUP, `-2` SIGINT). That path is a dead end on this target: `kill`/`ps` are not installed, there is no controlling terminal (PTY), and no available binary dies by signal within the 2-second timeout.
 
-**The root cause and fix:** `check_operands` (the mode validator) rejects the minus sign `-` but not the bitwise-NOT operator `~`. Since `eval("~0") == -1`, `mode` can be **negative**. With `mode = -1`, the computed result `z = -returncode`, so ordinary exit codes `{1, 2}` yield the required `{-1, -2}` — no signals needed.
+**The root cause and fix:** `check_operands` (the mode validator) rejects the minus sign `-` but not the bitwise-NOT operator `~`. Since `eval("~0") == -1`, `mode` can be **negative**. With `mode = -1`, the computed result `z = -returncode`, so ordinary exit codes `{1, 2}` yield the required `{-1, -2}` :  no signals needed.
 
 **Solution:** `bin = grep`, `mode = ~0` (-1), slot0 = `grep zzzz flag.txt` (rc 1 → z1 = -1), slot1 = `grep x y` (rc 2 → z2 = -2). `check_win()` passes and the flag is returned.
 

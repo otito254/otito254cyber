@@ -10,12 +10,12 @@ Successfully solved the **Lucky Dice** misc challenge on Hack The Box, obtaining
 - **Platform**: Hack The Box
 
 ## Problem Statement
-A speed-based dice game where the player must compute the round winner (highest dice sum) for 100 consecutive rounds. Each round has 0.3 seconds to answer. Network latency makes manual play impossible — automation is required.
+A speed-based dice game where the player must compute the round winner (highest dice sum) for 100 consecutive rounds. Each round has 0.3 seconds to answer. Network latency makes manual play impossible :  automation is required.
 
 ## Solution Approach
 1. **Connect** to the TCP service and accept the game
 2. **For each round**: read all player dice lines as they stream in, sum dice per player, track the highest sum and highest player number (tiebreak)
-3. **Send answer immediately** after `Who wins this round?` appears, before the `>` prompt — the answer sits in the TCP buffer and is read instantly by `input()`
+3. **Send answer immediately** after `Who wins this round?` appears, before the `>` prompt :  the answer sits in the TCP buffer and is read instantly by `input()`
 4. **Repeat** for all 100 rounds
 5. **Capture the flag** after all rounds pass
 
@@ -41,7 +41,7 @@ A speed-based dice game where the player must compute the round winner (highest 
 max_sum = max(players.values())
 winner = max(p for p, s in players.items() if s == max_sum)
 ```
-This matches Python's `sorted(dice_sum.items(), key=lambda x: x[1])[-1]` behavior — stable sort preserves dict order, so the last tied player (highest number) wins.
+This matches Python's `sorted(dice_sum.items(), key=lambda x: x[1])[-1]` behavior :  stable sort preserves dict order, so the last tied player (highest number) wins.
 
 ## Execution Results
 ```

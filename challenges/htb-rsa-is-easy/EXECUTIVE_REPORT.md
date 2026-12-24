@@ -1,4 +1,4 @@
-# Executive Report — RSAisEasy
+# Executive Report :  RSAisEasy
 
 ## Summary
 A cryptographic challenge ("RSAisEasy") was solved by exploiting a common RSA key-generation flaw: two moduli sharing a prime factor. The challenge published `n1`, two ciphertexts `c1`, `c2`, and a masked value `(n1·E)+n2` where `E` is random. The shared prime `q` between `n1 = p·q` and `n2 = q·z` was recovered via a GCD, fully breaking both RSA keys and revealing the flag.

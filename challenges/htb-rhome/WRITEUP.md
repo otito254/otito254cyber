@@ -1,4 +1,4 @@
-# WRITEUP — Rhome (HTB Crypto, Easy)
+# WRITEUP :  Rhome (HTB Crypto, Easy)
 
 ## 1. Recon / files
 Downloaded `a12c7355-a656-4954-9af0-97790d4abb55.zip` (password `hackthebox`). Extracted to `crypto_rhome/` containing a single file `server.py`.

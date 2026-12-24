@@ -1,4 +1,4 @@
-# Noise Codex — EXECUTIVE_REPORT.md
+# Noise Codex :  EXECUTIVE_REPORT.md
 ## Management Summary
 
 ### Challenge: Noise Codex

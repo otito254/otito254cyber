@@ -1,4 +1,4 @@
-# Embryonic Plant — WRITEUP.md
+# Embryonic Plant :  WRITEUP.md
 ## Technical Deep-Dive
 
 ### 1. Problem
@@ -36,7 +36,7 @@ class RNG:
 
 Three facts matter:
 
-1. `n = p·q·r` with `p`, `q`, `r` all 768-bit primes — factoring `n` is out of reach.
+1. `n = p·q·r` with `p`, `q`, `r` all 768-bit primes :  factoring `n` is out of reach.
 2. The LCG modulus is **`r`**, the same prime that is a factor of `n`.
 3. The code forces `p < r` and `q < r`.
 
@@ -63,14 +63,14 @@ By induction `Δ_i ≡ p^i·Δ_1 (mod r)`. Now form a determinant-like quantity:
 ```
 
 So `r | Δ_i² − Δ_{i+1}·Δ_{i−1}` for every `i`. Each such expression is ~2r in size
-(≈1536 bits) — too big to factor directly, but their **gcd** collapses to `r`:
+(≈1536 bits) :  too big to factor directly, but their **gcd** collapses to `r`:
 
 ```
 r = gcd( Δ_2² − Δ_3·Δ_1 ,  Δ_3² − Δ_4·Δ_2 )
 ```
 
 The two expressions are independent, so the gcd is `r` (up to small cofactors, which are
-then removed by intersecting with `n`: `r = gcd(gcd(A,B), n)`). This is the crux — the
+then removed by intersecting with `n`: `r = gcd(gcd(A,B), n)`). This is the crux :  the
 "hard" RSA modulus is bypassed by reading the modulus off a linear recurrence.
 
 ### 4. Recovering `p` and `q`
@@ -81,7 +81,7 @@ p ≡ Δ_2 · Δ_1⁻¹  (mod r)        # from Δ_2 ≡ p·Δ_1
 q ≡ s_3 − p·s_2  (mod r)        # from s_3 ≡ p·s_2 + q
 ```
 
-Because `0 < p, q < r`, the residues are the exact integers — no ambiguity, no
+Because `0 < p, q < r`, the residues are the exact integers :  no ambiguity, no
 branching on wraps. The seed `s_0` is never needed, which is convenient since it is secret.
 
 Sanity gate: recompute `p*q*r` and require equality with the published `n`. This catches
@@ -104,7 +104,7 @@ and a padding failure.
 The scheme's security assumed that knowing `n` hides `p`, `q`, `r`. But the same code
 used the prime `r` as an LCG modulus and printed LCG outputs. An LCG is linear, so its
 outputs satisfy a low-order recurrence whose coefficients and modulus are recoverable
-from a handful of terms — and here the modulus is simultaneously an RSA factor. The
+from a handful of terms :  and here the modulus is simultaneously an RSA factor. The
 "secret" prime was therefore not secret at all: it was the period/modulus of a published
 sequence. Once `r` is known, the size constraint `p, q < r` converts the remaining
 unknowns into residues, and the private key falls out in a few modular operations.
@@ -121,6 +121,6 @@ unknowns into residues, and the private key falls out in a few modular operation
 - **Factoring `n`** (ECM/RSA-2303): infeasible; three 768-bit primes.
 - **Brute-forcing the 512-bit seed**: infeasible; and the seed isn't needed.
 - **Direct AES key guess**: no.
-- **LCG state recovery via lattice/Pollard-Kangaroo**: unnecessary — the linear
+- **LCG state recovery via lattice/Pollard-Kangaroo**: unnecessary :  the linear
   recurrence is solvable in closed form, and the modulus is directly available from the
   determinant identity.

@@ -1,4 +1,4 @@
-# HTB ReactOOPS — Runbook
+# HTB ReactOOPS :  Runbook
 
 ## Challenge Overview
 - **Platform**: HackTheBox
@@ -33,8 +33,8 @@ chmod +x *.sh
 curl -v http://154.57.164.69:31265/
 ```
 Look for headers:
-- `X-Powered-By: Next.js` — Next.js framework
-- `Vary: rsc` — React Server Components enabled
+- `X-Powered-By: Next.js` :  Next.js framework
+- `Vary: rsc` :  React Server Components enabled
 
 ### 2. Identify the Vulnerability
 Check the Next.js version. Versions 16.0.0 through 16.0.6 are vulnerable to CVE-2025-55182. The fix was released in 16.0.7+.

@@ -1,4 +1,4 @@
-# ARMs Race — Writeup (Technical Deep-Dive)
+# ARMs Race :  Writeup (Technical Deep-Dive)
 
 **Challenge:** ARMs Race  
 **Platform:** Hack The Box (ktito254)  
@@ -77,7 +77,7 @@ The first level is straight-line ARM-32, little-endian. Capstone output (excerpt
 ...
 ```
 
-The code builds a 64-bit constant in `r1`/`r2` via `movw` (low 16 bits) + `movt` (high 16 bits), then mixes it into `r0` with `mul`, `orr`, `eor`, `add`, `sub`, `sbc`, `rsb`. No branches, no memory ops, no syscalls — pure register computation ending with `r0` holding the answer.
+The code builds a 64-bit constant in `r1`/`r2` via `movw` (low 16 bits) + `movt` (high 16 bits), then mixes it into `r0` with `mul`, `orr`, `eor`, `add`, `sub`, `sbc`, `rsb`. No branches, no memory ops, no syscalls :  pure register computation ending with `r0` holding the answer.
 
 Unicorn emulation of level 1 (verified offline):
 

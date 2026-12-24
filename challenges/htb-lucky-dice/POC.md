@@ -1,4 +1,4 @@
-# HTB Lucky Dice — Proof of Concept
+# HTB Lucky Dice :  Proof of Concept
 
 ## Working Exploit
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB Lucky Dice — Optimized Solver
+HTB Lucky Dice :  Optimized Solver
 Sends answer immediately after "Who wins this round?" appears,
 bypassing the 0.3s per-round deadline entirely.
 
@@ -76,7 +76,7 @@ def run_once():
                 best_sum = total
                 best_player = pn
 
-        # Send answer IMMEDIATELY — before waiting for ">"
+        # Send answer IMMEDIATELY :  before waiting for ">"
         s.sendall(f"{best_player}\n".encode())
 
         # Wait for "Correct" or "HTB{" or "Wrong"

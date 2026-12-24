@@ -63,16 +63,16 @@ The server parses instructions by splitting on `;`. A trailing semicolon creates
 ```
 
 ## Security Implications
-1. **Quantum teleportation requires classical communication** — the server sends measurement results that must be processed by the client
-2. **Feed-forward corrections are critical** — missing or wrong corrections produce wrong measurement results
-3. **Protocol validation** — the server validates instruction format strictly (no trailing semicolons, valid gates only)
-4. **Error handling** — invalid input closes the connection, requiring reconnection and replay
+1. **Quantum teleportation requires classical communication** :  the server sends measurement results that must be processed by the client
+2. **Feed-forward corrections are critical** :  missing or wrong corrections produce wrong measurement results
+3. **Protocol validation** :  the server validates instruction format strictly (no trailing semicolons, valid gates only)
+4. **Error handling** :  invalid input closes the connection, requiring reconnection and replay
 
 ## Key Learnings
 1. Quantum teleportation transfers an unknown qubit state using entanglement + 2 classical bits
 2. The 2 classical bits determine which Pauli correction to apply (X and/or Z)
 3. The measurement basis must match the encoding basis to recover the correct bit
-4. Input validation in network protocols can be strict — edge cases (empty instructions, trailing separators) cause failures
+4. Input validation in network protocols can be strict :  edge cases (empty instructions, trailing separators) cause failures
 5. The encoding maps 2-bit chunks to non-orthogonal states (|0⟩, |1⟩, |+⟩, |−⟩), requiring basis-aware measurement
 
 ## Artifacts
@@ -83,7 +83,7 @@ The server parses instructions by splitting on `;`. A trailing semicolon creates
 For quantum protocol challenges:
 1. Read the server source code if available to understand the exact protocol
 2. Pay attention to input parsing edge cases (trailing separators, empty strings)
-3. Implement the full protocol correctly — corrections are not optional
+3. Implement the full protocol correctly :  corrections are not optional
 4. Handle connection errors gracefully (reconnect and replay)
 
 ## Flag

@@ -1,13 +1,13 @@
-# ShellForSell — Executive Report
+# ShellForSell :  Executive Report
 # HTB Easy Sherlock / WordPress wp2shell Compromise Lab
 
 **Challenge:** ShellForSell (HTB Sherlock)
 **URL:** https://app.hackthebox.com/sherlocks/ShellForSell
 **Difficulty:** Easy (4.7 / 26 ratings)
 **XP:** 591
-**Status:** Complete — all 14 tasks answered
+**Status:** Complete :  all 14 tasks answered
 **Investigation date:** 2026-07-31 (UTC)
-**Target:** `admsrv01.htb` — internal multi-purpose server (Apache2 + nginx + PHP + MySQL + WordPress)
+**Target:** `admsrv01.htb` :  internal multi-purpose server (Apache2 + nginx + PHP + MySQL + WordPress)
 
 ---
 
@@ -17,7 +17,7 @@ During an authorized forensic assessment of the Alliance Systems internal server
 
 **All 14 Sherlock tasks were answered** with timestamps, counts, CVEs, file paths, and attacker identity recovered from the triage image.
 
-**Assessment status:** Complete — evidence extracted, timeline reconstructed, all tasks submitted.
+**Assessment status:** Complete :  evidence extracted, timeline reconstructed, all tasks submitted.
 
 ---
 
@@ -25,10 +25,10 @@ During an authorized forensic assessment of the Alliance Systems internal server
 
 | Impact Area | Assessment |
 |-------------|------------|
-| **Confidentiality** | HIGH — All WordPress and system databases dumped (`mysqldump --all-databases > config.sql`, 1.4 MB); database credentials exposed via `wp-config.php`; SSH host fully compromised. |
-| **Integrity** | HIGH — Unauthorized WordPress administrator created; malicious `wp2shell_*` plugin deployed; `/root/.ssh/authorized_keys` modified for persistence; web content and database altered. |
-| **Availability** | LOW — No denial of service observed; server remained operational throughout. |
-| **Detectability** | HIGH (offline) — The attack left clear traces in Apache access logs, `debug.log`, `auth.log`, `.bash_history`, and filesystem MAC times, but only via retrospective triage of the image. |
+| **Confidentiality** | HIGH :  All WordPress and system databases dumped (`mysqldump --all-databases > config.sql`, 1.4 MB); database credentials exposed via `wp-config.php`; SSH host fully compromised. |
+| **Integrity** | HIGH :  Unauthorized WordPress administrator created; malicious `wp2shell_*` plugin deployed; `/root/.ssh/authorized_keys` modified for persistence; web content and database altered. |
+| **Availability** | LOW :  No denial of service observed; server remained operational throughout. |
+| **Detectability** | HIGH (offline) :  The attack left clear traces in Apache access logs, `debug.log`, `auth.log`, `.bash_history`, and filesystem MAC times, but only via retrospective triage of the image. |
 
 The compromise is **complete**: from unauthenticated external attacker to root shell and full database exfiltration in roughly 18 minutes (09:09 → 09:27).
 
@@ -40,15 +40,15 @@ The compromise is **complete**: from unauthenticated external attacker to root s
 
 | Time | Activity |
 |------|----------|
-| `09:09:22` | Enumeration begins — WPScan `GET /` from `192.168.72.131` |
-| `09:10:04–09:10:06` | Credential stuffing — 45 `POST /wp-login.php` attempts |
-| `09:15:14` | Vulnerability exploited — first `/batch/v1` request (CVE-2026-63030 + CVE-2026-60137) |
+| `09:09:22` | Enumeration begins :  WPScan `GET /` from `192.168.72.131` |
+| `09:10:04–09:10:06` | Credential stuffing :  45 `POST /wp-login.php` attempts |
+| `09:15:14` | Vulnerability exploited :  first `/batch/v1` request (CVE-2026-63030 + CVE-2026-60137) |
 | `09:16:04` | Administrator account `wp2_9340b7bbc696` created via `wp_insert_user` |
-| `09:16:08` | First OS-level RCE — `c=id` on test shell `wp2shell_3bc0ab20` (HTTP 200) |
+| `09:16:08` | First OS-level RCE :  `c=id` on test shell `wp2shell_3bc0ab20` (HTTP 200) |
 | `09:16:20` | Primary administrator `wp2_758d54eed8a9` created |
 | `09:16:24–09:18:38` | Primary shell `wp2shell_767ea7d9` used for `pwd`, `uname`, `ls`, `cat /etc/passwd`, `ps aux` |
 | `09:23:10` | Privileged SSH login as `root` (password reuse: blog ↔ system) |
-| `09:27:23` | Database dumped — `mysqldump -u root -p --all-databases > config.sql` |
+| `09:27:23` | Database dumped :  `mysqldump -u root -p --all-databases > config.sql` |
 | `09:33:41` | `config.sql` re-read during SSH session |
 
 ### 3.2 Exploit Chain (CVE-2026-60137 + CVE-2026-63030)
@@ -57,7 +57,7 @@ The compromise is **complete**: from unauthenticated external attacker to root s
 ```
 WHERE 1=1 AND wp_posts.post_author NOT IN (1) AND 1=0 UNION ALL SELECT ...
 ```
-The exploit injected spoofed timestamps (`2020-01-01 00:00:00`, hex `0x323032302d30312d30312030303a30303a3030`) and used the changeset/publish flow to escalate to administrator, then uploaded a malicious plugin for code execution. Neither CVE alone yields pre-auth RCE — the chain is required.
+The exploit injected spoofed timestamps (`2020-01-01 00:00:00`, hex `0x323032302d30312d30312030303a30303a3030`) and used the changeset/publish flow to escalate to administrator, then uploaded a malicious plugin for code execution. Neither CVE alone yields pre-auth RCE :  the chain is required.
 
 ### 3.3 Key Artifacts Recovered
 

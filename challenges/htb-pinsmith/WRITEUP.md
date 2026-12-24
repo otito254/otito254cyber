@@ -1,4 +1,4 @@
-# WRITEUP — HTB PINsmith
+# WRITEUP :  HTB PINsmith
 
 **Challenge:** PINsmith  
 **Platform:** Hack The Box (Challenges)  
@@ -6,7 +6,7 @@
 **Target:** 154.57.164.66:34172  
 **Flag:** `HTB{3ff1c13nt_P1n_Cr4cK1nG}`  
 **Status:** SOLVED  
-**Author:** ktito254 — HTB  
+**Author:** ktito254 :  HTB  
 **Date:** 2026-12-21
 
 ---
@@ -36,7 +36,7 @@ Result:
 
 The homepage HTML contains:
 - Tailwind + Monaco editor UI.
-- `/static/js/prompts.js` — only language boilerplate templates, no challenge logic.
+- `/static/js/prompts.js` :  only language boilerplate templates, no challenge logic.
 - Frontend JS: `handleRunCode()` POSTs the editor contents to `/run` as JSON.
 - A hidden `#success-modal` that renders `data.flag` when `data.challengeCompleted` is true.
 
@@ -71,7 +71,7 @@ backtrack(position i, current prefix):
             recurse(i+1, prefix + d)
 ```
 
-Because digits are tried in ascending order and recursion is pre-order, the emitted sequence is already lexicographically sorted — no separate sort step is needed.
+Because digits are tried in ascending order and recursion is pre-order, the emitted sequence is already lexicographically sorted :  no separate sort step is needed.
 
 Complexity: at most 10 × 9^(n-1) candidates; for n ≤ 10 this is trivially small (worst case ~3.4 billion only if all wildcards, but the revealed-digit constraint and adjacent rule keep real cases far smaller; `**` = 90).
 
@@ -128,9 +128,9 @@ Server response:
 
 - Constrained enumeration can be solved completely offline; the target only needs to validate the final answer.
 - DFS with ordered candidate iteration naturally produces sorted output, eliminating a post-sort pass.
-- Always verify against the challenge's published example before submitting — it catches off-by-one and ordering bugs immediately.
+- Always verify against the challenge's published example before submitting :  it catches off-by-one and ordering bugs immediately.
 
 ---
 
-*Author: ktito254 — HTB*  
+*Author: ktito254 :  HTB*  
 *Date: 2026-12-21*

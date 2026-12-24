@@ -1,4 +1,4 @@
-# Broken Shell — POC.md
+# Broken Shell :  POC.md
 ## Proof of Concept
 
 ### Flag
@@ -10,7 +10,7 @@ HTB{?y0u?4r3?4?tru3?b45h?3xp3rt}
 
 **File:** `/home/scop/Documents/htb-broken-shell/poc.sh`
 
-**Target:** `154.57.164.75:32324` (TCP) — requires HTB VPN connection (`~/Downloads/machines_us-3.ovpn`, TCP/443)
+**Target:** `154.57.164.75:32324` (TCP) :  requires HTB VPN connection (`~/Downloads/machines_us-3.ovpn`, TCP/443)
 
 **Approach:** Build `/bin/sh` from `${0:OFFSET:LENGTH}` substring expansions of the restricted script path `$0` = `/home/restricted_user/broken_shell.sh`, spawning an unrestricted shell, then `cat` the flag.
 
@@ -62,7 +62,7 @@ The HTB target is reachable only while connected to the HTB VPN. On the day of c
 ```bash
 sudo openvpn --config ~/Downloads/machines_us-3.ovpn
 ```
-Then re-run `./poc.sh`. The exploit itself does not depend on the specific IP/port — only the target address does.
+Then re-run `./poc.sh`. The exploit itself does not depend on the specific IP/port :  only the target address does.
 
 ### Required Dependencies
 - `nc` (netcat-openbsd or traditional netcat)

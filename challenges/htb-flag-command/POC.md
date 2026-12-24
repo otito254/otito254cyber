@@ -1,4 +1,4 @@
-# HTB Flag Command — Proof of Concept
+# HTB Flag Command :  Proof of Concept
 
 ## Working Exploit
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB Flag Command — Automated Solver
+HTB Flag Command :  Automated Solver
 Discovers the secret command via /api/options and submits it via /api/monitor.
 """
 
@@ -205,7 +205,7 @@ pip install requests
 | Issue | Solution |
 |-------|----------|
 | Connection refused | Start instance from HTB web UI first |
-| "What are you trying to break??" | Command not in any option list — check /api/options |
+| "What are you trying to break??" | Command not in any option list :  check /api/options |
 | Missing secret key | API may have been updated; re-fetch options |
 | JSON parse error | Check Content-Type header is application/json |
 | Timeout | Increase socket timeout or use requests library |

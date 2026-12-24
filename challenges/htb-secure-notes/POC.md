@@ -1,4 +1,4 @@
-# Secure Notes — Proof of Concept
+# Secure Notes :  Proof of Concept
 
 ## Target
 `http://154.57.164.73:41126`

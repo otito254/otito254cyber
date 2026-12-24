@@ -1,5 +1,5 @@
-# The Last Dance — HTB Crypto (Very Easy)
-## POC.md — Working Exploit / Solver
+# The Last Dance :  HTB Crypto (Very Easy)
+## POC.md :  Working Exploit / Solver
 
 ### How to run
 ```bash
@@ -50,7 +50,7 @@ FLAG: HTB{und3r57AnD1n9_57R3aM_C1PH3R5_15_51mPl3_a5_7Ha7}
 ```
 
 ### Why it works
-ChaCha20 = XOR with a keystream derived from (key, nonce, counter). Same key + same nonce ⇒ identical keystream for both encryptions. With the full known plaintext (`source.py`), `C_msg XOR P_msg` yields the keystream, which XOR'd with `C_flag` recovers the flag. No key recovery, no brute force — pure known-plaintext stream-cipher attack.
+ChaCha20 = XOR with a keystream derived from (key, nonce, counter). Same key + same nonce ⇒ identical keystream for both encryptions. With the full known plaintext (`source.py`), `C_msg XOR P_msg` yields the keystream, which XOR'd with `C_flag` recovers the flag. No key recovery, no brute force :  pure known-plaintext stream-cipher attack.
 
 ### Flag
 `HTB{und3r57AnD1n9_57R3aM_C1PH3R5_15_51mPl3_a5_7Ha7}`

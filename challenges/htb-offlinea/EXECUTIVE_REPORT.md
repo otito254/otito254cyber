@@ -1,4 +1,4 @@
-# Offlinea — EXECUTIVE_REPORT.md
+# Offlinea :  EXECUTIVE_REPORT.md
 
 ## Executive Summary
 **Challenge:** Offlinea (Easy, 4.4) | **Flag:** `HTB{7a60eb20048aae30ea03ad147671402d}`
@@ -6,7 +6,7 @@
 An unauthenticated external attacker can read the administrator's secret store, including the flag, by chaining an SSRF smuggling flaw, a server-side template injection (SSTI), and insecure JWT handling. No credentials or special privileges are required.
 
 ## Business Impact
-- **Confidentiality breach:** The `secrets` table — seeded at startup with the flag (`oldest_user_of_bartender`) — is fully exfiltrated.
+- **Confidentiality breach:** The `secrets` table :  seeded at startup with the flag (`oldest_user_of_bartender`) :  is fully exfiltrated.
 - **Privilege escalation path:** External → internal network → administrator data access without authenticating as `bartender` or knowing the Flask signing key.
 - **Access control bypass:** The `/bartender` admin endpoint is reached by forging a valid admin JWT after leaking the signing key.
 

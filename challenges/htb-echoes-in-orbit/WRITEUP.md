@@ -1,4 +1,4 @@
-# Echoes in Orbit — WRITEUP
+# Echoes in Orbit :  WRITEUP
 **Challenge:** Echoes in Orbit (HTB Satellite Exploitation Track)  
 **Target:** `154.57.164.73:37546` | **Difficulty:** Easy | **Status:** SOLVED  
 **Flag:** `HTB{2fda463da7b49ea41e7a1bd736747150}`
@@ -33,7 +33,7 @@ The server discloses all required identifiers: `SCID=12`, `VCID=4`, `APID=83`.
 
 Sending raw text (`BEGIN`, `GETFLAG`, `\x00:BEGIN`) or malformed binary frames all produced the same `Awaiting telecommand frame...` reprompt, indicating a binary frame parser that rejects invalid input silently.
 
-Sending oversized padding revealed the modem validates complete frames: at 275 bytes it responded `MODEM: No valid TC frame found, CRC check failed.` — proving it reads a full frame and validates CRC before the application layer sees anything.
+Sending oversized padding revealed the modem validates complete frames: at 275 bytes it responded `MODEM: No valid TC frame found, CRC check failed.` :  proving it reads a full frame and validates CRC before the application layer sees anything.
 
 ---
 
@@ -164,7 +164,7 @@ Telemetry received after GETFLAG (hex excerpt):
 ## 8. Lessons Learned
 
 - Treat protocol challenges as layered state machines: transport (VCFC/CRC), packet (APID/seq), application (payload counter) must each be correct independently.
-- Error messages from the server are an oracle — use them to isolate which layer is wrong.
+- Error messages from the server are an oracle :  use them to isolate which layer is wrong.
 - The advertised banner values (SCID/VCID/APID) are ground truth; do not trust starter-file demo values.
 - Payload counters are textual (`0xNN:`), not raw binary bytes.
-- The server is single-threaded and rate-limits rapid reconnects — space attempts apart.
+- The server is single-threaded and rate-limits rapid reconnects :  space attempts apart.

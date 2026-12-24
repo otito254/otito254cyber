@@ -1,4 +1,4 @@
-# HTB Ether Tag — Runbook
+# HTB Ether Tag :  Runbook
 
 ## Challenge Overview
 - **Platform**: HackTheBox

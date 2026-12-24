@@ -1,4 +1,4 @@
-# Antenna Pointing — Executive Report
+# Antenna Pointing :  Executive Report
 
 **Challenge:** Antenna Pointing (Satellite)
 **Platform:** Hack The Box
@@ -61,9 +61,9 @@ The solver completed on its first connection attempt; both rounds were accepted 
 While framed as a satellite tracking exercise, the challenge exercises real-world defensive competencies:
 
 - **Orbital situational awareness:** Predicting satellite passes is foundational to ground-station operations, collision avoidance, and communication scheduling.
-- **Precision timing:** Off-by-one-second errors cause tracker mislock — directly analogous to time-synchronization requirements in SCADA, ICS, and telemetry systems.
+- **Precision timing:** Off-by-one-second errors cause tracker mislock :  directly analogous to time-synchronization requirements in SCADA, ICS, and telemetry systems.
 - **Data parsing under constraint:** Extracting structured TLE and coordinate data from unstructured service output mirrors log/telemetry parsing in SOC and incident-response workflows.
-- **Automation vs. manual operation:** The scenario highlights the risk of relying on manual tracking when automated systems fail — an availability and resilience concern for space-ground infrastructure.
+- **Automation vs. manual operation:** The scenario highlights the risk of relying on manual tracking when automated systems fail :  an availability and resilience concern for space-ground infrastructure.
 
 ---
 
@@ -81,6 +81,6 @@ While framed as a satellite tracking exercise, the challenge exercises real-worl
 The Antenna Pointing challenge was solved by combining TLE parsing, Skyfield-based orbital prediction, and precise whole-second sampling anchored to the first instant strictly above the 30° visibility threshold. The flag `HTB{k33p_p01nt1ng_th47_ant3nn4!}` was retrieved from the TCP service after clearing all rounds.
 
 **Supporting documentation:**
-- RUNBOOK.md — operational procedure
-- WRITEUP.md — technical deep-dive
-- POC.md — working solver code
+- RUNBOOK.md :  operational procedure
+- WRITEUP.md :  technical deep-dive
+- POC.md :  working solver code

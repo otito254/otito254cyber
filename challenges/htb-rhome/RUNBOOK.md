@@ -1,4 +1,4 @@
-# RUNBOOK — Rhome (HTB Crypto, Easy)
+# RUNBOOK :  Rhome (HTB Crypto, Easy)
 
 ## Challenge metadata
 - **Challenge:** Rhome
@@ -22,7 +22,7 @@ Recover the AES-ECB plaintext flag encrypted by the remote service. The service 
    ```bash
    unzip -P hackthebox a12c7355-a656-4954-9af0-97790d4abb55.zip -d crypto_rhome
    ```
-2. Inspect `crypto_rhome/server.py` — it implements a DH exchange and AES-ECB encryption of the flag.
+2. Inspect `crypto_rhome/server.py` :  it implements a DH exchange and AES-ECB encryption of the flag.
 3. Run the solver against the current instance host/port:
    ```bash
    python3 solve.py            # edit HOST/PORT at the top if needed
@@ -47,5 +47,5 @@ Key point: options 1 and 3 must be done on the **same** DH instance (don't pick 
 - **BSGS slowness:** ~5s typical; it builds a dict of ~2^21 entries. Memory is modest but not trivial.
 
 ## Files
-- `solve.py` — working solver (connect → params → factor `p-1` → BSGS → decrypt)
-- `POC.md` — self-contained exploit description/solver
+- `solve.py` :  working solver (connect → params → factor `p-1` → BSGS → decrypt)
+- `POC.md` :  self-contained exploit description/solver

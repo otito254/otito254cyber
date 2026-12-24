@@ -1,4 +1,4 @@
-# Antenna Pointing — Proof of Concept
+# Antenna Pointing :  Proof of Concept
 
 **Challenge:** Antenna Pointing (Satellite)
 **Target:** `154.57.164.73:42234` (TCP)
@@ -193,6 +193,6 @@ Each pair is `altitude:azimuth` with 4 decimal places, azimuth normalized to `[0
 
 ## 8. Companion documentation
 
-- RUNBOOK.md — operational procedure
-- EXECUTIVE_REPORT.md — management summary
-- WRITEUP.md — technical deep-dive
+- RUNBOOK.md :  operational procedure
+- EXECUTIVE_REPORT.md :  management summary
+- WRITEUP.md :  technical deep-dive

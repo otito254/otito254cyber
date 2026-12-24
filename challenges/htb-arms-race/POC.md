@@ -1,4 +1,4 @@
-# ARMs Race — POC (Working Exploit / Solver)
+# ARMs Race :  POC (Working Exploit / Solver)
 
 **Challenge:** ARMs Race  
 **Platform:** Hack The Box (ktito254)  
@@ -18,7 +18,7 @@
 6. Trims the buffer through the prompt and repeats for levels 1–50
 7. Prints the flag from level 50
 
-No manual computation — all 50 levels are solved by emulation.
+No manual computation :  all 50 levels are solved by emulation.
 
 ---
 
@@ -161,9 +161,9 @@ if __name__ == "__main__":
 
 ## 6. Files
 
-- `solve.py` — this POC solver
-- `test_level1.py` — offline Capstone disassembly + Unicorn smoke test for level 1
-- `probe.py` — raw socket capture helper
-- `level1_raw.bin` — saved capture of level 1
-- `solve_out.txt` — complete solver run log
-- `RUNBOOK.md` / `WRITEUP.md` / `EXECUTIVE_REPORT.md` — companion documentation
+- `solve.py` :  this POC solver
+- `test_level1.py` :  offline Capstone disassembly + Unicorn smoke test for level 1
+- `probe.py` :  raw socket capture helper
+- `level1_raw.bin` :  saved capture of level 1
+- `solve_out.txt` :  complete solver run log
+- `RUNBOOK.md` / `WRITEUP.md` / `EXECUTIVE_REPORT.md` :  companion documentation

@@ -1,12 +1,12 @@
-# ShellForSell — WRITEUP.md
-# HTB Easy Sherlock / WordPress wp2shell Compromise — Technical Deep-Dive
+# ShellForSell :  WRITEUP.md
+# HTB Easy Sherlock / WordPress wp2shell Compromise :  Technical Deep-Dive
 
 **Challenge:** ShellForSell (HTB Sherlock)
 **URL:** https://app.hackthebox.com/sherlocks/ShellForSell
 **Difficulty:** Easy (4.7 / 26 ratings)
 **XP:** 591
-**Target:** `admsrv01.htb` (UTC) — Apache2 + nginx + PHP 8.1 + MySQL 8.0 + WordPress
-**Status:** SOLVED — all 14 tasks answered
+**Target:** `admsrv01.htb` (UTC) :  Apache2 + nginx + PHP 8.1 + MySQL 8.0 + WordPress
+**Status:** SOLVED :  all 14 tasks answered
 
 ---
 
@@ -35,7 +35,7 @@ bodyfile/bodyfile.txt                        # TSK bodyfile (MAC times)
 
 ---
 
-## 2. Task 1 — Enumeration Start
+## 2. Task 1 :  Enumeration Start
 
 **Answer:** `2026-07-31 09:09:22`
 
@@ -47,7 +47,7 @@ Corroborated by `debug.log` PHP Notice (XML extension unavailable) at `09:09:23`
 
 ---
 
-## 3. Task 2 — Credential-Stuffing Count
+## 3. Task 2 :  Credential-Stuffing Count
 
 **Answer:** `45`
 
@@ -60,7 +60,7 @@ Total storm = 45. (47 total wp-login POSTs from this IP; the remaining 2 at `09:
 
 ---
 
-## 4. Task 3 — Chained CVEs
+## 4. Task 3 :  Chained CVEs
 
 **Answer:** `CVE-2026-60137, CVE-2026-63030` (ascending)
 
@@ -72,14 +72,14 @@ WP_REST_Server->serve_batch_request_v1
 WHERE 1=1 AND wp_posts.post_author NOT IN (1) AND 1=0 UNION ALL SELECT ...
 ```
 
-- **CVE-2026-63030** — WordPress REST API `/batch/v1` route confusion; lets an unauthenticated request reach the posts `get_items` handler.
-- **CVE-2026-60137** — `WP_Query` `author__not_in` SQL injection (unsanitized scalar string interpolated into raw SQL).
+- **CVE-2026-63030** :  WordPress REST API `/batch/v1` route confusion; lets an unauthenticated request reach the posts `get_items` handler.
+- **CVE-2026-60137** :  `WP_Query` `author__not_in` SQL injection (unsanitized scalar string interpolated into raw SQL).
 
 Confirmed against public `wp2shell` advisories (NC4-ALR-2026-000006, Bitdefender, Rapid7, Greenbone): CVE-2026-63030 (batch route confusion, CVSS 9.8) + CVE-2026-60137 (author__not_in SQLi, CVSS 5.9) → pre-auth RCE. Neither alone suffices.
 
 ---
 
-## 5. Task 4 — Vulnerability Exploited
+## 5. Task 4 :  Vulnerability Exploited
 
 **Answer:** `2026-07-31 09:15:14`
 
@@ -87,7 +87,7 @@ First `/?rest_route=/batch/v1` request from `192.168.72.131` (20 batch requests 
 
 ---
 
-## 6. Task 5 — Spoofed Timestamp
+## 6. Task 5 :  Spoofed Timestamp
 
 **Answer:** `2020-01-01 00:00:00`
 
@@ -99,7 +99,7 @@ Decoding: `2020-01-01 00:00:00`. The exploit backdates the created post/changese
 
 ---
 
-## 7. Task 6 — First OS-Level RCE
+## 7. Task 6 :  First OS-Level RCE
 
 **Answer:** `2026-07-31 09:16:08`
 
@@ -111,7 +111,7 @@ HTTP 200 confirms OS command execution. The shell is immediately cleaned up (`rm
 
 ---
 
-## 8. Task 7 — Primary Web Shell Path
+## 8. Task 7 :  Primary Web Shell Path
 
 **Answer:** `/var/www/html/wordpress/wp-content/plugins/wp2shell_767ea7d9/wp2shell_767ea7d9.php`
 
@@ -128,7 +128,7 @@ The earlier test shell `wp2shell_3bc0ab20` was removed after `c=id`; `wp2shell_7
 
 ---
 
-## 9. Task 8 — Privileged Login (Password Reuse)
+## 9. Task 8 :  Privileged Login (Password Reuse)
 
 **Answer:** `2026-07-31 09:23:10`
 
@@ -142,7 +142,7 @@ The first interactive root SSH login at `09:23:10` used credentials reused from 
 
 ---
 
-## 10. Task 9 — Persistence File
+## 10. Task 9 :  Persistence File
 
 **Answer:** `/root/.ssh/authorized_keys`
 
@@ -154,7 +154,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC9l0VX90ZcnJC7iUI8NlS78uCX/u8sEtPRS7+ND8aD
 
 ---
 
-## 11. Task 10 — DB Credential-Access File
+## 11. Task 10 :  DB Credential-Access File
 
 **Answer:** `/var/www/html/wordpress/wp-config.php`
 
@@ -166,7 +166,7 @@ This file contains the WordPress database credentials used for the subsequent du
 
 ---
 
-## 12. Task 11 — Full DB Dump Command
+## 12. Task 11 :  Full DB Dump Command
 
 **Answer:** `mysqldump -u root -p --all-databases > config.sql`
 
@@ -179,7 +179,7 @@ ls -la config.sql
 
 ---
 
-## 13. Task 12 — Database Dumped
+## 13. Task 12 :  Database Dumped
 
 **Answer:** `2026-07-31 09:27:23` (created) / `09:28:40` (completed)
 
@@ -194,7 +194,7 @@ The dump file was deleted before collection (only bodyfile metadata remains); cr
 
 ---
 
-## 14. Task 13 — WordPress Admin Username
+## 14. Task 13 :  WordPress Admin Username
 
 **Answer:** `wp2_758d54eed8a9`
 
@@ -204,7 +204,7 @@ A secondary/test user `wp2_9340b7bbc696` was created at `09:16:04` for the first
 
 ---
 
-## 15. Task 14 — Attacker Machine
+## 15. Task 14 :  Attacker Machine
 
 **Answer:** `root, kali`
 

@@ -1,8 +1,8 @@
-# Assistant — WRITEUP.md
-# HTB Sherlock — Assistant — Technical Deep-Dive
+# Assistant :  WRITEUP.md
+# HTB Sherlock :  Assistant :  Technical Deep-Dive
 
 ## Challenge overview
-HTB Sherlock "Assistant" — Very Easy DFIR (catgrep-style investigation). Rating 4.4★ (71 votes), 1422 points, dated 19 Nov 2026.
+HTB Sherlock "Assistant" :  Very Easy DFIR (catgrep-style investigation). Rating 4.4★ (71 votes), 1422 points, dated 19 Nov 2026.
 
 ## Status
 The official HTB writeup is locked (encrypted per Hack The Box platform guidelines; password available to recruiters on request; locked until Sherlock retirement). No local solution artifacts, flag, or task answers exist on disk.

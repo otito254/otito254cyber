@@ -1,4 +1,4 @@
-# Executive Report — APKey
+# Executive Report :  APKey
 
 ## Summary
 APKey is an Android application that gates a secret key behind a username/password check. The secret is embedded in the app and decrypted at runtime with a hard-coded AES key derived from obfuscated string fragments. No network or backend is involved.

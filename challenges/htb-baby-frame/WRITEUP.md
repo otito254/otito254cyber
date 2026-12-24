@@ -1,4 +1,4 @@
-# HTB Baby Frame — Writeup
+# HTB Baby Frame :  Writeup
 
 ## Challenge Information
 - **Name**: Baby Frame
@@ -20,8 +20,8 @@ Relevant protocol specifications:
 
 ### Protocol Stack
 The challenge requires implementing two CCSDS protocols:
-1. **Space Packet Protocol (133.0-B-2)** — Application layer packet format
-2. **TC Space Data Link Protocol (232.0-B-4)** — Link layer transfer frame format
+1. **Space Packet Protocol (133.0-B-2)** :  Application layer packet format
+2. **TC Space Data Link Protocol (232.0-B-4)** :  Link layer transfer frame format
 
 The solution involves:
 1. Building a CCSDS Space Packet with payload "HEALTHCHECK"
@@ -185,9 +185,9 @@ The challenge validator only checks frame structure and field values. The Frame 
 | Wrong APID encoding | APID in bits 10-0 of first space packet word |
 
 ## Next Challenges
-- **No Errors** — Full CCSDS frame with CRC-16-CCITT validation
-- **Antenna Pointing** — Real-time satellite tracking
-- **Groundstation Breach** — Mission control dashboard exploitation
+- **No Errors** :  Full CCSDS frame with CRC-16-CCITT validation
+- **Antenna Pointing** :  Real-time satellite tracking
+- **Groundstation Breach** :  Mission control dashboard exploitation
 
 ## Flag
 `HTB{9be1ff04ec865b0508210d014a2f8260}`

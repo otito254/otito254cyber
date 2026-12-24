@@ -1,5 +1,5 @@
-# Quantum-Safe — WRITEUP.md
-# HTB Crypto Challenge (Easy) — Technical Deep-Dive
+# Quantum-Safe :  WRITEUP.md
+# HTB Crypto Challenge (Easy) :  Technical Deep-Dive
 
 ## Source analysis (`source.sage`)
 ```

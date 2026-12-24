@@ -1,4 +1,4 @@
-# POC — HTB Fishy HTTP
+# POC :  HTB Fishy HTTP
 
 **Challenge:** Fishy HTTP (Easy, 4.5, 260 XP)  
 **Flag:** `HTB{Th4ts_d07n37_h77P_s73417hy_revSHELL}`  

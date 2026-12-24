@@ -1,4 +1,4 @@
-# Secure Server — Technical Writeup
+# Secure Server :  Technical Writeup
 
 **Challenge:** Secure Server (HTB, Easy, 260 XP)  
 **Author:** ir0nstone  
@@ -23,13 +23,13 @@ Bobby made a secure server, but someone got in. The challenge provides the full 
 | PHP | php-fpm 8.2, socket `/run/php-fpm.sock`, user `www-data` |
 | File share | Samba guest share on port 43822, path `/www/app`, `writable=yes`, `guest ok=yes` |
 | Web root | `/www/app` (world-writable: `chmod -R 777 /www`) |
-| Project files | `/www/projects/{ares,orion,ceres}` — plain text served by `our-projects.php` |
+| Project files | `/www/projects/{ares,orion,ceres}` :  plain text served by `our-projects.php` |
 
 ---
 
 ## 3. Vulnerability details
 
-### 3.1 Local File Inclusion — CWE-22 / CWE-98
+### 3.1 Local File Inclusion :  CWE-22 / CWE-98
 
 File: `challenge/app/our-projects.php`, lines 7–9 and 57:
 
@@ -46,7 +46,7 @@ if (isset($_GET["project"])) {
 - `include("../projects/" . "../../../../etc/passwd")` resolves to `/etc/passwd` because the web root is `/www/app` and `../projects/` is relative to it.
 - PHP `include()` executes any `.php` content it reads, turning file read into code execution.
 
-### 3.2 Log poisoning — CWE-117 / CWE-78
+### 3.2 Log poisoning :  CWE-117 / CWE-78
 
 File: `config/nginx.conf`, lines 11–12:
 
@@ -66,7 +66,7 @@ access_log /var/log/nginx/access.log docker;
 2. `GET /our-projects.php?project=../../../../var/log/nginx/access.log&c=id` → LFI includes the log → PHP executes `system("id")`.
 3. Result: RCE as `www-data`.
 
-### 3.3 Secondary vector — writable SMB share
+### 3.3 Secondary vector :  writable SMB share
 
 The Dockerfile configures Samba:
 
@@ -205,7 +205,7 @@ Behavioral confirmation before/after fix:
 ## 7. Lessons learned
 
 - **Never pass unsanitized user input to file-inclusion functions.** Even `strtolower()` is not a security control.
-- **Log files are not trusted data.** Anything an attacker can inject into a request header, cookie, or body can end up in a log — and if that log is ever included or executed, it becomes an RCE vector.
+- **Log files are not trusted data.** Anything an attacker can inject into a request header, cookie, or body can end up in a log :  and if that log is ever included or executed, it becomes an RCE vector.
 - **Defense in depth:** input validation + path containment + safe read API + output encoding + least-privilege file permissions together close the attack chain even if one layer is imperfect.
 
 ---

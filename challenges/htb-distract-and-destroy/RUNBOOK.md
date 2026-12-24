@@ -1,9 +1,9 @@
-# Distract and Destroy — Runbook
+# Distract and Destroy :  Runbook
 
 HTB blockchain challenge | Very Easy | 130 XP | Flag: `HTB{tx.0r1gin_c4n_74k3_d0wn_4_m0n5732}`
 
 ## TL;DR
-The `Creature` contract only takes damage when `attack()` is called while `_isOffBalance()` is true — i.e. `tx.origin != msg.sender`. Damage also only applies when `msg.sender != aggro`. `aggro` is locked to the first caller.
+The `Creature` contract only takes damage when `attack()` is called while `_isOffBalance()` is true :  i.e. `tx.origin != msg.sender`. Damage also only applies when `msg.sender != aggro`. `aggro` is locked to the first caller.
 
 Solution: set `aggro` to the user EOA with one direct `attack()` call, then deploy an attacker contract whose `go()` calls `target.attack(1000)`. The contract is `msg.sender` while `tx.origin` stays the EOA, so `_isOffBalance()` returns true and `msg.sender != aggro`, draining `lifePoints` to 0. Then call `loot()` to drain the contract balance and mark `isSolved()`.
 
@@ -125,7 +125,7 @@ curl -s http://154.57.164.68:39947/flag
 ```
 
 ### 6. Notes / pitfalls
-- `POST /restart` returns 405; use `GET /restart`. Addresses change after every restart — re-fetch `/connection_info`.
+- `POST /restart` returns 405; use `GET /restart`. Addresses change after every restart :  re-fetch `/connection_info`.
 - If you call `attack()` directly from the EOA a second time, `msg.sender == aggro` → no damage. Always hit through the attacker contract after step A.
 - One `attack(1000)` is enough because `lifePoints` starts at 1000.
 - `/flag` returns 401 until `isSolved()` is true (target balance == 0).

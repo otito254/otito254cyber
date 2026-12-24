@@ -1,11 +1,11 @@
-# CubeMadness2 — RUNBOOK.md
+# CubeMadness2 :  RUNBOOK.md
 
 ## Operational Guide
 
 ### Challenge Overview
 - **Challenge:** CubeMadness2 (Easy, 4.6★, 63 votes, 260 XP)
-- **Category:** Reversing — Unity/IL2CPP game client
-- **Flag (candidate A):** `HTB{O8FUSC473D_4ND_UNKN0WN}` — most likely;
+- **Category:** Reversing :  Unity/IL2CPP game client
+- **Flag (candidate A):** `HTB{O8FUSC473D_4ND_UNKN0WN}` :  most likely;
   the all-`O` and all-`0` readings were both rejected by HTB.
 - **Alternative (candidate B):** `HTB{08FUSC473D_4ND_UNKNOWN}`.
 - **Zip:** `a12c7365-32e0-425e-8586-41d85153daa6.zip` (password `hackthebox`)
@@ -33,7 +33,7 @@ The game is a 2D cube-collector: the `CubeCounter` UI reads `Cubes: <n> / 20`, a
 
 ### Pipeline
 1. **Unpack** the zip with the challenge password.
-2. **Confirm the IL2CPP images** — `GameAssembly.dll` + `global-metadata.dat`.
+2. **Confirm the IL2CPP images** :  `GameAssembly.dll` + `global-metadata.dat`.
 3. **Dump metadata/methods** with Il2CppDumper (signatures and RVAs). Note: the
    dumper must be given `GameAssembly.dll` as the il2cpp binary; auto mode with
    the `.exe` reports `CodeRegistration: 0` and fails.
@@ -89,7 +89,7 @@ python3 /home/scop/Documents/htb-cubemadness2/solve.py \
 - Il2CppDumper waits for a keypress after dumping; redirect stdin
   (`< /dev/null`) when running non-interactively.
 - Cpp2IL defaults to `./cpp2il_out`; pass `--output-root` to keep things tidy.
-- The `FlagCheck` MonoBehaviour in `level0` is only **32 bytes** — its base
+- The `FlagCheck` MonoBehaviour in `level0` is only **32 bytes** :  its base
   class fields are not serialized, so the flag image is **not** in the scene.
   It lives in the obfuscated static blob that the game reads at runtime.
 - Tesseract can emit a space before the closing `}`; the flag itself has no
@@ -104,5 +104,5 @@ python3 /home/scop/Documents/htb-cubemadness2/solve.py \
   mix can be submitted.
 
 ### Evidence
-- `solve.py` — reproducible end-to-end solver
-- `flag.png` — extracted 1280×720 flag image (14639 bytes)
+- `solve.py` :  reproducible end-to-end solver
+- `flag.png` :  extracted 1280×720 flag image (14639 bytes)

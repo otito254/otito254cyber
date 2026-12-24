@@ -1,17 +1,17 @@
-# Social Media Investigation Hub — Executive Report
+# Social Media Investigation Hub :  Executive Report
 
 **Challenge:** Social Media Investigation Hub  
 **Platform:** Hack The Box (Challenges)  
 **Difficulty:** Very Easy  
 **Target:** `154.57.164.67:36461`  
 **Flag:** `HTB{alexmorgan_operationsocialstorm2024_february2024}`  
-**Status:** Completed — Flag captured
+**Status:** Completed :  Flag captured
 
 ---
 
 ## 1. Executive Summary
 
-A coordinated inauthentic behavior campaign targeting the "XyloPhone Pro" product was investigated across three social media platforms. The investigation identified a single individual — **Alex Morgan**, a former marketing specialist at **RivalTech Inc.** — operating the `TechReviewer2024` account alongside a network of sock-puppet reviewer accounts. The campaign used scripted negative talking points under the operation codename **operation_social_storm_2024**, with the majority of participant accounts created in **February 2024**, indicating a coordinated, time-boxed effort.
+A coordinated inauthentic behavior campaign targeting the "XyloPhone Pro" product was investigated across three social media platforms. The investigation identified a single individual :  **Alex Morgan**, a former marketing specialist at **RivalTech Inc.** :  operating the `TechReviewer2024` account alongside a network of sock-puppet reviewer accounts. The campaign used scripted negative talking points under the operation codename **operation_social_storm_2024**, with the majority of participant accounts created in **February 2024**, indicating a coordinated, time-boxed effort.
 
 ## 2. Key Findings
 
@@ -24,7 +24,7 @@ A coordinated inauthentic behavior campaign targeting the "XyloPhone Pro" produc
 | **Coordination evidence** | ForumHub post outlining scripted negative talking points (battery life, overheating, camera quality, pricing) |
 | **Account creation window** | February 2024 (ChirpNet following list) |
 | **Influence position** | Moderator of r/TechReviews on ForumHub (1,247 post karma) |
-| **Professional connections** | 89 connections on ConnectPro — low for a claimed professional reviewer |
+| **Professional connections** | 89 connections on ConnectPro :  low for a claimed professional reviewer |
 
 ## 3. Business Impact
 

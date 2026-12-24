@@ -1,4 +1,4 @@
-# Secure Notes — HTB Challenge Runbook
+# Secure Notes :  HTB Challenge Runbook
 
 **Challenge:** Secure Notes (Web, Easy)  
 **Target:** `154.57.164.73:41126`  
@@ -12,7 +12,7 @@ Prototype pollution via an unfiltered MongoDB update operator in `POST /update`.
 ```js
 await Note.findByIdAndUpdate(noteId, req.body);
 ```
-Because `req.body` is not validated, an attacker can inject MongoDB update operators — specifically `$rename` — to rename a document field into `__proto__._peername.*`. When Mongoose materialises the document, `doc.__proto__` resolves to `Object.prototype`, polluting it globally:
+Because `req.body` is not validated, an attacker can inject MongoDB update operators :  specifically `$rename` :  to rename a document field into `__proto__._peername.*`. When Mongoose materialises the document, `doc.__proto__` resolves to `Object.prototype`, polluting it globally:
 ```
 Object.prototype._peername = { address: "127.0.0.1", family: "IPv4" }
 ```
@@ -20,7 +20,7 @@ Object.prototype._peername = { address: "127.0.0.1", family: "IPv4" }
 ## Why it reaches the flag
 `GET /flag` only returns the flag when `req.connection.remoteAddress` is localhost:
 ```js
-if (remoteAddress === '127.0.0.1' || remoteAddress === '::1' || remoteAddress === '::ffff:127.0.0.1') { ... flag ... }
+if (remoteAddress === '127.0.0.1' || remoteAddress === ':1' || remoteAddress === ':ffff:127.0.0.1') { ... flag ... }
 ```
 Node's `Socket.remoteAddress` getter is lazy: it only calls the real `getpeername()` when `this._peername` is falsy. With `Object.prototype._peername` polluted to a truthy `{address:"127.0.0.1"}`, the getter skips the real lookup and reports `127.0.0.1`, bypassing the localhost check.
 
@@ -46,6 +46,6 @@ Node's `Socket.remoteAddress` getter is lazy: it only calls the real `getpeernam
    ```
 
 ## Notes
-- `/flag` responds with plain text (`res.send`), not JSON — read the raw body.
+- `/flag` responds with plain text (`res.send`), not JSON :  read the raw body.
 - The pollution is process-wide; once performed, any subsequent `/flag` request succeeds.
 - Confirmed against the live target on 2026-12-21.

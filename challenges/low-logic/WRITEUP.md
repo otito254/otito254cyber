@@ -1,4 +1,4 @@
-# Low Logic — Technical Writeup
+# Low Logic :  Technical Writeup
 
 **Challenge:** Low Logic  
 **Platform:** Hack The Box (Challenges)  
@@ -11,8 +11,8 @@
 ## 1. Challenge Overview
 
 The challenge provides a ZIP file (password: `hackthebox`) containing:
-- `chip.jpg` — diagram/photo of a simple logic chip
-- `input.csv` — 192 rows of 4-bit test inputs (in0,in1,in2,in3)
+- `chip.jpg` :  diagram/photo of a simple logic chip
+- `input.csv` :  192 rows of 4-bit test inputs (in0,in1,in2,in3)
 
 The task is to understand how the chip works and produce its output, which is the flag.
 
@@ -90,12 +90,12 @@ print(bytes(flag_bytes))
 # b'HTB{4_G00d_Cm05_3x4mpl3}'
 ```
 
-The flag is `HTB{4_G00d_Cm05_3x4mpl3}` — leet-speak for "A Good CMOS example".
+The flag is `HTB{4_G00d_Cm05_3x4mpl3}` :  leet-speak for "A Good CMOS example".
 
 ## 5. Tools Used
 
-- `unzip` — extract password-protected ZIP
-- Python 3 — CSV parsing, boolean simulation, bit packing
+- `unzip` :  extract password-protected ZIP
+- Python 3 :  CSV parsing, boolean simulation, bit packing
 
 ## 6. Key Takeaway
 

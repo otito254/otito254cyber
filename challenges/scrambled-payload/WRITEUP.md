@@ -1,4 +1,4 @@
-# Scrambled Payload — Technical Writeup
+# Scrambled Payload :  Technical Writeup
 
 **Challenge:** Scrambled Payload  
 **Platform:** Hack The Box (Challenges)  
@@ -10,7 +10,7 @@
 
 ## 1. Challenge Overview
 
-The challenge provides a password-protected ZIP (`hackthebox`) containing `payload.vbs` — a 60 KB obfuscated VBScript recovered from a malware campaign. The scenario states the payload "seems to do nothing, maybe it is targeting a specific device." The goal is to determine the target, which is the flag.
+The challenge provides a password-protected ZIP (`hackthebox`) containing `payload.vbs` :  a 60 KB obfuscated VBScript recovered from a malware campaign. The scenario states the payload "seems to do nothing, maybe it is targeting a specific device." The goal is to determine the target, which is the flag.
 
 ## 2. Obfuscation Analysis
 
@@ -67,7 +67,7 @@ After resolving all `Chr()` expressions, the script:
 4. All pass → `MsgBox("Correct!")`.
 
 The three patterns:
-- **P1:** `^.{36}$` — base64 string must be 36 characters.
+- **P1:** `^.{36}$` :  base64 string must be 36 characters.
 - **P2:** `^[{Sp][F7H][R1t][CHG][ze5][1na][D7N][jGJ][U}r][kBj][RSq][ZEN][3WQ][k9q][Kw9][XzV][WkR][FLi][m94][HW2][dQT][r{l][9}t][tpT][B8Y][A13][TI0][M7x][EZU][yFb][Quh][BRx][TsA][kQJ][3Xd][r39]$`
 - **P3:** `^[WoS][cFe][_yR][CzE][Xce][1HN][OYN][vTj][uDU][MYj][Rr7][GN4][tEQ][8kd][wnr][zpI][5Ra][F2x][9hP][xeW][9JQ][lRF][9ai][j7T][UVY][c3F][enI][fwx][vUH][xXF][Q1{][EVx][5TX][Fki][Zdw][of9]$`
 
@@ -91,7 +91,7 @@ base64.b64decode("SFRCe1NjUjRNQkwzRF9WQl9TY3IxUFQxTkd9").decode()
 # 'HTB{ScR4MBL3D_VB_Scr1PT1NG}'
 ```
 
-The target computer name is `HTB{ScR4MBL3D_VB_Scr1PT1NG}` — the flag.
+The target computer name is `HTB{ScR4MBL3D_VB_Scr1PT1NG}` :  the flag.
 
 ## 5. Verification
 
@@ -102,9 +102,9 @@ A Python reproduction of the deobfuscation confirmed:
 
 ## 6. Tools Used
 
-- `unzip` — extract password-protected ZIP (`hackthebox`)
-- Python 3 — base64 decode, `Chr()`/`Array()` scramble-chunk decoding, `RegExp` simulation, flag verification
+- `unzip` :  extract password-protected ZIP (`hackthebox`)
+- Python 3 :  base64 decode, `Chr()`/`Array()` scramble-chunk decoding, `RegExp` simulation, flag verification
 
 ## 7. Key Takeaway
 
-The payload is a fingerprinted malware sample that only activates on a device whose computer name equals the flag. Static deobfuscation — without executing the script — recovered the target and the flag.
+The payload is a fingerprinted malware sample that only activates on a device whose computer name equals the flag. Static deobfuscation :  without executing the script :  recovered the target and the flag.

@@ -1,4 +1,4 @@
-# HTB Flag Command — Runbook
+# HTB Flag Command :  Runbook
 
 ## Challenge Overview
 - **Platform**: HackTheBox
@@ -24,8 +24,8 @@ The target runs a terminal-based game served via Flask/Werkzeug on port 33172.
 
 ### 2. Discover the API Endpoints
 The frontend JavaScript reveals two key endpoints:
-- `GET /api/options` — Returns all possible commands per game step
-- `POST /api/monitor` — Processes commands and returns responses
+- `GET /api/options` :  Returns all possible commands per game step
+- `POST /api/monitor` :  Processes commands and returns responses
 
 ### 3. Retrieve Available Commands
 ```bash
@@ -76,7 +76,7 @@ The flag is in the `message` field of the API response.
 - Secret: Special command that bypasses the game entirely
 
 ### The Trick
-The `/api/options` endpoint reveals a `secret` category containing the winning command. This is the intended vulnerability/shortcut — the frontend client expects `availableOptions['secret'].includes(currentCommand)` in its JavaScript logic, but players typically don't explore the API directly.
+The `/api/options` endpoint reveals a `secret` category containing the winning command. This is the intended vulnerability/shortcut :  the frontend client expects `availableOptions['secret'].includes(currentCommand)` in its JavaScript logic, but players typically don't explore the API directly.
 
 ## Verification Checklist
 - [ ] GET /api/options returns JSON with allPossibleCommands

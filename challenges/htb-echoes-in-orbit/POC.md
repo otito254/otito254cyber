@@ -1,7 +1,7 @@
-# Echoes in Orbit — POC (Proof of Concept)
+# Echoes in Orbit :  POC (Proof of Concept)
 **Challenge:** Echoes in Orbit  
 **Target:** `154.57.164.73:37546` | **Flag:** `HTB{2fda463da7b49ea41e7a1bd736747150}`  
-**Status:** WORKING — verified against live target
+**Status:** WORKING :  verified against live target
 
 ---
 
@@ -35,14 +35,14 @@ RESULT: HTB{2fda463da7b49ea41e7a1bd736747150}
 
 ## 4. POC Walkthrough (what the script does)
 
-### Step 1 — Connect and read banner
+### Step 1 :  Connect and read banner
 
 ```
 CONNECT 154.57.164.73:37546
 RECV    "SPACECRAFT LINK ESTABLISHED\nSCID=12 VCID=4 APID=83\nAwaiting telecommand frame...\n"
 ```
 
-### Step 2 — Build and send TC frame #1 (BEGIN)
+### Step 2 :  Build and send TC frame #1 (BEGIN)
 
 - VCFC = 0
 - SpacePacket seq count = 0
@@ -54,7 +54,7 @@ Frame (hex):
 000c1016001053c0000009307830303a424547494ea471
 ```
 
-### Step 3 — Receive ACK telemetry
+### Step 3 :  Receive ACK telemetry
 
 Raw telemetry contains embedded printable text:
 ```
@@ -62,7 +62,7 @@ Raw telemetry contains embedded printable text:
 ```
 The ACK consumes counter `0x01`, so the next expected application counter is `0x02`.
 
-### Step 4 — Build and send TC frame #2 (GETFLAG)
+### Step 4 :  Build and send TC frame #2 (GETFLAG)
 
 - VCFC = 1
 - SpacePacket seq count = 1
@@ -74,7 +74,7 @@ Frame (hex):
 000c1018011053c001000b307830323a474554464c4147ac22
 ```
 
-### Step 5 — Receive flag telemetry
+### Step 5 :  Receive flag telemetry
 
 Raw telemetry contains:
 ```
@@ -101,7 +101,7 @@ HTB{2fda463da7b49ea41e7a1bd736747150}
 | `c0 00` | SP word1 | seq_flags=3, seq_count=0 |
 | `00 09` | SP word2 | data length = 10-1 = 9 |
 | `30 78 30 30 3a 42 45 47 49 4e` | payload | `0x00:BEGIN` |
-| `a4 71` | CRC-16/CCITT-FALSE | — |
+| `a4 71` | CRC-16/CCITT-FALSE | |
 
 **GETFLAG frame** `000c1018011053c001000b307830323a474554464c4147ac22`:
 
@@ -114,7 +114,7 @@ HTB{2fda463da7b49ea41e7a1bd736747150}
 | `c0 01` | SP word1 | seq_flags=3, seq_count=1 |
 | `00 0b` | SP word2 | data length = 12-1 = 11 |
 | `30 78 30 32 3a 47 45 54 46 4c 41 47` | payload | `0x02:GETFLAG` |
-| `ac 22` | CRC-16/CCITT-FALSE | — |
+| `ac 22` | CRC-16/CCITT-FALSE | |
 
 ---
 
@@ -131,5 +131,5 @@ The frame bytes match the independently published known-good frames for this cha
 
 ## 7. Files
 
-- `final.py` — reproducible solver script (this POC)
-- `probe*.py` — intermediate reverse-engineering probes (discarded)
+- `final.py` :  reproducible solver script (this POC)
+- `probe*.py` :  intermediate reverse-engineering probes (discarded)

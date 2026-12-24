@@ -1,4 +1,4 @@
-# Secure Notes — Executive Report
+# Secure Notes :  Executive Report
 
 ## Summary
 The Secure Notes web application contains a critical access-control bypass. An unauthenticated attacker can retrieve the application flag by abusing an unfiltered MongoDB update operation to perform JavaScript prototype pollution, which spoofs the client's network address and tricks the server into treating an external request as local.

@@ -1,6 +1,6 @@
-# EXECUTIVE REPORT — HTB "Powergrid"
+# EXECUTIVE REPORT :  HTB "Powergrid"
 
-**Classification:** Internal — Management Summary
+**Classification:** Internal :  Management Summary
 **Challenge:** Powergrid (Hack The Box, Web, Easy, 260 XP)
 **Target:** `http://154.57.164.66:43261/challenge`
 **Flag:** `HTB{l3g4cy_db_w1th_crlf_2_pr1v_3sc4l4t10n}`
@@ -30,9 +30,9 @@ roles.
 
 | Parameter | Value |
 |-----------|-------|
-| Target | `154.57.164.66:43261` — PowerGrid management app |
+| Target | `154.57.164.66:43261` :  PowerGrid management app |
 | Components | Express app under `/challenge`; in-browser source editor at `/` |
-| Data store | `users.txt` — `username|sha256(password)|role`, one record per line |
+| Data store | `users.txt` :  `username|sha256(password)|role`, one record per line |
 | Test account | None required; registration is self-service |
 | Outcome | Admin account created via injection; app patched; flag captured |
 | Effort | Reconnaissance, source review, exploit, patch, verification (single session) |
@@ -114,9 +114,9 @@ store as potentially modified, rotate credentials, and audit for unauthorized ad
 
 ### 5.1 Immediate (applied)
 
-1. **`routes/auth.js`** — validate the username against an allowlist
+1. **`routes/auth.js`** :  validate the username against an allowlist
    (`^[A-Za-z0-9._-]{1,64}$`) on both login and register; reject anything else with `400`.
-2. **`utils/db.js`** — defense in depth: reject usernames containing `\r`, `\n`, or `|`, or
+2. **`utils/db.js`** :  defense in depth: reject usernames containing `\r`, `\n`, or `|`, or
    longer than 64 characters, in `addUser()`.
 3. Restart the service and verify: `/api/verify` returns the flag; the injection payload
    returns `400 Invalid username`; normal registration returns `200`.
@@ -142,10 +142,10 @@ store as potentially modified, rotate credentials, and audit for unauthorized ad
 
 | Test | Before patch | After patch |
 |------|--------------|-------------|
-| `GET /api/verify` | `400` — "Application vulnerability is not patched." | `200` — `{"flag":"HTB{...}"}` |
-| Register injection payload | `200` — registration successful | `400` — "Invalid username" |
-| Login as injected admin | `200` — `"role":"admin"` | N/A (account creation blocked) |
-| `/challenge/dashboard` with admin cookie | `200` — admin panel | N/A |
+| `GET /api/verify` | `400` :  "Application vulnerability is not patched." | `200` :  `{"flag":"HTB{...}"}` |
+| Register injection payload | `200` :  registration successful | `400` :  "Invalid username" |
+| Login as injected admin | `200` :  `"role":"admin"` | N/A (account creation blocked) |
+| `/challenge/dashboard` with admin cookie | `200` :  admin panel | N/A |
 | Normal registration | `200` | `200` |
 
 Automated end-to-end (`python3 poc_powergrid.py`) against a reverted (unpatched) instance:

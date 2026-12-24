@@ -1,4 +1,4 @@
-# RUNBOOK — HTB Honor Among Thieves (Blockchain)
+# RUNBOOK :  HTB Honor Among Thieves (Blockchain)
 
 **Target:** http://154.57.164.68:35479  
 **Challenge type:** Blockchain (Solidity)  
@@ -43,7 +43,7 @@ RPC endpoint: `http://154.57.164.68:35479/rpc`
 
 Contract sources (from the downloaded challenge zip):
 
-**Setup.sol** — deploys `Rivals`; `isSolved(address)` checks `TARGET.solver() == _player`.
+**Setup.sol** :  deploys `Rivals`; `isSolved(address)` checks `TARGET.solver() == _player`.
 
 **Rivals.sol:**
 ```solidity
@@ -119,7 +119,7 @@ key = 0x9ad7b798764d5049fa5107c65b5a599179a61770b676dd0cbed7fb079cb3dd86
 
 Transaction sent: `0x114d7a2c6a7fd0fae66cd4bb2c9920bb8cbbf8d7d09bc955b66b0efc6e0579f6`  
 Receipt status: `1` (success)  
-`solver` storage slot now holds `0xe9f11C7356B4Fd3740b8B3DDed603f2A37088cd9` — our wallet.
+`solver` storage slot now holds `0xe9f11C7356B4Fd3740b8B3DDed603f2A37088cd9` :  our wallet.
 
 ---
 

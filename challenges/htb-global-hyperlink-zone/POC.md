@@ -1,4 +1,4 @@
-# HTB Global Hyperlink Zone — Proof of Concept
+# HTB Global Hyperlink Zone :  Proof of Concept
 
 ## Working Exploit
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB Global Hyperlink Zone — Automated Exploit
+HTB Global Hyperlink Zone :  Automated Exploit
 Sends the quantum circuit solution to the challenge server.
 
 Usage: python3 exploit.py [host] [port]
@@ -123,11 +123,11 @@ Qubit 4: ────────────X──
 
 | # | Gate | Parameters | Meaning |
 |---|------|-----------|---------|
-| 1 | `H` | target=0 | Hadamard on qubit 0 — superposition |
-| 2 | `CX` | control=0, target=1 | CNOT — copy qubit 0 to qubit 1 |
-| 3 | `CX` | control=0, target=3 | CNOT — copy qubit 0 to qubit 3 |
-| 4 | `H` | target=2 | Hadamard on qubit 2 — independent superposition |
-| 5 | `CX` | control=2, target=4 | CNOT — copy qubit 2 to qubit 4 |
+| 1 | `H` | target=0 | Hadamard on qubit 0 :  superposition |
+| 2 | `CX` | control=0, target=1 | CNOT :  copy qubit 0 to qubit 1 |
+| 3 | `CX` | control=0, target=3 | CNOT :  copy qubit 0 to qubit 3 |
+| 4 | `H` | target=2 | Hadamard on qubit 2 :  independent superposition |
+| 5 | `CX` | control=2, target=4 | CNOT :  copy qubit 2 to qubit 4 |
 
 ### Why It Works
 - **Group A (0,1,3)**: All three qubits are entangled via qubit 0's superposition → identical measurements
@@ -154,7 +154,7 @@ Qubit 4: ────────────X──
 | No response | Check host/port; ensure TCP connectivity |
 | Wrong format | Use `H:<n>` or `CX:<n>,<n>` separated by semicolons |
 | All-0/all-1 rejected | Ensure H gates are included (creates superposition) |
-| Connection refused | Challenge instance may have expired — restart from HTB web UI |
+| Connection refused | Challenge instance may have expired :  restart from HTB web UI |
 
 ---
 

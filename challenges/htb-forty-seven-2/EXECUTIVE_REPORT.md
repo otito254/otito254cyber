@@ -1,8 +1,8 @@
-# FortySeven-2 — EXECUTIVE_REPORT.md
-# HTB Sherlock — FortySeven-2 — Executive Summary
+# FortySeven-2 :  EXECUTIVE_REPORT.md
+# HTB Sherlock :  FortySeven-2 :  Executive Summary
 
 ## Challenge
-HTB Sherlock FortySeven-2 — Malware Analysis / Threat Intelligence (Very Easy, 4.4★, 398 points, solved 10 Dec 2026).
+HTB Sherlock FortySeven-2 :  Malware Analysis / Threat Intelligence (Very Easy, 4.4★, 398 points, solved 10 Dec 2026).
 
 ## Summary
 A threat-intelligence investigation into Mysterious Elephant (APT-K-47), an APT group using Hajj-themed phishing lures against government and diplomatic officials to exfiltrate WhatsApp data. The investigation correlated three public threat-intelligence reports (Kaspersky SecureList; Knownsec 404 Team APT-K-47; Knownsec 404 Asyncshell analysis) to profile the actor's toolset, persistence, and exfiltration behavior.
@@ -23,4 +23,4 @@ Espionage-focused APT targeting diplomatic and government entities; credential a
 Block known IOCs from the Kaspersky and Knownsec 404 reports; monitor for ORPCBackdoor/Asyncshell C2 traffic; enforce Office macro and RPC hardening; hunt for T1547.001 persistence and hidden-desktop creation.
 
 ## Evidence status
-Reconstructed from public writeups — no local flag or task-answer artifacts retained on disk.
+Reconstructed from public writeups :  no local flag or task-answer artifacts retained on disk.

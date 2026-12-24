@@ -1,9 +1,9 @@
-# Akerva Fortress — Takeover Runbook
+# Akerva Fortress :  Takeover Runbook
 
 **Target:** `<target>` (Akerva Fortress, 8 flags)
 **Session:** 2026-12-07, VPN `fortresses_eu-fort-1.ovpn`, tunnel `tun0` <vpn-ip>
 **Operator:** ktito254 (authorized HTB lab account)
-**Classification:** authorized lab exercise — keep flags and credentials private
+**Classification:** authorized lab exercise :  keep flags and credentials private
 **Companion files:** `flags-private.md` (flag values, 0600), `poc/output/` (PoC evidence), `notes.md` (working notes)
 
 > This runbook is a reproduction guide, not a exploit kit for third parties. It assumes
@@ -43,7 +43,7 @@ ping -c1 -W1 <target>                 # expect replies
 ip route get <target>                 # must use dev tun0
 ```
 
-If the target does not answer but another lab host does, the instance expired — restart it in the
+If the target does not answer but another lab host does, the instance expired :  restart it in the
 HTB UI and re-read the assigned IP. A stale IP is the most common false alarm.
 
 ---
@@ -70,7 +70,7 @@ surface. Do not spend time on the filtered range.
 
 ---
 
-## 2. Plain Sight — HTML source (flag 1)
+## 2. Plain Sight :  HTML source (flag 1)
 
 The WordPress homepage carries an HTML comment. Fetch the page and grep for the flag pattern.
 
@@ -88,7 +88,7 @@ and the theme's `style.css`. The same flag also appears in
 
 ---
 
-## 3. Take a Look Around — SNMP (flag 2)
+## 3. Take a Look Around :  SNMP (flag 2)
 
 SNMPv2c with the default community `public` exposes the full RMON/process tree.
 
@@ -112,7 +112,7 @@ be exposed with a default community, and the process table should not carry secr
 
 ---
 
-## 4. Dead Poets — HTTP verb tampering (flag 3)
+## 4. Dead Poets :  HTTP verb tampering (flag 3)
 
 The script is web-served but protected with Apache basic auth. `GET`/`HEAD` return 401, while
 `POST` bypasses the auth check and returns the source.
@@ -143,7 +143,7 @@ archive name is the server timestamp at the start of the run. Phase 5 exploits t
 
 ---
 
-## 5. Now You See Me — predictable backup (flag 4 + `aas` password)
+## 5. Now You See Me :  predictable backup (flag 4 + `aas` password)
 
 ### 5.1 Get the server clock / boot time
 
@@ -190,17 +190,17 @@ grep -rn 'generate_password_hash' backup_extract/var/www/html/dev/space_dev.py
 
 **What you get**
 
-- `var/www/html/dev/space_dev.py` — the Flask app source, including the `aas` password as the
+- `var/www/html/dev/space_dev.py` :  the Flask app source, including the `aas` password as the
   plaintext argument to `generate_password_hash` (this is both flag 4 and the account password).
-- `var/www/html/scripts/backup_every_17minutes.sh` — flag 3, confirming phase 4.
-- The theme header — flag 1.
+- `var/www/html/scripts/backup_every_17minutes.sh` :  flag 3, confirming phase 4.
+- The theme header :  flag 1.
 
 **Security note:** a secret in source that is reachable through a backup is a secret disclosure.
 The password is the same value as flag 4, which is itself a design weakness (flag = credential).
 
 ---
 
-## 6. Open Book — Flask LFI (flag 5)
+## 6. Open Book :  Flask LFI (flag 5)
 
 The app source (`/file` route) takes a `filename` parameter and reads it without validation.
 It is protected by HTTP Basic auth using the `aas` credentials from phase 5.
@@ -212,7 +212,7 @@ curl -sS -u "aas:$PW" \
 ```
 
 **Result:** flag 5. The same endpoint reads `/etc/passwd` and
-`/home/aas/.hiddenflag.txt` (flag 6, world-readable) — but the intended path to flag 6 is the
+`/home/aas/.hiddenflag.txt` (flag 6, world-readable) :  but the intended path to flag 6 is the
 Werkzeug console in phase 7. The world-readable hidden flag is a separate finding
 (file permission should be `600` or owner-only).
 
@@ -221,7 +221,7 @@ collect the inputs needed for the debug console next, not just for flags.
 
 ---
 
-## 7. Say Friend and Enter — Werkzeug debug console (flag 6)
+## 7. Say Friend and Enter :  Werkzeug debug console (flag 6)
 
 The app runs with `debug=True` on Werkzeug 0.16.0. The `/console` route exposes the interactive
 debugger, protected by a PIN derived from machine-specific values.
@@ -300,12 +300,12 @@ __import__('os').popen("id; cat /home/aas/.hiddenflag.txt").read()
 **Result:** flag 6 (the console can read it; the world-readable file is the easier route, but the
 console proves the debug console is exploitable and gives a general code-execution primitive).
 
-**Security note:** debug mode must never be exposed. The PIN is a speed bump, not a control —
+**Security note:** debug mode must never be exposed. The PIN is a speed bump, not a control : 
 the inputs are all discoverable from the app itself.
 
 ---
 
-## 8. Super Mushroom — sudo CVE-2019-18634 (flag 7)
+## 8. Super Mushroom :  sudo CVE-2019-18634 (flag 7)
 
 `sudo --version` shows 1.8.21p2 (Ubuntu 18.04.3), which is vulnerable to CVE-2019-18634
 (pwfeedback integer overflow / heap overflow). SSH is key-only, so the console shell in phase 7
@@ -372,7 +372,7 @@ as a control.
 
 ---
 
-## 9. Little Secret — base64 + Vigenère (flag 8)
+## 9. Little Secret :  base64 + Vigenère (flag 8)
 
 `/root/secured_note.md` is root-only and was written by the askpass helper. It contains a
 base64 blob and a signature line.
@@ -409,7 +409,7 @@ send the resume to `recrutement@akerva.com` and validate the last flag with
 
 1. Save raw outputs: `akerva_tcp_full.*`, `akerva_basic.*`, `snmp_full.txt`, `backup.zip`,
    `backup_extract/`, `index.html`, console responses.
-2. Record flags and the `aas` password in `flags-private.md` (0600) — not in the public writeup.
+2. Record flags and the `aas` password in `flags-private.md` (0600) :  not in the public writeup.
 3. Remove user-owned `/tmp` artifacts (`/tmp/e`, `/tmp/akerva_e`, helpers). Root-owned flag
    copies from the askpass helper (`/tmp/akerva_f7`, `/tmp/akerva_f8`) remain until the instance
    is reset; they are lab artifacts.

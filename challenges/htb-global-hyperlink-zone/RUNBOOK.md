@@ -1,4 +1,4 @@
-# HTB Global Hyperlink Zone — Runbook
+# HTB Global Hyperlink Zone :  Runbook
 
 ## Challenge Overview
 - **Platform**: HackTheBox
@@ -10,7 +10,7 @@
 ## Prerequisites
 - Basic understanding of quantum computing
 - Python / netcat for connecting
-- Qiskit knowledge (optional — solution is simple)
+- Qiskit knowledge (optional :  solution is simple)
 
 ## Quick Start
 ```bash
@@ -28,9 +28,9 @@ The server prints an ASCII art banner and asks for instructions.
 
 ### 2. Understand the Challenge
 The server builds a 5-qubit quantum circuit from your input, runs 256 shots on the QASM simulator, and checks:
-- **Condition 1**: `shares[0] == shares[1] == shares[3]` — qubits 0, 1, 3 must measure identically
-- **Condition 2**: `shares[2] == shares[4]` — qubits 2, 4 must measure identically
-- **Condition 3**: `shares[4] != shares[0]` — the two groups must differ
+- **Condition 1**: `shares[0] == shares[1] == shares[3]` :  qubits 0, 1, 3 must measure identically
+- **Condition 2**: `shares[2] == shares[4]` :  qubits 2, 4 must measure identically
+- **Condition 3**: `shares[4] != shares[0]` :  the two groups must differ
 - **Condition 4**: No all-0x00 or all-0xFF shares (avoids trivial all-0/all-1 states)
 
 ### 3. Send the Solution
@@ -60,28 +60,28 @@ Wait, let me re-explain. The gates are:
 
 | Gate | Parameters | Effect |
 |------|-----------|--------|
-| `H:0` | target=0 | Hadamard on qubit 0 — creates superposition |
-| `CX:0,1` | control=0, target=1 | CNOT — copies qubit 0 to qubit 1 |
-| `CX:0,3` | control=0, target=3 | CNOT — copies qubit 0 to qubit 3 |
-| `H:2` | target=2 | Hadamard on qubit 2 — independent superposition |
-| `CX:2,4` | control=2, target=4 | CNOT — copies qubit 2 to qubit 4 |
+| `H:0` | target=0 | Hadamard on qubit 0 :  creates superposition |
+| `CX:0,1` | control=0, target=1 | CNOT :  copies qubit 0 to qubit 1 |
+| `CX:0,3` | control=0, target=3 | CNOT :  copies qubit 0 to qubit 3 |
+| `H:2` | target=2 | Hadamard on qubit 2 :  independent superposition |
+| `CX:2,4` | control=2, target=4 | CNOT :  copies qubit 2 to qubit 4 |
 
 ### Why This Works
-1. **H:0** — Qubit 0 enters superposition (50% |0⟩, 50% |1⟩)
-2. **CX:0,1** — CNOT entangles qubit 1 with qubit 0 (they always match)
-3. **CX:0,3** — CNOT entangles qubit 3 with qubit 0 (all three match)
-4. **H:2** — Qubit 2 enters independent superposition
-5. **CX:2,4** — CNOT entangles qubit 4 with qubit 2 (both match)
+1. **H:0** :  Qubit 0 enters superposition (50% |0⟩, 50% |1⟩)
+2. **CX:0,1** :  CNOT entangles qubit 1 with qubit 0 (they always match)
+3. **CX:0,3** :  CNOT entangles qubit 3 with qubit 0 (all three match)
+4. **H:2** :  Qubit 2 enters independent superposition
+5. **CX:2,4** :  CNOT entangles qubit 4 with qubit 2 (both match)
 
 **Group A (0,1,3)**: All measure identically (same bit pattern across all 256 shots)
 **Group B (2,4)**: All measure identically (same bit pattern across all 256 shots)
 **Difference**: Group A and Group B have different patterns because their Hadamard gates are independent
 
-The `shares` are the accumulated measurement bitstrings converted to bytes — each group produces a consistent 256-bit string.
+The `shares` are the accumulated measurement bitstrings converted to bytes :  each group produces a consistent 256-bit string.
 
 ### Gate Format
-- `H:<target>` — Hadamard gate on target qubit
-- `CX:<control>,<target>` — CNOT (controlled-X) gate
+- `H:<target>` :  Hadamard gate on target qubit
+- `CX:<control>,<target>` :  CNOT (controlled-X) gate
 
 ## Verification Checklist
 - [ ] Connect to target via TCP
@@ -94,7 +94,7 @@ The `shares` are the accumulated measurement bitstrings converted to bytes — e
 | Issue | Solution |
 |-------|----------|
 | Wrong gate format | Must be `<gate>:<params>` separated by semicolons |
-| Only one instruction | Need multiple gates — H then CX pairs |
+| Only one instruction | Need multiple gates :  H then CX pairs |
 | All-0/all-1 shares | Use H gates to create superposition (avoids trivial states) |
 | Not reading prompt first | Wait for "Specify the instructions :" before sending |
 

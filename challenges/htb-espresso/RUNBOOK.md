@@ -1,4 +1,4 @@
-# HTB Espresso — Runbook
+# HTB Espresso :  Runbook
 
 ## Challenge Overview
 - **Platform**: HackTheBox
@@ -24,7 +24,7 @@ If firmware.bin is not provided, the solver uses known encrypted bytes from publ
 ### 1. Initial Recon
 ```bash
 file firmware.bin
-# Output: data (not recognized — normal for raw firmware)
+# Output: data (not recognized :  normal for raw firmware)
 
 strings -n 6 firmware.bin | grep -iE "flag|clone|emulat|espresso|HTB"
 ```

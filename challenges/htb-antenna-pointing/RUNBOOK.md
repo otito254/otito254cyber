@@ -1,4 +1,4 @@
-# Antenna Pointing — HTB Challenge Runbook
+# Antenna Pointing :  HTB Challenge Runbook
 
 **Challenge:** Antenna Pointing (Satellite)
 **Category:** Orbital Mechanics / Satellite Tracking
@@ -12,7 +12,7 @@
 
 ## 1. Objective
 
-The ground station's automatic tracking system is offline. The service provides a satellite TLE (Two-Line Element set) and a ground control station's `(Lat, Long)`. For each round, return 60 space-separated `altitude:azimuth` pairs (4 decimal places) — one pair per second for the first minute of the next contact window, where the satellite is above 30° elevation. After all rounds clear, the TCP service returns the flag.
+The ground station's automatic tracking system is offline. The service provides a satellite TLE (Two-Line Element set) and a ground control station's `(Lat, Long)`. For each round, return 60 space-separated `altitude:azimuth` pairs (4 decimal places) :  one pair per second for the first minute of the next contact window, where the satellite is above 30° elevation. After all rounds clear, the TCP service returns the flag.
 
 ---
 
@@ -36,7 +36,7 @@ pip install skyfield --break-system-packages
 
 ## 3. Procedure
 
-### Step 1 — Connect to the service
+### Step 1 :  Connect to the service
 
 Open a raw TCP connection to the challenge endpoint. The service sends a welcome banner, then per-round challenge text ending with the prompt `Where will it be next?>`.
 
@@ -45,7 +45,7 @@ Open a raw TCP connection to the challenge endpoint. The service sends a welcome
 nc 154.57.164.73 42234
 ```
 
-### Step 2 — Parse the challenge payload
+### Step 2 :  Parse the challenge payload
 
 Each round contains:
 
@@ -66,7 +66,7 @@ Extract with regex:
 - TLE line 2: `^2 \d{5} .+`
 - Station: `\(Lat,Long\):\s*([-\d.]+),\s*([-\d.]+)`
 
-### Step 3 — Compute the next contact window
+### Step 3 :  Compute the next contact window
 
 Using Skyfield:
 
@@ -74,9 +74,9 @@ Using Skyfield:
 2. Define the search window: `ts.now()` to `now + 24 hours`.
 3. Call `sat.find_events(station, now, end, altitude_degrees=30.0)`.
 4. Event codes: `0 = rise`, `1 = culminate`, `2 = set`.
-5. Take the first **rise** event — that is the start of the next contact window.
+5. Take the first **rise** event :  that is the start of the next contact window.
 
-### Step 4 — Determine the sample start time (critical detail)
+### Step 4 :  Determine the sample start time (critical detail)
 
 The checker samples at **whole-second boundaries strictly above 30° elevation**. The example in the banner starts at `30.0228:…`, never `30.0000`. Therefore:
 
@@ -89,7 +89,7 @@ Iterative testing confirmed this rule:
 - `nearest` / `ceil` → rejected on boundary cases.
 - `floor + 1s` → accepted (5/6 connections; residual failures are fast-moving azimuth near culmination, mitigated by connection retry).
 
-### Step 5 — Emit 60 alt:az pairs
+### Step 5 :  Emit 60 alt:az pairs
 
 For `k = 0 … 59`:
 
@@ -101,13 +101,13 @@ pair = f"{alt.degrees:.4f}:{az.degrees % 360.0:.4f}
 
 Join all 60 pairs with spaces and send as a single line terminated by `\n`.
 
-### Step 6 — Handle multi-round loop
+### Step 6 :  Handle multi-round loop
 
 - After a correct submission, the service replies `Correct!` and sends the next challenge on the **same connection**.
 - Repeat parse → compute → submit for each round until the service returns `HTB{...}`.
 - If any round returns `Deviation found: … Incorrect!`, close and reconnect (new random TLE/station), then retry.
 
-### Step 7 — Capture the flag
+### Step 7 :  Capture the flag
 
 The flag is delivered by the TCP service after the final round, not on the web page:
 

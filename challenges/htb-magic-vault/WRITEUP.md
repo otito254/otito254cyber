@@ -1,4 +1,4 @@
-# Magic Vault — Technical Writeup
+# Magic Vault :  Technical Writeup
 
 ## Environment
 - Host: Parrot OS
@@ -49,5 +49,5 @@ GET `http://154.57.164.81:38931/flag` →
 `HTB{3ve2yth1n9_15_pu811c_1n_7h3_810ckch41n}`
 
 ## Files
-- `attacker/Attacker.sol` — Solidity attacker contract (compiled with solc 0.8.13, deployed via web3.py).
-- `deploy_attack.py` — deployment + attack driver.
+- `attacker/Attacker.sol` :  Solidity attacker contract (compiled with solc 0.8.13, deployed via web3.py).
+- `deploy_attack.py` :  deployment + attack driver.

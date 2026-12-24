@@ -1,4 +1,4 @@
-# TreaPortal — WRITEUP.md
+# TreaPortal :  WRITEUP.md
 
 ## Challenge Details
 - **Platform:** Hack The Box
@@ -12,9 +12,9 @@
 ### Source Code Review
 The challenge provides a Fastify/TypeScript web application. Key files:
 
-- `src/routes/user.ts` — `GET /api/user/` route
-- `src/services/userService.ts` — `getUserByUsername()` with XPath injection + denylist
-- `src/db/init.ts` — creates `admin` user (id=1) with flag in `users.xml`
+- `src/routes/user.ts` :  `GET /api/user/` route
+- `src/services/userService.ts` :  `getUserByUsername()` with XPath injection + denylist
+- `src/db/init.ts` :  creates `admin` user (id=1) with flag in `users.xml`
 
 ### Vulnerable Route (`src/routes/user.ts`)
 ```js
@@ -51,7 +51,7 @@ Two flaws combine:
 
 1. **Type confusion in authorization:** The 403 check only applies when `username` is a string. When `username` is an array (from duplicate query params), `typeof [] === 'object'`, so the check is skipped entirely.
 
-2. **Ineffective denylist:** `looksLikeXPathInjection` calls `input.includes(pattern)`. For strings, this checks substring matching. For arrays, `Array.prototype.includes()` checks **exact element equality** — an element like `" or "` does not equal `"or"`, so the pattern passes undetected.
+2. **Ineffective denylist:** `looksLikeXPathInjection` calls `input.includes(pattern)`. For strings, this checks substring matching. For arrays, `Array.prototype.includes()` checks **exact element equality** :  an element like `" or "` does not equal `"or"`, so the pattern passes undetected.
 
 ### Exploitation Path
 Duplicate `?username=` parameters cause Node's `querystring.parse` (used by Fastify v5) to produce an array:
@@ -68,7 +68,7 @@ Step-by-step:
 4. XPath template: `//user[username='attacker, ' or '1'='1']`.
 5. The comma is **inside** the string literal; the `'` at the start of element 2 closes the template's opening quote.
 6. Evaluates to: `(username = 'attacker, ') OR ('1' = '1')` → `false OR true` → `true`.
-7. Matches **all users**; `xpath.select1` returns the first in document order — **admin (id=1)** — whose `flag` field is returned.
+7. Matches **all users**; `xpath.select1` returns the first in document order :  **admin (id=1)** :  whose `flag` field is returned.
 
 ### Result
 ```json

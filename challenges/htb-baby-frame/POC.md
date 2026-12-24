@@ -1,4 +1,4 @@
-# HTB Baby Frame — Proof of Concept
+# HTB Baby Frame :  Proof of Concept
 
 ## Working Exploit
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB Baby Frame — Automated Solver
+HTB Baby Frame :  Automated Solver
 Builds CCSDS Space Packet + TC Transfer Frame, sends via TCP.
 """
 

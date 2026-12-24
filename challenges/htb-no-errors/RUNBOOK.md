@@ -1,9 +1,9 @@
-# HTB No Errors — RUNBOOK
+# HTB No Errors :  RUNBOOK
 **Box:** No Errors  
 **Track:** HTB Satellite Exploitation (space/ground link)  
 **Difficulty:** Easy  
 **Target:** `154.57.164.65:44234` (TCP)  
-**Status:** SOLVED — Flag `HTB{c7c8de2dd86323803124539ce3b61f47}`  
+**Status:** SOLVED :  Flag `HTB{c7c8de2dd86323803124539ce3b61f47}`  
 **Author:** ktito254  
 **Date:** 2026-12-20
 
@@ -63,7 +63,7 @@ data:            GIVE-ME-THE-FLAG (16 bytes)
 
 `packet_type=1` marks it as a telecommand/application command packet. `seq_flags=0b11` = "no segmentation / single packet".
 
-### 3.3 Frame Error Control Field (FECF) — §4.1.4
+### 3.3 Frame Error Control Field (FECF) :  §4.1.4
 
 Algorithm: **CRC-16/CCITT-FALSE**
 - Polynomial: `x^16 + x^12 + x^5 + 1` → `0x1021`
@@ -79,7 +79,7 @@ Verification property accepted by the server: `CRC(full_frame_including_FECF) ==
 
 ## 4. Step-by-step procedure
 
-1. **Probe the target:** `nc -v 154.57.164.65 44234` — confirm the port is open and note the banner/error style (`MODEM: ...`).
+1. **Probe the target:** `nc -v 154.57.164.65 44234` :  confirm the port is open and note the banner/error style (`MODEM: ...`).
 2. **Build the space packet:** APID 42, type 1 (telecommand), sequence flags `0b11`, count 0, payload `GIVE-ME-THE-FLAG`.
 3. **Build the TC transfer frame header:** SCID 12, VCID 3, bypass 0, control 0, frame sequence 0, `frame_length = total − 1`.
 4. **Compute the FECF:** CRC-16/CCITT-FALSE over `header + space_packet`.
@@ -93,9 +93,9 @@ Verification property accepted by the server: `CRC(full_frame_including_FECF) ==
 
 `/tmp/noerrors/solve_final.py` contains the complete, working generator. Core functions:
 
-- `ccsds_fecf(data)` — CRC-16/CCITT-FALSE, init 0xFFFF.
+- `ccsds_fecf(data)` :  CRC-16/CCITT-FALSE, init 0xFFFF.
 - `generate_space_packet(apid, packet_count, payload, packet_type=1, sequence_flags=0b11)`.
-- `generate_tc_frame(spacecraft_id, virtual_channel_id, tc_packet_count, payload, bypass_flag=0, control_command_flag=0)` — sets `frame_length = total − 1`, appends FECF, asserts `CRC(full_frame) == 0`.
+- `generate_tc_frame(spacecraft_id, virtual_channel_id, tc_packet_count, payload, bypass_flag=0, control_command_flag=0)` :  sets `frame_length = total − 1`, appends FECF, asserts `CRC(full_frame) == 0`.
 
 Run: `python3 solve_final.py` → prints frame hex and server response.
 

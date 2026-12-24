@@ -1,4 +1,4 @@
-# HTB Flag Command — Writeup
+# HTB Flag Command :  Writeup
 
 ## Challenge Information
 - **Name**: Flag Command
@@ -17,8 +17,8 @@ The target is a terminal-based text adventure game where players navigate a fore
 
 ### Key Discovery
 By examining the JavaScript files served by the web application, I discovered the client calls two API endpoints:
-- `GET /api/options` — Returns all possible commands for each game step
-- `POST /api/monitor` — Processes a command and returns the game response
+- `GET /api/options` :  Returns all possible commands for each game step
+- `POST /api/monitor` :  Processes a command and returns the game response
 
 ### The Vulnerability
 The `/api/options` endpoint returns a JSON structure that includes a `secret` category containing a hidden command:

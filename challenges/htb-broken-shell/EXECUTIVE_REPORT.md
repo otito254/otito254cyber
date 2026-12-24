@@ -1,4 +1,4 @@
-# Broken Shell — EXECUTIVE_REPORT.md
+# Broken Shell :  EXECUTIVE_REPORT.md
 ## Management Summary
 
 ### Challenge: Broken Shell
@@ -8,9 +8,9 @@
 - **Flag:** `HTB{?y0u?4r3?4?tru3?b45h?3xp3rt}`
 
 ### Executive Summary
-The challenge presents a "secure sandbox environment" that claims to be "inescapable" by restricting shell input to a whitelist of symbols and digits, explicitly forbidding all alphabetic characters. The intended message — "security at its best" — is misleading: the restriction is applied to the raw input string, not to the results of shell expansion.
+The challenge presents a "secure sandbox environment" that claims to be "inescapable" by restricting shell input to a whitelist of symbols and digits, explicitly forbidding all alphabetic characters. The intended message :  "security at its best" :  is misleading: the restriction is applied to the raw input string, not to the results of shell expansion.
 
-An attacker can abuse bash parameter expansion to synthesize arbitrary characters (including letters) from the shell's own `$0` value, which contains the full path `/home/restricted_user/broken_shell.sh`. By using `${0:OFFSET:LENGTH}` substring expansion — whose syntax uses only digits, colons, braces, and dollar signs (all whitelisted) — the attacker extracts individual characters from `$0` and assembles the command `/bin/sh`, spawning an unrestricted shell. From there, the flag is read directly.
+An attacker can abuse bash parameter expansion to synthesize arbitrary characters (including letters) from the shell's own `$0` value, which contains the full path `/home/restricted_user/broken_shell.sh`. By using `${0:OFFSET:LENGTH}` substring expansion :  whose syntax uses only digits, colons, braces, and dollar signs (all whitelisted) :  the attacker extracts individual characters from `$0` and assembles the command `/bin/sh`, spawning an unrestricted shell. From there, the flag is read directly.
 
 ### Vulnerability
 - **Root cause:** Input filtering that inspects the literal command string rather than expanded output.

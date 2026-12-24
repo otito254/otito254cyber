@@ -1,4 +1,4 @@
-# EXECUTIVE REPORT — Rhome (HTB Crypto)
+# EXECUTIVE REPORT :  Rhome (HTB Crypto)
 
 ## Bottom line
 The Rhome challenge is solved. The flag has been recovered and submitted-ready:

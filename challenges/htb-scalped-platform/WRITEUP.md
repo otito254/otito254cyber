@@ -1,4 +1,4 @@
-# HTB Scalped Platform — Writeup
+# HTB Scalped Platform :  Writeup
 
 ## Challenge Information
 - **Name**: Scalped Platform
@@ -32,9 +32,9 @@ No bootflows found
 ```
 
 Key observations:
-1. **Boot devices missing**: MMC (SD cards), SPI flash, USB — all absent
+1. **Boot devices missing**: MMC (SD cards), SPI flash, USB :  all absent
 2. **EEPROM warnings**: Environment loading fails from primary, falls back to secondary I2C bus
-3. **U-Boot prompt** (`=>`) — interactive shell for hardware exploration
+3. **U-Boot prompt** (`=>`) :  interactive shell for hardware exploration
 
 ### Initial Recon: Environment Variables
 ```bash
@@ -129,7 +129,7 @@ python3 -c "import sys; d=sys.stdin.buffer.read(); print(d[:-d[-1]].decode())"
 ### Flag
 `HTB{33pr0m_d035n7_f0rg37!}`
 
-Leetspeak for **"eeprom doesn't forget"** — the challenge name was the hint.
+Leetspeak for **"eeprom doesn't forget"** :  the challenge name was the hint.
 
 ## Automated Solver
 ```python
@@ -208,4 +208,4 @@ print(flag)
 - Even "erased" EEPROMs may retain data (bad CRC warning)
 
 ## Next Challenge
-**Antenna Pointing** (Challenge 8) — Satellite attitude determination and control.
+**Antenna Pointing** (Challenge 8) :  Satellite attitude determination and control.

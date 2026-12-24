@@ -1,4 +1,4 @@
-# NoRadar — EXECUTIVE_REPORT.md
+# NoRadar :  EXECUTIVE_REPORT.md
 ## Management Summary
 
 ### Challenge: NoRadar
@@ -16,7 +16,7 @@ The challenge is a "decoy overload" problem. Disassembly shows:
 - `green_cube2_new` is called at many map cells as a static decoy.
 - `green_cube3_new` is called exactly once and is the only instance with a per-frame `green_cube3_update` patrol routine.
 
-The patrol routine reads a 187-pair waypoint table at file offset `0x5060`. `(0,0)` entries are separators, not coordinates. Plotting the path as a polyline — advancing a 14-pixel offset at each separator — draws 23 glyphs across the map. Reading them left to right yields the flag.
+The patrol routine reads a 187-pair waypoint table at file offset `0x5060`. `(0,0)` entries are separators, not coordinates. Plotting the path as a polyline :  advancing a 14-pixel offset at each separator :  draws 23 glyphs across the map. Reading them left to right yields the flag.
 
 ### Impact
 - Complete recovery of the challenge flag from static analysis alone; no game interaction or maze navigation required.

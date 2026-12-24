@@ -1,4 +1,4 @@
-# HTB Jigsaw — Writeup (Technical Deep-Dive)
+# HTB Jigsaw :  Writeup (Technical Deep-Dive)
 
 ## Challenge overview
 - **Name:** Jigsaw | **Platform:** Hack The Box | **Category:** Mobile / Reverse Engineering
@@ -15,7 +15,7 @@ unzip -o Jigsaw.apk -d apk_extract
 ```
 Package `com.example.menascyber`, launcher `MainActivity`. Flutter app: `lib/libmenascyber.so` present for all 4 ABIs; `assets/flutter_assets/kernel_blob.bin` (41 MB) holds the Dart snapshot.
 
-## 2. Native layer — `libmenascyber.so` (arm64-v8a)
+## 2. Native layer :  `libmenascyber.so` (arm64-v8a)
 
 `readelf -l` confirms vaddr == file offset for the executable segment and `.bss` at vaddr `0x2b60` (48 zeroed, writable bytes).
 
@@ -25,19 +25,19 @@ Symbol table: `randFunc1` (0x7a0), `randFunc2` (0x7d8), `partthree_1` (0x864), `
 `rotR8(c, j)` = rotate-right-8 of `c` by `j`.
 
 ### randFunc2 (0x7d8)
-`dst[i] = rotR8(src[i] ^ key[i], 3)` for `i in [0, m)` — i.e. XOR then rotate-right by 3.
+`dst[i] = rotR8(src[i] ^ key[i], 3)` for `i in [0, m)` :  i.e. XOR then rotate-right by 3.
 
-### partthree_1 (0x864) — returns AES key material
+### partthree_1 (0x864) :  returns AES key material
 Calls `randFunc2(src=rodata+0x00, dst=.bss@0x2b60, key=rodata+0x40, m=0x20)`.
 Returns pointer to `.bss[0x2b60:0x2b80]` = 32 bytes → Dart reads via `asTypedList(32)` as `getAESKey()`.
 
-### partthree_2 (0x8a4) — returns AES IV material
+### partthree_2 (0x8a4) :  returns AES IV material
 Calls `randFunc2(src=rodata+0x20, dst=.bss@0x2b80, key=rodata+0x30, m=0x10)`.
 Returns pointer to `.bss[0x2b80:0x2b90]` = 16 bytes → `getAESIV()`.
 
 Both functions write into writable `.bss`, so the results are real (not the dummy `adr` addresses seen in a naive disassembly read). Confirmed by re-deriving: `partthree_1[0] = rotR8(rodata[0]^rodata[0x40],3) = rotR8(0x02^0x5a,3) = 0x0b`.
 
-## 3. Kotlin layer — `classes3.dex` (decompiled with jadx)
+## 3. Kotlin layer :  `classes3.dex` (decompiled with jadx)
 
 ### `piecesOf` (object, `INSTANCE`)
 Fields: `oB1`, `oB2`, `xP1`, `xP2`, `parttwo_1`, `parttwo_2`.
@@ -79,7 +79,7 @@ shuffledIV  = _deterministicShuffle(_hardcodedIV,  3)
 return {key: shuffledKey, iv: shuffledIV}
 ```
 
-## 4. Dart layer — `flag.dart` (readable text inside `kernel_blob.bin`)
+## 4. Dart layer :  `flag.dart` (readable text inside `kernel_blob.bin`)
 Path: `file:///C:/Users/biruk/dev/menascyber/menascyber/lib/flag.dart`.
 
 ```
@@ -91,7 +91,7 @@ class Finally {
     encrypter  = Encrypter(AES(Key(flagData['key']), mode: AESMode.cbc))
     decrypted  = encrypter.decrypt(Encrypted.fromBase64(_encryptedFlagBase64), iv: IV(flagData['iv']))
     // NOTE: source has "Developer forgot to uncomment" and returns a placeholder,
-    // but the decryption call itself is the real path — we replicate it directly.
+    // but the decryption call itself is the real path :  we replicate it directly.
 }
 ```
 Uses the `encrypt` package (encrypt-5.0.3), AES-256-CBC, PKCS7 padding. Ciphertext = 48 bytes (base64-decoded).

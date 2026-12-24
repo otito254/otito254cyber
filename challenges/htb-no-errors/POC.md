@@ -1,4 +1,4 @@
-# HTB No Errors — Proof of Concept
+# HTB No Errors :  Proof of Concept
 
 **Challenge:** No Errors  
 **Target:** `154.57.164.65:44234`  
@@ -66,7 +66,7 @@ SPACECRAFT: HTB{c7c8de2dd86323803124539ce3b61f47}
 
 ### 3.2 Full generator script
 
-See `/tmp/noerrors/solve_final.py` — contains `ccsds_fecf`, `generate_space_packet`, and `generate_tc_frame`, with an internal assertion `CRC(full_frame) == 0` before sending.
+See `/tmp/noerrors/solve_final.py` :  contains `ccsds_fecf`, `generate_space_packet`, and `generate_tc_frame`, with an internal assertion `CRC(full_frame) == 0` before sending.
 
 Run:
 

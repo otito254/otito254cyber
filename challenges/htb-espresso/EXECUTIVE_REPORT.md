@@ -13,11 +13,11 @@ Successfully solved the **Espresso** firmware reverse engineering challenge on H
 A leaked ESP32 firmware image was provided. The challenge requires understanding what the firmware does and extracting the hidden flag. The firmware contains anti-clone logic and runtime flag generation, but the flag is recoverable through static analysis.
 
 ## Solution Approach
-1. **Firmware Identification** — Recognized ESP32 image format via magic bytes (0xE9) at flash offsets 0x1000 and 0x10000
-2. **Partition Analysis** — Parsed ESP32 partition table at 0x8000 to locate the factory application (0x10000-0x110000)
-3. **Segment Mapping** — Parsed application image segments to map virtual addresses to file offsets
-4. **Code Reverse Engineering** — Disassembled the application code to find the flag decryption routine (single-byte XOR with 0x42)
-5. **Flag Extraction** — Located encrypted flag at file offset 0x17688, decrypted via XOR 0x42
+1. **Firmware Identification** :  Recognized ESP32 image format via magic bytes (0xE9) at flash offsets 0x1000 and 0x10000
+2. **Partition Analysis** :  Parsed ESP32 partition table at 0x8000 to locate the factory application (0x10000-0x110000)
+3. **Segment Mapping** :  Parsed application image segments to map virtual addresses to file offsets
+4. **Code Reverse Engineering** :  Disassembled the application code to find the flag decryption routine (single-byte XOR with 0x42)
+5. **Flag Extraction** :  Located encrypted flag at file offset 0x17688, decrypted via XOR 0x42
 
 ## Technical Implementation
 
@@ -75,7 +75,7 @@ Decrypted flag: HTB{3mul4ting_hw_is_s0_c00l!!!}
 1. ESP32 firmware has predictable structure (bootloader, partition table, application)
 2. Virtual addresses must be mapped to file offsets using segment tables
 3. XOR encryption is trivial to reverse when the key is known
-4. "Anti-emulation" hints may be red herrings — static analysis often suffices
+4. "Anti-emulation" hints may be red herrings :  static analysis often suffices
 5. The .rodata segment contains encrypted data; the code segment contains the decryption routine
 
 ## Operational Impact

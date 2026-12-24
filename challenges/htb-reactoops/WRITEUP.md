@@ -1,4 +1,4 @@
-# HTB ReactOOPS — Writeup
+# HTB ReactOOPS :  Writeup
 
 ## Challenge Information
 - **Name**: ReactOOPS
@@ -30,8 +30,8 @@ When the server deserializes client-controlled function references (paths like `
 curl -v http://154.57.164.69:31265/
 ```
 Headers reveal:
-- `X-Powered-By: Next.js` — Next.js framework
-- `Vary: rsc` — React Server Components enabled
+- `X-Powered-By: Next.js` :  Next.js framework
+- `Vary: rsc` :  React Server Components enabled
 
 #### Step 2: Version Detection
 Check the Next.js version. Versions 16.0.0–16.0.6 are vulnerable. The fix (16.0.7+) adds the missing `hasOwnProperty` check.
@@ -79,13 +79,13 @@ The exploit sends a crafted multipart/form-data POST with `Next-Action: x` heade
 
 ### Flight Protocol
 React Server Components use the Flight protocol to serialize component trees and server function references. The protocol uses:
-- `$1` — References chunk ID 1
-- `$@1` — References chunk 1 (reversed reference)
-- `$1:__proto__:then` — Path traversal through the prototype chain
+- `$1` :  References chunk ID 1
+- `$@1` :  References chunk 1 (reversed reference)
+- `$1:__proto__:then` :  Path traversal through the prototype chain
 
 ### Vulnerable Code
 ```javascript
-// ReactFlightReplyServer.js — getOutlinedModel (vulnerable)
+// ReactFlightReplyServer.js :  getOutlinedModel (vulnerable)
 function getOutlinedModel(response, id) {
     let chunk = chunks.get(id);
     const value = chunk.value;
@@ -96,7 +96,7 @@ function getOutlinedModel(response, id) {
 
         let obj = chunks.get(refId).value;
 
-        // NO hasOwnProperty CHECK — allows prototype traversal
+        // NO hasOwnProperty CHECK :  allows prototype traversal
         for (let i = 0; i < path.length; i++) {
             obj = obj[path[i]];
         }
@@ -148,12 +148,12 @@ Content-Disposition: form-data; name="0"
 6. Code runs as root (Node.js server runs as root)
 
 ## Lessons Learned
-1. **Missing property checks** — `hasOwnProperty` is essential when traversing user-controlled object paths
-2. **Prototype chain traversal** — Attackers can reach `Function.prototype.constructor` through `__proto__`
-3. **Server-side deserialization** — Deserializing function references from clients is dangerous
-4. **Framework vulnerabilities** — Even popular frameworks (React, Next.js) can have critical RCEs
-5. **Non-root execution** — Running the Node.js server as root amplified the impact
-6. **Patch management** — The fix (16.0.7+) was released quickly; unpatched versions were actively exploited
+1. **Missing property checks** :  `hasOwnProperty` is essential when traversing user-controlled object paths
+2. **Prototype chain traversal** :  Attackers can reach `Function.prototype.constructor` through `__proto__`
+3. **Server-side deserialization** :  Deserializing function references from clients is dangerous
+4. **Framework vulnerabilities** :  Even popular frameworks (React, Next.js) can have critical RCEs
+5. **Non-root execution** :  Running the Node.js server as root amplified the impact
+6. **Patch management** :  The fix (16.0.7+) was released quickly; unpatched versions were actively exploited
 
 ## Flag
 `HTB{jus7_1n_c4s3_y0u_m1ss3d_r34ct2sh3ll___cr1t1c4l_un4uth3nt1c4t3d_RCE_1n_R34ct___CVE-2025-55182}`

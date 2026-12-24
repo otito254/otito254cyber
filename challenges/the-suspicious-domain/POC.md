@@ -1,4 +1,4 @@
-# The Suspicious Domain — Proof of Concept
+# The Suspicious Domain :  Proof of Concept
 
 **Challenge:** The Suspicious Domain  
 **Target:** `154.57.164.74:35188`  
@@ -140,5 +140,5 @@ print(f"[+] FLAG: {flag['flag']}")
 - Q3 must be submitted as `YYYY-MM-DD` (`2024-01-20`), not the full ISO timestamp.
 - Q8 must be `TempMail`, not `tempmail.com`.
 - Q7 (targeted company) is derived from the site's review content, not the WHOIS record.
-- If a question is already answered, resubmission returns `"The question is already answered."` — proceed to the next question.
+- If a question is already answered, resubmission returns `"The question is already answered."` :  proceed to the next question.
 - The cookie jar must persist across `/api/start-challenge`, `/api/submit-answer`, and `/api/get-flag`.

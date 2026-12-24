@@ -1,4 +1,4 @@
-# Dark Embargo — Technical Writeup (Public Copy)
+# Dark Embargo :  Technical Writeup (Public Copy)
 
 **Platform:** Hack The Box · **Category:** Web · **Difficulty:** Medium · **Reward:** 300 XP
 **Target:** HTB spawn (address withheld in this public copy)
@@ -32,10 +32,10 @@ The public PoC takes a URL and a command, contains no hardcoded target or flag, 
 
 Two PHP-core bugs combine:
 
-**CVE-2026-109618 — OOM-fatal HashTable bucket corruption.**
+**CVE-2026-109618 :  OOM-fatal HashTable bucket corruption.**
 `_zend_hash_str_add_or_update_i()` increments `nNumUsed` before a fallible key allocation. When the key allocation raises an OOM fatal, the bucket at that index is never initialized, but the count still includes it. Request shutdown later walks `nNumUsed` entries and destroys the uninitialized bucket.
 
-**CVE-2026-109619 — session upload-progress state reuse.**
+**CVE-2026-109619 :  session upload-progress state reuse.**
 `php_session_rfc1867_callback()` runs inside the multipart parser before `RINIT`. If the request dies at `zend_bailout`, request shutdown is skipped and `PS(id)` / `PS(http_session_vars)` keep pointing into the freed 2 MB ZendMM chunk. The pointers survive into the next request on the same Apache child, giving a use-after-free and an arbitrary zval read/write primitive.
 
 The pair is referred to as PHP2Shell. The first bug supplies the shutdown-time destruction; the second supplies the reachable pre-auth entry and the stale pointers. The target must be `mod_php` prefork, because PHP-FPM exits instead of running the corrupted request shutdown.

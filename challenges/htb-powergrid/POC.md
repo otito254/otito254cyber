@@ -1,4 +1,4 @@
-# POC — HTB "Powergrid" Solver
+# POC :  HTB "Powergrid" Solver
 
 **Challenge:** Powergrid (HTB Web, Easy, 260 XP)
 **Target:** `http://154.57.164.66:43261/challenge` (editor at `/`)
@@ -49,7 +49,7 @@ Useful endpoints:
 `POST /challenge/api/auth/register` passes the raw `username` to `addUser()`, which appends
 `${username}|${sha256(password)}|${role}` to a newline-separated, pipe-delimited
 `users.txt`. A `\n` in the username starts a new record, and the trailing `|hash|operator`
-suffix lands on that new record — so one request can create an `admin` account.
+suffix lands on that new record :  so one request can create an `admin` account.
 
 Payload (username):
 
@@ -143,9 +143,9 @@ Then log in and fetch the dashboard with a cookie jar (`-c`/`-b`) as shown in se
 
 ### 5.1 What to change
 
-- **`routes/auth.js`** — allowlist the username on login and register:
+- **`routes/auth.js`** :  allowlist the username on login and register:
   `^[A-Za-z0-9._-]{1,64}$`; reject with `400 {"success":false,"error":"Invalid username"}`.
-- **`utils/db.js`** — defense in depth in `addUser()`:
+- **`utils/db.js`** :  defense in depth in `addUser()`:
   `if (typeof username !== 'string' || /[\r\n|]/.test(username) || username.length > 64) return false;`
 
 ### 5.2 `patch/auth.patched.js` (full replacement)
@@ -436,9 +436,9 @@ Full source:
 ```python
 #!/usr/bin/env python3
 """
-HTB Powergrid — POC / solver (authorized lab use).
+HTB Powergrid :  POC / solver (authorized lab use).
 
-Phase 1 — Exploit (only on an unpatched instance)
+Phase 1 :  Exploit (only on an unpatched instance)
   POST /challenge/api/auth/register with a username containing "\n" injects an
   extra line into users.txt, e.g.:
       poc|<sha256(PASSWORD)>|admin
@@ -447,7 +447,7 @@ Phase 1 — Exploit (only on an unpatched instance)
   creates a valid admin account. Logging in as poc yields an admin session and
   access to the admin dashboard.
 
-Phase 2 — Remediate and capture the flag
+Phase 2 :  Remediate and capture the flag
   PATCH routes/auth.js (username allowlist) and utils/db.js (defense in depth),
   restart the service, then GET /api/verify. The verifier returns the flag when
   the injection is no longer possible. A regression check confirms the payload
@@ -619,7 +619,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-### 6.1 Actual run — unpatched instance (full path)
+### 6.1 Actual run :  unpatched instance (full path)
 
 ```
 [*] Target: http://154.57.164.66:43261
@@ -635,7 +635,7 @@ if __name__ == "__main__":
 EXIT:0
 ```
 
-### 6.2 Actual run — already-patched instance (idempotent path)
+### 6.2 Actual run :  already-patched instance (idempotent path)
 
 ```
 [*] Target: http://154.57.164.66:43261

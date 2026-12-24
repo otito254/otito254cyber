@@ -1,4 +1,4 @@
-# Magic Vault — Runbook
+# Magic Vault :  Runbook
 
 Target: http://154.57.164.81:38931 (HTB blockchain lab)
 Flag: `HTB{3ve2yth1n9_15_pu811c_1n_7h3_810ckch41n}`
@@ -12,10 +12,10 @@ GET `/connection_info` returns:
 RPC: POST `/rpc`
 
 ## Endpoints (from /docs)
-- `/restart` — restarts the local chain (addresses change after restart).
-- `/rpc` — JSON-RPC endpoint for contract interaction.
-- `/flag` — returns the flag only after `isSolved()` is true, then resets the chain.
-- `/connection_info` — private key, user address, target address, setup address.
+- `/restart` :  restarts the local chain (addresses change after restart).
+- `/rpc` :  JSON-RPC endpoint for contract interaction.
+- `/flag` :  returns the flag only after `isSolved()` is true, then resets the chain.
+- `/connection_info` :  private key, user address, target address, setup address.
 
 ## Solve summary (reproducible steps)
 1. Read Vault storage slot 2 → `passphrase` (Solidity `private` is on-chain public).

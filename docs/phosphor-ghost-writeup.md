@@ -1,4 +1,4 @@
-# Phosphor Ghost — Technical Writeup (Public Copy)
+# Phosphor Ghost :  Technical Writeup (Public Copy)
 
 **Platform:** Hack The Box · **Category:** Misc · **Difficulty:** Medium ·
 **Reward:** 390 XP · **Released:** 18 September 2026
@@ -80,9 +80,9 @@ when run; the flag value is not hardcoded in the public source.
 
 ## 7. Tools
 
-- `unzip` — recover the artifact
-- Python 3 — parse the `PHOS` header, glyph table, and index strings
-- `xxd`/`file` — sanity checks
+- `unzip` :  recover the artifact
+- Python 3 :  parse the `PHOS` header, glyph table, and index strings
+- `xxd`/`file` :  sanity checks
 
 ## 8. Key learning
 

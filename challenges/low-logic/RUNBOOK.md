@@ -1,4 +1,4 @@
-# Low Logic — Operational Runbook
+# Low Logic :  Operational Runbook
 
 **Challenge:** Low Logic  
 **Platform:** Hack The Box (Challenges)  
@@ -14,13 +14,13 @@ Analyze a simple logic chip (image + input CSV) recovered from a ZIP file (passw
 
 ## 2. Prerequisites
 
-- `chip.jpg` — photo/diagram of the logic chip
-- `input.csv` — 192 rows of 4-bit input combinations (in0,in1,in2,in3)
+- `chip.jpg` :  photo/diagram of the logic chip
+- `input.csv` :  192 rows of 4-bit input combinations (in0,in1,in2,in3)
 - Python 3 for simulation
 
 ## 3. Step-by-Step Procedure
 
-### Step 1 — Extract the files
+### Step 1 :  Extract the files
 
 ```bash
 unzip -P hackthebox <challenge.zip> -d extracted/
@@ -28,7 +28,7 @@ unzip -P hackthebox <challenge.zip> -d extracted/
 # extracting: hw_lowlogic/input.csv (192 rows of inputs)
 ```
 
-### Step 2 — Examine the input data
+### Step 2 :  Examine the input data
 
 ```bash
 wc -l input.csv          # 193 lines (header + 192 rows)
@@ -37,7 +37,7 @@ head -5 input.csv        # in0,in1,in2,in3 followed by 4-bit values
 
 All 16 possible 4-bit combinations appear (each 12 times across 192 rows).
 
-### Step 3 — Analyze the chip
+### Step 3 :  Analyze the chip
 
 The chip image shows a resistor-transistor logic (RTL) circuit:
 - 4 inputs (IN0–IN3) on the left
@@ -51,7 +51,7 @@ By tracing the circuit (or by simulation against the input/output pairs), the bo
 OUT0 = (in0 AND in1) OR (in2 AND in3)
 ```
 
-### Step 4 — Simulate the chip
+### Step 4 :  Simulate the chip
 
 ```python
 import csv
@@ -78,7 +78,7 @@ print(bytes(flag_bytes))
 # b'HTB{4_G00d_Cm05_3x4mpl3}'
 ```
 
-### Step 5 — Verify
+### Step 5 :  Verify
 
 - All 192 rows produce 0 mismatches against `out = (in0 & in1) | (in2 & in3)`
 - The 24 output bytes decode to the flag

@@ -1,4 +1,4 @@
-# NoRadar — POC.md
+# NoRadar :  POC.md
 ## Proof of Concept
 
 ### Flag
@@ -10,7 +10,7 @@
 ```python
 #!/usr/bin/env python3
 """
-NoRadar (HTB) — recover the flag from green_cube3's waypoint trajectory.
+NoRadar (HTB) :  recover the flag from green_cube3's waypoint trajectory.
 
 The binary has 187 (x, y) double waypoints at file offset 0x5060.
 (0, 0) is a pen-lift: advance offset_x by 14 and skip the point.
@@ -30,7 +30,7 @@ with open(BIN, "rb") as f:
     raw = f.read(N_WAYPOINTS * 16)
 
 vals = struct.unpack(f"<{N_WAYPOINTS * 2}d", raw)
-points = list(zip(vals[0::2], vals[1::2]))
+points = list(zip(vals[0:2], vals[1:2]))
 
 grid = [[False] * MAP_W for _ in range(MAP_H)]
 offset_x = 0

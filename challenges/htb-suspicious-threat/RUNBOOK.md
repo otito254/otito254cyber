@@ -1,4 +1,4 @@
-# Suspicious Threat — RUNBOOK.md
+# Suspicious Threat :  RUNBOOK.md
 # HTB Easy Forensics / Userland Rootkit Lab
 
 **Target:** `154.57.164.75:39185`
@@ -32,7 +32,7 @@ id
 
 ---
 
-## 3. Detection — Confirm the Rootkit
+## 3. Detection :  Confirm the Rootkit
 
 ### 3.1 Check `/etc/ld.so.preload`
 
@@ -55,7 +55,7 @@ ldd /bin/ls
 # /lib64/ld-linux-x86-64.so.2
 ```
 
-The rogue library loads before real libc — confirmation of userland hooking.
+The rogue library loads before real libc :  confirmation of userland hooking.
 
 ### 3.3 Symptom: missing folders despite existence
 
@@ -63,7 +63,7 @@ Standard `ls` shows nothing unusual, but the scenario promises hidden directorie
 
 ---
 
-## 4. Analysis — Reverse the Hook Library
+## 4. Analysis :  Reverse the Hook Library
 
 Download the library for offline analysis:
 
@@ -83,12 +83,12 @@ objdump -T libc.hook.so.6
 ```
 
 Key exported hooks:
-- `readdir`  — filters directory entries
-- `readdir64` — filters directory entries (64-bit)
-- `fopen`    — filters file opens
+- `readdir`  :  filters directory entries
+- `readdir64` :  filters directory entries (64-bit)
+- `fopen`    :  filters file opens
 
 Internal data:
-- `orig_readdir`, `orig_readdir64`, `orig_fopen` — trampolines to real libc via `dlsym(RTLD_NEXT, ...)`
+- `orig_readdir`, `orig_readdir64`, `orig_fopen` :  trampolines to real libc via `dlsym(RTLD_NEXT, ...)`
 
 Read-only data (`.rodata`) reveals the hidden names:
 ```
@@ -107,11 +107,11 @@ fopen
    - `ld.so.preload` → skip (return next entry)
 4. Return non-matching entries normally.
 
-This is why `ls /` never shows `pr3l04d_` and why `cat /etc/ld.so.preload` appears empty/truncated — the hook hides both the directory and its own configuration file.
+This is why `ls /` never shows `pr3l04d_` and why `cat /etc/ld.so.preload` appears empty/truncated :  the hook hides both the directory and its own configuration file.
 
 ---
 
-## 5. Bypass — Raw Syscall Enumeration
+## 5. Bypass :  Raw Syscall Enumeration
 
 Because every libc wrapper is subverted, enumerate via **raw `getdents64` / `open` / `read` syscalls** using `python3` + `ctypes` (the only interpreter present on target). Raw syscalls do not go through the hooked PLT/GOT.
 

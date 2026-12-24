@@ -1,4 +1,4 @@
-# RUNBOOK — TrueSecrets (HTB Forensics)
+# RUNBOOK :  TrueSecrets (HTB Forensics)
 
 ## Objective
 Recover the custom C2 server source code and flag from a Windows 7 memory capture.

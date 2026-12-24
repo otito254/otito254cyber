@@ -1,4 +1,4 @@
-# Execute — POC.md
+# Execute :  POC.md
 ## Proof of Concept
 
 ### Flag
@@ -10,7 +10,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB "Execute" — remote solver.
+HTB "Execute" :  remote solver.
 Two-stage stager: the blacklist only guards the first read(0, buf, 60); our
 first stage re-reads a second, unrestricted payload via its own read() and
 jumps to it on the executable stack.

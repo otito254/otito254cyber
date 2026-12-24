@@ -1,4 +1,4 @@
-# Antenna Pointing — Technical Writeup
+# Antenna Pointing :  Technical Writeup
 
 **Challenge:** Antenna Pointing (Satellite)
 **Platform:** Hack The Box
@@ -26,7 +26,7 @@ The response must be exactly 60 space-separated `altitude:azimuth` pairs (4 deci
 
 ## 2. Reconnaissance
 
-Connected with `nc` to capture the banner and confirm the expected format. The banner includes a worked example starting at `30.0228:335.3196` — notably **not** `30.0000`, hinting that the first sample must be strictly above 30°, not exactly at the threshold.
+Connected with `nc` to capture the banner and confirm the expected format. The banner includes a worked example starting at `30.0228:335.3196` :  notably **not** `30.0000`, hinting that the first sample must be strictly above 30°, not exactly at the threshold.
 
 Each connection generates a random TLE and station, so the solution must be fully automated and run inside a single persistent connection across multiple rounds.
 
@@ -113,10 +113,10 @@ answer = " ".join(pairs)
 Full solver: `/home/scop/.hermes/cache/scratch/htb-antenna/full_solver.py`
 
 Key structure:
-- `parse_challenge(text)` — regex extraction of TLE + station.
-- `compute_pointing(tle1, tle2, lat, lon)` — Skyfield prediction + 60-pair emission.
-- `run_once()` — one persistent connection, loops rounds until flag or rejection.
-- `main()` — retries `run_once()` up to 25 times.
+- `parse_challenge(text)` :  regex extraction of TLE + station.
+- `compute_pointing(tle1, tle2, lat, lon)` :  Skyfield prediction + 60-pair emission.
+- `run_once()` :  one persistent connection, loops rounds until flag or rejection.
+- `main()` :  retries `run_once()` up to 25 times.
 
 Run:
 
@@ -147,7 +147,7 @@ Both rounds accepted on the first connection; flag returned by the TCP service.
 - **Threshold semantics matter:** "above 30°" means strictly greater than; the first whole-second sample must be `floor(rise) + 1 s`, not the rise instant itself.
 - **Empirical validation beats theory:** Analytic rounding modes (exact/nearest/ceil) each failed on boundary cases; only live testing against the service revealed the correct rule.
 - **Randomized instances require retry:** Each connection is a new random TLE/station; a robust solver must reconnect and retry on any rejection.
-- **Flag source:** The flag is delivered over TCP, not the web page — consistent with other HTB satellite challenges.
+- **Flag source:** The flag is delivered over TCP, not the web page :  consistent with other HTB satellite challenges.
 
 ---
 

@@ -1,4 +1,4 @@
-# HTB Ether Tag — Writeup
+# HTB Ether Tag :  Writeup
 
 ## Challenge Information
 - **Name**: Ether Tag
@@ -13,10 +13,10 @@ We've discovered an EtherNet/IP controller on the network. Your mission: connect
 ## Solution Overview
 
 ### The Challenge
-This is an ICS/OT challenge — instead of attacking a web server or computer, we're attacking a simulated programmable logic controller (PLC) that uses the EtherNet/IP protocol.
+This is an ICS/OT challenge :  instead of attacking a web server or computer, we're attacking a simulated programmable logic controller (PLC) that uses the EtherNet/IP protocol.
 
 ### Key Insight
-The `FLAG` tag is stored as a **SINT array** — an array of 8-bit integers where each integer is the ASCII value of one character. Once we read the array, we convert integers back to characters using Python's `chr()`.
+The `FLAG` tag is stored as a **SINT array** :  an array of 8-bit integers where each integer is the ASCII value of one character. Once we read the array, we convert integers back to characters using Python's `chr()`.
 
 ### Attack Path
 
@@ -24,9 +24,9 @@ The `FLAG` tag is stored as a **SINT array** — an array of 8-bit integers wher
 The target speaks EtherNet/IP (CIP over TCP) on port 31060 (non-standard; default is 44818).
 
 #### 2. Select the Right Tool
-Standard tools like `nc`, `telnet`, or `curl` won't work — they don't implement the CIP protocol. We need a library that speaks EtherNet/IP:
-- **`pylogix`** — Best for Allen-Bradley PLC communication
-- `pycomm3` — Alternative EtherNet/IP library
+Standard tools like `nc`, `telnet`, or `curl` won't work :  they don't implement the CIP protocol. We need a library that speaks EtherNet/IP:
+- **`pylogix`** :  Best for Allen-Bradley PLC communication
+- `pycomm3` :  Alternative EtherNet/IP library
 
 #### 3. Read the FLAG Tag
 ```python
@@ -108,11 +108,11 @@ CIP uses an object-oriented model where every device component is represented as
 | Tag Object | Named variables (the FLAG tag here) |
 
 ### PLC Data Types
-- **BOOL** — 1 bit (0/1)
-- **SINT** — 8 bits (-128 to 127) ← FLAG uses this
-- **INT** — 16 bits (-32,768 to 32,767)
-- **DINT** — 32 bits (-2,147,483,648 to 2,147,483,647)
-- **REAL** — 32-bit IEEE 754 float
+- **BOOL** :  1 bit (0/1)
+- **SINT** :  8 bits (-128 to 127) ← FLAG uses this
+- **INT** :  16 bits (-32,768 to 32,767)
+- **DINT** :  32 bits (-2,147,483,648 to 2,147,483,647)
+- **REAL** :  32-bit IEEE 754 float
 
 ### Why SINT Arrays for Strings?
 PLCs don't have native string types. The common pattern is to store text as an array of SINT or INT elements, where each element is the ASCII value of one character. This is exactly how the FLAG tag is stored.
@@ -135,12 +135,12 @@ comm.Read(tag_name)          # Read single element (default count=1)
 | Read returns only one value | Always specify count: `Read('FLAG', 50)` |
 | AttributeError: value | Use `result.Value` (capital V) with pylogix |
 | Wrong port | This challenge uses 31060, not default 44818 |
-| Standard tools don't work | Need pylogix/pycomm3 — nc/telnet can't speak CIP |
+| Standard tools don't work | Need pylogix/pycomm3 :  nc/telnet can't speak CIP |
 | Array has trailing nulls | Skip `0` bytes when decoding |
 
 ## Key Takeaways
 1. ICS devices are often unauthenticated and network-accessible
-2. Named tags are self-documenting — enumerate to understand the system
+2. Named tags are self-documenting :  enumerate to understand the system
 3. PLCs store strings as integer arrays of ASCII values
 4. Always specify array counts when reading from PLCs
 5. EtherNet/IP and CIP are distinct but related (EtherNet/IP = TCP/IP envelope, CIP = payload)

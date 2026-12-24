@@ -1,4 +1,4 @@
-# EXECUTIVE REPORT — HTB Honor Among Thieves
+# EXECUTIVE REPORT :  HTB Honor Among Thieves
 
 **Challenge:** Honor Among Thieves  
 **Category:** Blockchain / Smart Contract  

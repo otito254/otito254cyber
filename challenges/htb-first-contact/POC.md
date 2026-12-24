@@ -1,4 +1,4 @@
-# HTB First Contact — Proof of Concept
+# HTB First Contact :  Proof of Concept
 
 ## Working Exploit / Solver
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB First Contact — Automated Solver
+HTB First Contact :  Automated Solver
 Uses Skyfield SGP4 propagator via find_events()
 """
 

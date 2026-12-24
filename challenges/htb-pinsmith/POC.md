@@ -1,11 +1,11 @@
-# POC — HTB PINsmith
+# POC :  HTB PINsmith
 
 **Challenge:** PINsmith  
 **Platform:** Hack The Box (Challenges)  
 **Target:** 154.57.164.66:34172  
 **Flag:** `HTB{3ff1c13nt_P1n_Cr4cK1nG}`  
 **Status:** SOLVED  
-**Author:** ktito254 — HTB  
+**Author:** ktito254 :  HTB  
 **Date:** 2026-12-21
 
 ---
@@ -115,5 +115,5 @@ The flag was returned by `POST /run` with `challengeCompleted: true`, confirming
 
 ---
 
-*Author: ktito254 — HTB*  
+*Author: ktito254 :  HTB*  
 *Date: 2026-12-21*

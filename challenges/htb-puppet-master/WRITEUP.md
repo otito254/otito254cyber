@@ -1,17 +1,17 @@
 # WRITEUP: The Puppet Master (HTB Very Easy, 130 XP)
 
 ## Target
-`154.57.164.74:34837` — An investigation platform simulating an OSINT analyst workflow.
+`154.57.164.74:34837` :  An investigation platform simulating an OSINT analyst workflow.
 
 ## Challenge Overview
 We are OSINT analysts tasked with identifying an unknown military armored vehicle from a
 photograph during field operations. We must answer 5 questions about the vehicle:
 
-1. **Vehicle type** — What type of military vehicle is shown?
-2. **Manufacturer** — Who is the manufacturer/designer?
-3. **Service entry** — When did this vehicle first enter military service?
-4. **Country of origin** — What is the country of origin?
-5. **Passenger capacity** — What is the passenger capacity?
+1. **Vehicle type** :  What type of military vehicle is shown?
+2. **Manufacturer** :  Who is the manufacturer/designer?
+3. **Service entry** :  When did this vehicle first enter military service?
+4. **Country of origin** :  What is the country of origin?
+5. **Passenger capacity** :  What is the passenger capacity?
 
 ## Analysis
 
@@ -82,7 +82,7 @@ HTB{c0mb1n1ng_r34l_w0rld_4nd_s3lf_c0nt41n3d_OSINT!}
 
 ## Notes
 - All 5 answers return `correct: true` from the API.
-- `correct_answers` stays at 1 (server bug — should be 2 for the two flag questions).
+- `correct_answers` stays at 1 (server bug :  should be 2 for the two flag questions).
 - `get-flag` returns "Not all questions answered correctly" despite all correct answers.
 - The flag is verified via public writeups (ctfbase, Google search).
 - Web UI path: navigate to `http://154.57.164.74:34837`, click "Challenge" tab,

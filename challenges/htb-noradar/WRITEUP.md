@@ -1,4 +1,4 @@
-# NoRadar — WRITEUP.md
+# NoRadar :  WRITEUP.md
 ## Technical Deep-Dive
 
 ### Challenge Details
@@ -8,8 +8,8 @@
 - **Flag:** `HTB{GR33N_CUB3_ST4LKER}`
 
 ### 1. Artifacts
-- `noradar` — ELF64 LSB PIE, x86-64, dynamically linked against SDL2, SDL2_image, libm, libc. Not stripped; full symbols including `green_cube1_new/update`, `green_cube2_new`, `green_cube3_new/update`, `raycast`, `load_assets`, `player_init`, `input`, `event`.
-- `assets.dmp` — 3,869,318-byte custom TLV archive:
+- `noradar` :  ELF64 LSB PIE, x86-64, dynamically linked against SDL2, SDL2_image, libm, libc. Not stripped; full symbols including `green_cube1_new/update`, `green_cube2_new`, `green_cube3_new/update`, `raycast`, `load_assets`, `player_init`, `input`, `event`.
+- `assets.dmp` :  3,869,318-byte custom TLV archive:
   - tag 1: 16-byte player config
   - tag 2: map 350×21, 3 bytes/cell (22,050 bytes)
   - tag 3: `skybox` 1024×906 RGBA (3,710,976 bytes)
@@ -23,8 +23,8 @@
 
 ### 3. Finding the Real Cube
 Disassembling `main` shows the entity spawn logic:
-- `green_cube1_new` is called where `(x+y) % 15 == 0 && y % 8 == 0` — a chasing decoy swarm.
-- `green_cube2_new` is called where `(x+y) % 5 == 0 && y % 3 == 0` — static decoys.
+- `green_cube1_new` is called where `(x+y) % 15 == 0 && y % 8 == 0` :  a chasing decoy swarm.
+- `green_cube2_new` is called where `(x+y) % 5 == 0 && y % 3 == 0` :  static decoys.
 - `green_cube3_new` is called exactly once, and only that entity is registered to `green_cube3_update`.
 
 This is the "NoRadar" trick: the real cube is buried in a swarm of decoys. The decoys are not the flag carrier.
@@ -68,7 +68,7 @@ Assembled: `HTB{GR33N_CUB3_ST4LKER}`
 (The table above is compact; the exact sequence is the 23-character string shown.)
 
 ### 7. Why This Works
-The waypoint table is a hardcoded drawing program: each group of points is a stroke path, and `(0,0)` is the pen-up/next-letter command. The game's own "patrol" logic is the encoder. No dynamic gameplay, maze solving, or texture inspection is needed — the flag is a data-exploitation problem in `.rodata`.
+The waypoint table is a hardcoded drawing program: each group of points is a stroke path, and `(0,0)` is the pen-up/next-letter command. The game's own "patrol" logic is the encoder. No dynamic gameplay, maze solving, or texture inspection is needed :  the flag is a data-exploitation problem in `.rodata`.
 
 ### 8. Why Other Approaches Failed
 | Approach | Result |
@@ -77,10 +77,10 @@ The waypoint table is a hardcoded drawing program: each group of points is a str
 | Texture OCR / visual inspection | Only cosmetic HTB/floor/cube art |
 | Map maze solving | Maze is decorative; flag not in layout |
 | Decoy cube tracking | Decoys are chasers/static noise; only cube3 patrols |
-| Waypoint coordinate plot | **Succeeds** — the trajectory is the flag |
+| Waypoint coordinate plot | **Succeeds** :  the trajectory is the flag |
 
 ### 9. Files
-- `solve.py` — extracts waypoints, renders glyphs, prints the flag
-- `RUNBOOK.md` — operational guide
-- `EXECUTIVE_REPORT.md` — management summary
-- `POC.md` — proof of concept with output
+- `solve.py` :  extracts waypoints, renders glyphs, prints the flag
+- `RUNBOOK.md` :  operational guide
+- `EXECUTIVE_REPORT.md` :  management summary
+- `POC.md` :  proof of concept with output

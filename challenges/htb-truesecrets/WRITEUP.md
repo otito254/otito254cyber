@@ -1,4 +1,4 @@
-# WRITEUP — TrueSecrets
+# WRITEUP :  TrueSecrets
 
 ## Overview
 Memory forensics challenge. A Windows 7 capture contains a TrueCrypt volume password cached in RAM. The volume (development.tc) is embedded in a zip (backup_development.zip) opened by 7zFM. Mounting reveals AgentServer.cs, a C2 server using DES-CBC with a hardcoded key/IV to encrypt session logs. Decrypting the logs yields the flag.

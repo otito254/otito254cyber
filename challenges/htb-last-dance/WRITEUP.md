@@ -1,12 +1,12 @@
-# The Last Dance — HTB Crypto (Very Easy)
-## WRITEUP.md — Technical Deep-Dive
+# The Last Dance :  HTB Crypto (Very Easy)
+## WRITEUP.md :  Technical Deep-Dive
 
 ### Challenge scenario
 Intercepted enemy agency communications encrypted with ChaCha20. We have the encryption source (`source.py`) and the output (`out.txt`) containing the nonce, a known-plaintext ciphertext, and the flag ciphertext. Goal: decrypt the flag.
 
 ### Files (from `a12c73a6-d720-4634-af51-9dd1fe9edb86.zip`, password `hackthebox`)
-- `crypto_the_last_dance/source.py` — encryption script
-- `crypto_the_last_dance/out.txt` — nonce + two ciphertexts
+- `crypto_the_last_dance/source.py` :  encryption script
+- `crypto_the_last_dance/out.txt` :  nonce + two ciphertexts
 
 ### source.py analysis
 ```python
@@ -63,10 +63,10 @@ P_flag = C_flag XOR KS
        = C_flag XOR C_message XOR P_message
 ```
 
-This is a classic known-plaintext attack on nonce-reused stream encryption — the same root cause as AES-GCM nonce reuse (keystream/tag key recovery via XOR of ciphertexts covered in the offensive-crypto-attacks methodology).
+This is a classic known-plaintext attack on nonce-reused stream encryption :  the same root cause as AES-GCM nonce reuse (keystream/tag key recovery via XOR of ciphertexts covered in the offensive-crypto-attacks methodology).
 
 ### Solver (`POC.md` / `solve.py`)
-Pure Python, zero dependencies — stream-cipher XOR only, no ChaCha20 implementation needed:
+Pure Python, zero dependencies :  stream-cipher XOR only, no ChaCha20 implementation needed:
 
 ```python
 ct_msg  = bytes.fromhex(<line2>)
@@ -88,7 +88,7 @@ FLAG: HTB{und3r57AnD1n9_57R3aM_C1PH3R5_15_51mPl3_a5_7Ha7}
 ```
 
 ### Flag
-`HTB{und3r57AnD1n9_57R3aM_C1PH3R5_15_51mPl3_a5_7Ha7}` — "understanding stream ciphers is simple as that"
+`HTB{und3r57AnD1n9_57R3aM_C1PH3R5_15_51mPl3_a5_7Ha7}` :  "understanding stream ciphers is simple as that"
 
 ### Lessons / remediation
 - Never reuse a (key, nonce) pair with a stream cipher or AEAD mode.

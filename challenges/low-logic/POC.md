@@ -1,4 +1,4 @@
-# Low Logic — Proof of Concept
+# Low Logic :  Proof of Concept
 
 **Challenge:** Low Logic  
 **Flag:** `HTB{4_G00d_Cm05_3x4mpl3}`  
@@ -70,5 +70,5 @@ if __name__ == '__main__':
 
 - The ZIP password is `hackthebox`
 - All 16 unique 4-bit input combinations appear (each 12 times across 192 rows)
-- The chip implements `OUT0 = (in0 ∧ in1) ∨ (in2 ∧ in3)` — a 2-level AND-OR circuit
+- The chip implements `OUT0 = (in0 ∧ in1) ∨ (in2 ∧ in3)` :  a 2-level AND-OR circuit
 - Output bits are packed MSB-first; LSB-first packing would produce garbage

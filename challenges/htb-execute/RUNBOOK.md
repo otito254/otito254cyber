@@ -1,4 +1,4 @@
-# Execute — RUNBOOK.md
+# Execute :  RUNBOOK.md
 ## Operational Guide
 
 ### Challenge Overview
@@ -14,13 +14,13 @@
 2. **Code injection:** `read(0, buf, 60)` fills `char buf[62]`, then `((void(*)())buf)()` jumps into and executes our bytes directly.
 3. **Byte blacklist:** `check()` rejects input containing any of 16 bytes:
    `3b 54 62 69 6e 73 68 f6 d2 c0 5f c9 66 6c 61 67`
-   (i.e. `; T b i n s h f6 d2 c0 _ c9 f l a g`) — this blocks `/bin/sh`, `flag`, and the `execve` syscall number `0x3b`.
+   (i.e. `; T b i n s h f6 d2 c0 _ c9 f l a g`) :  this blocks `/bin/sh`, `flag`, and the `execve` syscall number `0x3b`.
 4. **The bypass:** the blacklist only guards the *first* `read(0, buf, 60)`. Our first-stage shellcode can issue its own `read()` to pull a **second, unrestricted** payload onto the executable stack and jump to it. That second stage never passes through the check.
 
 ### Exploit Approach (two-stage stager)
 - **Stage 1 (34 bytes, blacklist-clean):**
   `read(0, rsp+0x80, 0x1000); add rsp,0x80; jmp rsp`
-  — reads Stage 2 into a buffer just above the current stack pointer and jumps there.
+  :  reads Stage 2 into a buffer just above the current stack pointer and jumps there.
 - **Stage 2 (27 bytes, unrestricted):** `execve("/bin/sh", NULL, NULL)` → interactive shell.
 - Flow: send Stage 1 only → `main` reads 34 B, check passes, calls Stage 1 → Stage 1 blocks in its own `read()` waiting for Stage 2 → send Stage 2 → shell.
 
@@ -49,7 +49,7 @@
 4. **Submit the flag** on the challenge page.
 
 ### Dependencies
-- `python3` (standard library only — no pwntools required)
+- `python3` (standard library only :  no pwntools required)
 
 ### Notes / Gotchas
 - **Do not** send Stage 1 and Stage 2 in one write: `main`'s `read(0, buf, 60)` would swallow Stage 2 and the blacklist would reject it (Stage 2 contains forbidden bytes). Send Stage 1, wait, then Stage 2.

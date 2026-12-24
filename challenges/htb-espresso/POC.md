@@ -1,4 +1,4 @@
-# HTB Espresso — Proof of Concept
+# HTB Espresso :  Proof of Concept
 
 ## Working Exploit
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB Espresso — Automated Solver
+HTB Espresso :  Automated Solver
 Two approaches:
 1. Static: Parse firmware.bin, find encrypted flag at offset 0x17688, XOR with 0x42
 2. Fallback: Use known encrypted bytes from public writeup
@@ -316,4 +316,4 @@ python3 -m esptool --chip esp32 image-info firmware.bin
 | Wrong file offset | Must map vaddr → file offset using segment table |
 | Wrong XOR key | Key is 0x42, verify in disassembly |
 | Flag format error | Ensure 31 bytes decrypted correctly |
-| QEMU build fails | Use static analysis instead — no QEMU needed |
+| QEMU build fails | Use static analysis instead :  no QEMU needed |

@@ -1,4 +1,4 @@
-# ShinyHunter — Writeup (Technical Deep-Dive)
+# ShinyHunter :  Writeup (Technical Deep-Dive)
 
 **Challenge:** ShinyHunter (HTB, Easy, 4.6, 260 XP)
 **Target:** `154.57.164.68:33763`
@@ -26,7 +26,7 @@ starter_poketmons = [generate_poketmon(seed + i, tid, sid, name) for i in range(
 ```
 
 `battery_died = True` (line 152) forces `system_time = 0`, so `formatted_time`
-reduces to `int(time.time() - boot_time)` — **the number of seconds since the
+reduces to `int(time.time() - boot_time)` :  **the number of seconds since the
 process started**. That is the whole vulnerability: a security-ish "random"
 starter is seeded by a low-entropy, attacker-influenced clock value.
 
@@ -73,7 +73,7 @@ wait that long after boot. The solver:
    avoid multi-minute waits).
 3. Sends the name at `T_logo + t + 2 + 0.5 - RTT`.
 4. After the starters print, recomputes the *actual* `formatted_time` from the
-   server's own timestamps (`T_starters - T_logo - 10 - 2`) — robust against
+   server's own timestamps (`T_starters - T_logo - 10 - 2`) :  robust against
    network jitter, since `T_send` and the outbound/return delays cancel.
 5. Chooses the starter shiny at that measured second and reads the flag.
 6. On any miss/short MAC, reconnects for a fresh MAC and retries (up to 11).

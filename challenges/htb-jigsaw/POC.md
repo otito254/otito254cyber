@@ -1,7 +1,7 @@
-# HTB Jigsaw — POC (Working Solver)
+# HTB Jigsaw :  POC (Working Solver)
 
 ## Result
-**Flag:** `HTB{It's_great_to_puzzle_the_pieces}` — verified by direct decryption.
+**Flag:** `HTB{It's_great_to_puzzle_the_pieces}` :  verified by direct decryption.
 
 ## Solver
 `/home/scop/Documents/htb-portfolio/challenges/htb-jigsaw/solve.py` (copy of `solve2.py` from the scratch workspace).
@@ -10,7 +10,7 @@
 The flag is encrypted with AES-256-CBC using a key and IV assembled from three fragments:
 
 1. **partone** (Dart, hardcoded + deterministic shuffle)
-2. **parttwo** (Kotlin, `piecesOf.tB` — signed-byte rotation)
+2. **parttwo** (Kotlin, `piecesOf.tB` :  signed-byte rotation)
 3. **partthree** (native `libmenascyber.so`, `randFunc2` into `.bss`)
 
 `combinedKey = partone.key[:8] + parttwo.key[:8] + partthreeKey[:16]` (32 B)

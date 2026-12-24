@@ -1,4 +1,4 @@
-# HTB No Errors — Writeup
+# HTB No Errors :  Writeup
 
 **Challenge:** No Errors  
 **Category:** Space / CCSDS ground-link  
@@ -89,7 +89,7 @@ byte3 = frame_sequence_number         = 0x00
 | 18–31 | Sequence count | `0` |
 | 32–47 | Packet data length | `len(payload) − 1` = `15` |
 
-### 3.3 Frame Error Control Field — §4.1.4
+### 3.3 Frame Error Control Field :  §4.1.4
 
 ```
 FECF = (X^16 · M(X) + X^(n−16) · L(X)) mod G(X)
@@ -105,7 +105,7 @@ Validation of my implementation against the published vector: `CRC-16/CCITT-FALS
 
 ## 4. Solving process
 
-### Attempt 1 — My own header layout (rejected)
+### Attempt 1 :  My own header layout (rejected)
 
 I built the 6-octet classic header (`00 c6 ...`) and CRC'd header+data. Result:
 
@@ -115,18 +115,18 @@ MODEM: No valid TC frame found
 
 The server never reached CRC evaluation → the frame structure itself was wrong (wrong header format / wrong length field).
 
-### Attempt 2 — 5-octet TC header, several data/CRC variants (CRC failed)
+### Attempt 2 :  5-octet TC header, several data/CRC variants (CRC failed)
 
 I switched to the 5-octet TC header (SCID:bypass:ctrl:spare | VCID:frame_length | seq) and tried space_packet vs raw payload, header+data vs data-only, big/little-endian FECF, and 16 CRC-16 parameter combinations (init/refin/refout/xorout). Results:
 
-- `header+data` variants → `MODEM: No valid TC frame found, CRC check failed.` — structure now accepted, CRC wrong.
+- `header+data` variants → `MODEM: No valid TC frame found, CRC check failed.` :  structure now accepted, CRC wrong.
 - `data-only` variants → also CRC failed.
 
-### Attempt 3 — Exhaustive CRC-16 parameter sweep (no hit)
+### Attempt 3 :  Exhaustive CRC-16 parameter sweep (no hit)
 
 All 16 combinations of init {0, 0xFFFF} × refin {F,T} × refout {F,T} × xorout {0, 0xFFFF} over header+space_packet failed. CRC parameters were correct; something else was off.
 
-### Attempt 4 — Found the reference solve and identified the bugs
+### Attempt 4 :  Found the reference solve and identified the bugs
 
 A public solve for this exact challenge (SCID=12, VCID=3, APID=42, payload `GIVE-ME-THE-FLAG`) revealed three issues in my builds:
 
@@ -134,7 +134,7 @@ A public solve for this exact challenge (SCID=12, VCID=3, APID=42, payload `GIVE
 2. **Space packet `packet_type = 1`** (telecommand), not `0`.
 3. **Space packet nested inside the frame data field**, not appended after it.
 
-### Attempt 5 — Working frame (accepted)
+### Attempt 5 :  Working frame (accepted)
 
 ```
 space_packet: 10 2a c0 00 00 0f 474956452d4d452d5448452d464c4147
@@ -149,7 +149,7 @@ Server response:
 SPACECRAFT: HTB{c7c8de2dd86323803124539ce3b61f47}
 ```
 
-### Attempt 6 — Independent FECF residue verification
+### Attempt 6 :  Independent FECF residue verification
 
 Computing CRC-16/CCITT-FALSE over the full 29-byte frame yields `0x0000`, confirming the FECF is self-consistent.
 
@@ -157,7 +157,7 @@ Computing CRC-16/CCITT-FALSE over the full 29-byte frame yields `0x0000`, confir
 
 ## 5. Final solve script
 
-`/tmp/noerrors/solve_final.py` — complete generator:
+`/tmp/noerrors/solve_final.py` :  complete generator:
 
 ```python
 def ccsds_fecf(data):          # CRC-16/CCITT-FALSE, init 0xFFFF
@@ -177,10 +177,10 @@ Run: `python3 solve_final.py` → prints frame hex + server response.
 
 ## 7. Key takeaways
 
-- **Frame length semantics** — CCSDS `frame_length` = total octets − 1. Off-by-one here breaks framing before CRC is even checked.
-- **Header format matters** — this service wants the 5-octet TC transfer frame header, not the 6-octet classic/TM header.
-- **Space packet type** — `1` = telecommand; `0` is rejected.
-- **Nesting** — the space packet lives *inside* the TC frame data field; appending it after the frame (as the stub does) is wrong.
-- **CRC-16/CCITT-FALSE** — init 0xFFFF, poly 0x1021, MSB-first, computed over header+data; `CRC(full_frame) == 0` is the acceptance test.
+- **Frame length semantics** :  CCSDS `frame_length` = total octets − 1. Off-by-one here breaks framing before CRC is even checked.
+- **Header format matters** :  this service wants the 5-octet TC transfer frame header, not the 6-octet classic/TM header.
+- **Space packet type** :  `1` = telecommand; `0` is rejected.
+- **Nesting** :  the space packet lives *inside* the TC frame data field; appending it after the frame (as the stub does) is wrong.
+- **CRC-16/CCITT-FALSE** :  init 0xFFFF, poly 0x1021, MSB-first, computed over header+data; `CRC(full_frame) == 0` is the acceptance test.
 
-No exploitation was needed — protocol discipline alone retrieved the flag.
+No exploitation was needed :  protocol discipline alone retrieved the flag.

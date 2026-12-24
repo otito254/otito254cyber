@@ -1,4 +1,4 @@
-# RUNBOOK — HTB "Not Posixtive"
+# RUNBOOK :  HTB "Not Posixtive"
 
 **Challenge:** Not Posixtive  
 **Category:** Misc / Coding  
@@ -24,9 +24,9 @@ isinstance(debug[0], type(debug[1]))
 For integers this forces the pair `(-1, -2)` because `hash(-1) == hash(-2) == -2` while `-1 != -2` and `str(-1) != str(-2)`.
 
 `execute()` computes `z = returncode * mode`.  
-With `mode = 1` (original assumption) we'd need signal deaths (-1 SIGHUP, -2 SIGINT) — **blocked**, because no target binary dies by signal and no `kill`/`ps` exists.
+With `mode = 1` (original assumption) we'd need signal deaths (-1 SIGHUP, -2 SIGINT) :  **blocked**, because no target binary dies by signal and no `kill`/`ps` exists.
 
-**The bypass:** `check_operands` rejects `-` but not `~`. `eval("~0") == -1`, so `mode = -1` passes validation. Then `z = -returncode`, so returncodes `{1, 2}` produce `z = {-1, -2}` — normal exit codes, no signals required.
+**The bypass:** `check_operands` rejects `-` but not `~`. `eval("~0") == -1`, so `mode = -1` passes validation. Then `z = -returncode`, so returncodes `{1, 2}` produce `z = {-1, -2}` :  normal exit codes, no signals required.
 
 ---
 
@@ -48,7 +48,7 @@ With `mode = 1` (original assumption) we'd need signal deaths (-1 SIGHUP, -2 SIG
 | switch    | `check_values`    | ≤13   | `[a-zA-Z.]`                                 |
 | arg       | `check_values`    | ≤13   | `[a-zA-Z.]`                                 |
 
-`eval("~0")` = `-1`, length 3 chars `~`, `0` — **wait**, `~0` is 2 chars and contains no banned operators → valid.  
+`eval("~0")` = `-1`, length 3 chars `~`, `0` :  **wait**, `~0` is 2 chars and contains no banned operators → valid.  
 Actually `~0` is two characters: `~` and `0`. Neither is banned. `eval("~0") == -1`.
 
 ---
@@ -114,7 +114,7 @@ See `POC.md`. The driver:
 
 - **Don't assume `mode` must be positive.** `check_operands` uses `eval`, so unary operators like `~` are fair game when not explicitly banned.
 - **Signal deaths are not required.** The original path (returncodes -1/-2 via SIGHUP/SIGINT) was a dead end because `kill`/`ps` are absent and no PTY exists. The negative-mode trick turns the problem into finding normal exit codes `{1, 2}`, which `grep` provides trivially.
-- **`grep` is the ideal binary:** rc 0 (match), rc 1 (no match), rc 2 (error/missing file) — all deterministic and fast.
+- **`grep` is the ideal binary:** rc 0 (match), rc 1 (no match), rc 2 (error/missing file) :  all deterministic and fast.
 - **The flag file exists on the server** (`check_win()` reads `flag.txt`), so `grep <pattern> flag.txt` reliably returns rc 1 when the pattern is absent.
 
 ---

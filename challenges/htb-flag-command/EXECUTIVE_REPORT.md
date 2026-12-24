@@ -13,10 +13,10 @@ Successfully solved the **Flag Command** web challenge on Hack The Box, obtainin
 A terminal-based game challenges players to navigate a whimsical forest maze by selecting from options. The game logic is client-side (JavaScript), but the server exposes additional API endpoints that reveal more than the intended game interface. The goal is to find the correct command that unlocks the flag.
 
 ## Solution Approach
-1. **Recon** — Probed the web application and discovered two API endpoints (`/api/options`, `/api/monitor`)
-2. **Information Disclosure** — The `/api/options` endpoint returned a JSON structure including a hidden `secret` command category
-3. **Exploitation** — Submitted the secret command via the `/api/monitor` POST endpoint
-4. **Flag Capture** — Received the flag in the API response
+1. **Recon** :  Probed the web application and discovered two API endpoints (`/api/options`, `/api/monitor`)
+2. **Information Disclosure** :  The `/api/options` endpoint returned a JSON structure including a hidden `secret` command category
+3. **Exploitation** :  Submitted the secret command via the `/api/monitor` POST endpoint
+4. **Flag Capture** :  Received the flag in the API response
 
 ## Technical Implementation
 

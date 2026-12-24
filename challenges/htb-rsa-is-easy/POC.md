@@ -1,4 +1,4 @@
-# POC — RSAisEasy solver
+# POC :  RSAisEasy solver
 
 ```python
 #!/usr/bin/env python3

@@ -1,4 +1,4 @@
-# Noise Codex — RUNBOOK.md
+# Noise Codex :  RUNBOOK.md
 ## Operational Guide
 
 ### Challenge Overview
@@ -15,10 +15,10 @@ c_i = anchor * d_i + 2 * e_i + b_i
 ```
 
 Where:
-- `anchor` — 1024-bit prime (unknown, the secret we must recover)
-- `d_i` — `random.randint(anchor, anchor**2)` (structural distortion)
-- `e_i` — `random.randint(2**256, 2**512)` (entropy noise)
-- `b_i` — plaintext bit (0 or 1)
+- `anchor` :  1024-bit prime (unknown, the secret we must recover)
+- `d_i` :  `random.randint(anchor, anchor**2)` (structural distortion)
+- `e_i` :  `random.randint(2**256, 2**512)` (entropy noise)
+- `b_i` :  plaintext bit (0 or 1)
 
 Since `0 <= 2*e_i + b_i < 2^514 < anchor`, we have:
 - `c_i mod anchor = 2*e_i + b_i`

@@ -13,10 +13,10 @@ Successfully solved the **Ether Tag** ICS/OT security challenge on Hack The Box,
 An EtherNet/IP controller (PLC) was deployed on the network. The goal is to connect to the device and retrieve the value of the `FLAG` tag stored as a memory variable.
 
 ## Solution Approach
-1. **Tool Selection** — Identified that standard networking tools won't work; selected `pylogix` for Allen-Bradley PLC communication
-2. **Target Connection** — Connected to the PLC at port 31060 (non-standard EtherNet/IP port)
-3. **Tag Read** — Read the `FLAG` tag with 50 elements (SINT array)
-4. **Data Decoding** — Decoded the integer array as ASCII characters to recover the flag
+1. **Tool Selection** :  Identified that standard networking tools won't work; selected `pylogix` for Allen-Bradley PLC communication
+2. **Target Connection** :  Connected to the PLC at port 31060 (non-standard EtherNet/IP port)
+3. **Tag Read** :  Read the `FLAG` tag with 50 elements (SINT array)
+4. **Data Decoding** :  Decoded the integer array as ASCII characters to recover the flag
 
 ## Technical Implementation
 
@@ -51,17 +51,17 @@ flag = ''.join([chr(byte) for byte in data if byte != 0])
 ```
 
 ## Security Implications
-1. **OT devices are network-accessible** — PLCs listening on TCP ports can be reached from any networked host
-2. **No authentication by default** — Many PLCs accept CIP read/write commands without credentials
-3. **Tags are self-documenting** — Named tags reveal industrial process structure without documentation
-4. **Plaintext communication** — EtherNet/IP traffic is unencrypted; all operations are visible on the wire
-5. **Zero trust for OT** — OT networks should not be trusted by default; segmentation is critical
+1. **OT devices are network-accessible** :  PLCs listening on TCP ports can be reached from any networked host
+2. **No authentication by default** :  Many PLCs accept CIP read/write commands without credentials
+3. **Tags are self-documenting** :  Named tags reveal industrial process structure without documentation
+4. **Plaintext communication** :  EtherNet/IP traffic is unencrypted; all operations are visible on the wire
+5. **Zero trust for OT** :  OT networks should not be trusted by default; segmentation is critical
 
 ## Key Learnings
-1. EtherNet/IP ≠ "Ethernet Internet Protocol" — IP stands for Industrial Protocol
+1. EtherNet/IP ≠ "Ethernet Internet Protocol" :  IP stands for Industrial Protocol
 2. CIP uses an object-oriented model; tags are symbolic names for memory locations
 3. PLCs store strings as SINT/INT arrays of ASCII values, not native strings
-4. Reading without a count returns only element 0 — always specify array length
+4. Reading without a count returns only element 0 :  always specify array length
 5. pylogix abstracts CIP message construction while exposing tag-level operations
 
 ## Execution Results

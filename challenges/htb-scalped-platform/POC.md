@@ -1,4 +1,4 @@
-# HTB Scalped Platform — Proof of Concept
+# HTB Scalped Platform :  Proof of Concept
 
 ## Working Exploit / Solver
 
@@ -6,7 +6,7 @@
 ```python
 #!/usr/bin/env python3
 """
-HTB Scalped Platform — Automated Solver
+HTB Scalped Platform :  Automated Solver
 Connects to U-Boot console, enumerates I2C, recovers flag/key, decrypts.
 """
 

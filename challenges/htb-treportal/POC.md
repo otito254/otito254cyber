@@ -1,4 +1,4 @@
-# TreaPortal — POC.md
+# TreaPortal :  POC.md
 
 ## Proof of Concept
 
@@ -52,4 +52,4 @@ python3 exploit.py
 ```
 
 ### Root Cause (One Line)
-`Array.prototype.includes()` checks exact element equality (not substring), so array-split injection payloads bypass both the `typeof` 403 guard and the XPath denylist; array `toString()` comma-join places the comma inside the XPath string literal while a `'` in the second element closes the template's opening quote, enabling `or '1'='1'` injection that matches all users — `select1` returns admin first.
+`Array.prototype.includes()` checks exact element equality (not substring), so array-split injection payloads bypass both the `typeof` 403 guard and the XPath denylist; array `toString()` comma-join places the comma inside the XPath string literal while a `'` in the second element closes the template's opening quote, enabling `or '1'='1'` injection that matches all users :  `select1` returns admin first.

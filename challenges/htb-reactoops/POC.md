@@ -1,4 +1,4 @@
-# HTB ReactOOPS — Proof of Concept
+# HTB ReactOOPS :  Proof of Concept
 
 ## Working Exploit
 
@@ -62,7 +62,7 @@ If you don't want to clone the react2shell repo, you can craft the exploit manua
 ```python
 #!/usr/bin/env python3
 """
-HTB ReactOOPS — Manual React2Shell Exploit (CVE-2025-55182)
+HTB ReactOOPS :  Manual React2Shell Exploit (CVE-2025-55182)
 Sends a crafted multipart POST to traverse the prototype chain
 and execute arbitrary commands on the Next.js server.
 """
@@ -139,4 +139,4 @@ if __name__ == "__main__":
 | `git clone` fails | Use HTTPS URL or check network access |
 | `chmod: No such file` | Ensure you're in the cloned directory |
 | `requests` not installed (manual Python) | `pip install requests` |
-| Connection refused | Challenge instance may have expired — restart from HTB web UI |
+| Connection refused | Challenge instance may have expired :  restart from HTB web UI |

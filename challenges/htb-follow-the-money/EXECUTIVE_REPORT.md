@@ -1,6 +1,6 @@
-# EXECUTIVE REPORT — HTB "Follow The Money"
+# EXECUTIVE REPORT :  HTB "Follow The Money"
 
-**Classification:** Internal — Management Summary  
+**Classification:** Internal :  Management Summary  
 **Challenge:** Follow The Money (HTB OSINT, Easy)  
 **Target:** `http://154.57.164.64:39525`  
 **Flag:** `HTB{binance_wasabi_jamesmitchellchen}`  
@@ -27,22 +27,22 @@ The simulated cryptocurrency-funded fake-review operation was fully traced. The 
 
 ## 3. Key Findings
 
-### 3.1 Primary Funding Source — Binance Exchange
+### 3.1 Primary Funding Source :  Binance Exchange
 Entity attribution across Chainalysis, Crystal, and Arkham confirmed **Binance Exchange** as the primary funding source (confidence 94%). Funds flowed from Binance → Primary Suspect wallet beginning 2024-03-15.
 
-### 3.2 Victim Payment Volume — 0.01891004 BTC
+### 3.2 Victim Payment Volume :  0.01891004 BTC
 Seven confirmed victim payments (T1–T7 CHARLIE) were consolidated from the suspect wallet between March and June 2024, totaling **0.01891004 BTC**. Payments followed a structured, business-hours cadence consistent with a systematic campaign.
 
-### 3.3 Obfuscation Method — Wasabi CoinJoin
+### 3.3 Obfuscation Method :  Wasabi CoinJoin
 On 2024-06-25 (block 850123), the full consolidated balance (0.01891754 BTC, including fees) was sent to `bc1qwasabi1mixing2service3pool4address5here6x7y8`, a Wasabi CoinJoin mixing pool (coordinator pool #4721). Anonymity set of 342 addresses reduced linkability to "Very Low."
 
-### 3.4 Cash-Out Destination — Kraken Exchange
+### 3.4 Cash-Out Destination :  Kraken Exchange
 Post-mixing, funds were routed to Kraken (confidence 91%) as the cash-out exchange, representing the terminal identifiable point in the on-chain flow.
 
-### 3.5 Suspect Attribution — James Mitchell Chen
+### 3.5 Suspect Attribution :  James Mitchell Chen
 KYC analysis (Level 2, registered 2024-02-15) tied the primary suspect wallet to **James Mitchell Chen** (92% name match). Associated email: **james.crypto.2024@proton.me**.
 
-### 3.6 Operational Location — San Francisco, CA
+### 3.6 Operational Location :  San Francisco, CA
 Geographic intelligence and temporal analysis (PST business-hours operations, weekend dormancy) placed the suspect at **37.774929, -122.419416** (San Francisco Bay Area).
 
 ---
@@ -80,13 +80,13 @@ Primary Suspect Wallet
 
 ## 6. Recommended Actions
 
-1. **Law enforcement referral** — Provide KYC records (James Mitchell Chen, james.crypto.2024@proton.me, San Francisco address) to the responsible jurisdiction.
-2. **Exchange notification** — Alert Binance (funding) and Kraken (cash-out) to freeze associated accounts and preserve records.
-3. **Monitor for reuse** — Track the suspect address and Proton email for future campaign activity; the structured payment model suggests recurrence.
-4. **Defensive hardening** — Review platforms targeted by the fake-review campaign for inauthentic behavior detection and reviewer KYC enforcement.
+1. **Law enforcement referral** :  Provide KYC records (James Mitchell Chen, james.crypto.2024@proton.me, San Francisco address) to the responsible jurisdiction.
+2. **Exchange notification** :  Alert Binance (funding) and Kraken (cash-out) to freeze associated accounts and preserve records.
+3. **Monitor for reuse** :  Track the suspect address and Proton email for future campaign activity; the structured payment model suggests recurrence.
+4. **Defensive hardening** :  Review platforms targeted by the fake-review campaign for inauthentic behavior detection and reviewer KYC enforcement.
 
 ---
 
 ## 7. Conclusion
 
-The "Follow the Money" investigation demonstrates end-to-end cryptocurrency OSINT: entity attribution, payment aggregation, mixing-protocol identification, KYC correlation, and geographic localization. The complete money trail — from Binance funding through seven victim payments, Wasabi CoinJoin obfuscation, to Kraken cash-out — was reconstructed and attributed to a single, geolocated individual. Flag: `HTB{binance_wasabi_jamesmitchellchen}`.
+The "Follow the Money" investigation demonstrates end-to-end cryptocurrency OSINT: entity attribution, payment aggregation, mixing-protocol identification, KYC correlation, and geographic localization. The complete money trail :  from Binance funding through seven victim payments, Wasabi CoinJoin obfuscation, to Kraken cash-out :  was reconstructed and attributed to a single, geolocated individual. Flag: `HTB{binance_wasabi_jamesmitchellchen}`.

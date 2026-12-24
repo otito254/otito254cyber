@@ -1,4 +1,4 @@
-# Distract and Destroy — Technical Writeup
+# Distract and Destroy :  Technical Writeup
 
 ## Challenge overview
 A Solidity smart contract challenge. The user EOA receives a private key and ETH on a local Anvil-like chain (chain ID `0x7a69` / 31337). Two contracts are deployed by `Setup`:
@@ -57,7 +57,7 @@ function isSolved() public view returns (bool) {
 }
 ```
 
-`isSolved()` becomes true only when the `Creature` contract's balance reaches 0 — i.e., after `loot()` drains it.
+`isSolved()` becomes true only when the `Creature` contract's balance reaches 0 :  i.e., after `loot()` drains it.
 
 ## Exploitation path
 
@@ -66,7 +66,7 @@ function isSolved() public view returns (bool) {
 - The damaging call must originate from a contract (so `tx.origin != msg.sender`), with `tx.origin` being our user EOA.
 
 ### Execution
-1. **Lock `aggro` to the user EOA.** Call `Creature.attack(1)` (or any value) directly from the EOA. `aggro` was `address(0)`, so it becomes the EOA. Since `_isOffBalance()` is false for a direct EOA call, no damage is applied — but `aggro` is now locked.
+1. **Lock `aggro` to the user EOA.** Call `Creature.attack(1)` (or any value) directly from the EOA. `aggro` was `address(0)`, so it becomes the EOA. Since `_isOffBalance()` is false for a direct EOA call, no damage is applied :  but `aggro` is now locked.
 2. **Deploy an `Attacker` contract** whose `go()` calls `Creature.attack(1000)`, passing the `Creature` address in the constructor.
 3. **Call `Attacker.go()` from the EOA.** `tx.origin` = EOA, `msg.sender` = `Attacker` contract → `_isOffBalance()` is true. `aggro` (EOA) != `msg.sender` (Attacker) → true. `lifePoints -= 1000` → 0.
 4. **Call `Creature.loot()` from the EOA.** Precondition `lifePoints == 0` holds; contract balance (10 wei) transfers to the EOA.

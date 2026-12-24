@@ -1,4 +1,4 @@
-# WRITEUP.md — HTB Last Call (Technical Deep-Dive)
+# WRITEUP.md :  HTB Last Call (Technical Deep-Dive)
 
 **Challenge:** Last Call (Easy, 4.4, 260 XP)
 **Target:** `154.57.164.70:42144`
@@ -16,7 +16,7 @@ $ file last_call
 last_call: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), statically linked, not stripped
 ```
 
-Static PIE with debug info — all symbols available, no shared library dependencies, ASLR enabled via PIE.
+Static PIE with debug info :  all symbols available, no shared library dependencies, ASLR enabled via PIE.
 
 ### 1.2 Menu structure (`main` @ 0x8ed5)
 
@@ -51,7 +51,7 @@ Static PIE with debug info — all symbols available, no shared library dependen
 8c28:   jle    ...               ; jump if slot <= 10 → ACCEPTS slot 10!
 ```
 
-The check accepts slots 0 through 10 inclusive — 11 slots. But `init_cabinet` only initializes 10 slots:
+The check accepts slots 0 through 10 inclusive :  11 slots. But `init_cabinet` only initializes 10 slots:
 
 ```asm
 8a93:   mov    $0x0, %esi        ; i = 0
@@ -80,7 +80,7 @@ From `closing_time` disassembly:
 | 0x08 | 8 bytes | fn_ptr | Called by closing_time if flag ≠ 0 |
 | 0x10 | 32 bytes | padding | Unused |
 
-`submit_score` reads exactly 48 bytes via `fread(slot_ptr, 1, 0x30, stdin)` — full control over all fields.
+`submit_score` reads exactly 48 bytes via `fread(slot_ptr, 1, 0x30, stdin)` :  full control over all fields.
 
 ---
 
@@ -136,10 +136,10 @@ PIE base = `0x7fced8b16999 - 0x8999 = 0x7fced8b0e000`
 1. Menu → `1` (submit_score)
 2. Slot → `10` (passes OOB bounds check)
 3. Send 48 bytes:
-   - `01 00 00 00` — flag = 1 (non-zero)
-   - `00 00 00 00` — padding
-   - `cd 69 b1 d8 ce 7f 00 00` — `open_vault_for_real` (LE)
-   - `00` × 32 — padding
+   - `01 00 00 00` :  flag = 1 (non-zero)
+   - `00 00 00 00` :  padding
+   - `cd 69 b1 d8 ce 7f 00 00` :  `open_vault_for_real` (LE)
+   - `00` × 32 :  padding
 
 ### Step 4: Trigger `closing_time`
 
@@ -152,7 +152,7 @@ PIE base = `0x7fced8b16999 - 0x8999 = 0x7fced8b0e000`
 
 ## 5. Exploit Script
 
-`/home/scop/Documents/htb-lastcall/exploit.py` — single-shot Python (stdlib only).
+`/home/scop/Documents/htb-lastcall/exploit.py` :  single-shot Python (stdlib only).
 
 ```python
 import socket, struct, re, time
@@ -181,7 +181,7 @@ Run: `python3 exploit.py`
 | Indirect call | `closing_time` calls `*(cabinet+0x1e8)` when cabinet+0x1e0 ≠ 0 |
 | Flag disclosure | `open_vault_for_real` reads and prints `flag.txt` |
 
-No brute force, no ROP, no shellcode — pure logic bug exploitation.
+No brute force, no ROP, no shellcode :  pure logic bug exploitation.
 
 ---
 

@@ -1,4 +1,4 @@
-# HTB Espresso — Writeup
+# HTB Espresso :  Writeup
 
 ## Challenge Information
 - **Name**: Espresso

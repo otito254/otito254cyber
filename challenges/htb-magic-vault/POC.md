@@ -1,4 +1,4 @@
-# Magic Vault — Proof of Concept
+# Magic Vault :  Proof of Concept
 
 ## Prerequisites
 Python 3 with `web3` (v8) and `eth-account`. Solidity compilation via `py-solc-x` (solc 0.8.13).

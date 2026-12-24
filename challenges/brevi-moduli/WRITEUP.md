@@ -1,4 +1,4 @@
-# Brevi Moduli — Technical Writeup
+# Brevi Moduli :  Technical Writeup
 
 **Challenge:** Brevi Moduli  
 **Platform:** Hack The Box (Challenges)  
@@ -48,7 +48,7 @@ Key observations:
 - Two independent 110-bit primes per round (no relationship between rounds)
 - Server validates primality of both submitted factors
 - Server verifies p * q == n exactly
-- Server uses `input()` which blocks indefinitely — no time pressure
+- Server uses `input()` which blocks indefinitely :  no time pressure
 
 ## 3. Factoring Approach
 
@@ -115,7 +115,7 @@ For 110-bit factors, approximately 2,700 curves at B1=250,000 are needed for 95%
 
 ## 7. Known Limitations
 
-- Challenge server was unreachable (connection refused) at time of writing — instance may need restart from HTB web interface
+- Challenge server was unreachable (connection refused) at time of writing :  instance may need restart from HTB web interface
 - Pure Python ECM (sympy) is too slow for 110-bit factors (30+ minutes per number)
 - C ECM is faster but still requires thousands of curves for 110-bit factors
 - No autotools available on the system, so GMP-ECM could not be compiled (would be 10-100x faster)

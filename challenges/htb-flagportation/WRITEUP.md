@@ -1,11 +1,11 @@
-# HTB Flagportation — Writeup
+# HTB Flagportation :  Writeup
 
 ## Challenge Information
 - **Name**: Flagportation
 - **Platform**: HackTheBox
 - **Category**: Quantum Computing
 - **Difficulty**: Very Easy
-- **Target**: `154.57.164.64:32141` (QTT — Qubitrix Teleporter Terminal)
+- **Target**: `154.57.164.64:32141` (QTT :  Qubitrix Teleporter Terminal)
 
 ## Description
 Qubitrix transmits their most sensitive data to its partners using a strange quantum system through a terminal called QTT. The terminal access does not require any authentication, so your first mission is to reverse-engineer the connection, and capture what was never meant to be seen.
@@ -65,7 +65,7 @@ for i in range(204):
     q1 = io.recv(1)
     io.recvuntil(b"Specify the instructions :")
     
-    # Corrections on qubit 2 — NO trailing semicolon
+    # Corrections on qubit 2 :  NO trailing semicolon
     instructions = ""
     if q1 == b"1":
         instructions += "X:2;"
@@ -116,9 +116,9 @@ The original state of q0 is destroyed by Alice's measurement, but Bob's qubit no
 
 ### The Server's Circuit (from server.py)
 ```
-q0 (state to teleport) — CNOT(0,1) — H(0) — measure Z
-q1 (Bell half)        — H(1) — CNOT(1,2) — CNOT(0,1) — measure Z
-q2 (Bob's qubit)      — — — — — — — — — — — — — — — — — — — — — — — — — measure (announced basis)
+q0 (state to teleport) :  CNOT(0,1) :  H(0) :  measure Z
+q1 (Bell half)        :  H(1) :  CNOT(1,2) :  CNOT(0,1) :  measure Z
+q2 (Bob's qubit)      :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  :  measure (announced basis)
 ```
 
 ### Why the Corrections Work
@@ -158,7 +158,7 @@ A trailing semicolon creates an empty string `""` which splits to `[""]` (length
 
 | Pitfall | Solution |
 |---------|----------|
-| Trailing semicolon in instructions | `rstrip(";")` — server splits by `;` and rejects empty strings |
+| Trailing semicolon in instructions | `rstrip(";")` :  server splits by `;` and rejects empty strings |
 | Empty instructions when m0=m1=0 | Send a dummy gate like `X:0` (no semicolon) on an already-measured qubit |
 | Wrong qubit for corrections | Must be qubit **2** (Bob's), not qubit 1 |
 | Sending basis without newline | Use `io.sendline()` which adds `\n` |
@@ -168,7 +168,7 @@ A trailing semicolon creates an empty string `""` which splits to `[""]` (length
 1. Quantum teleportation requires classical communication + feed-forward corrections
 2. The 2 classical bits determine which Pauli corrections to apply
 3. Input parsing edge cases (trailing semicolons, empty strings) can cause connection closure
-4. Basis-aware decoding is essential — the same measurement result means different bits depending on basis
+4. Basis-aware decoding is essential :  the same measurement result means different bits depending on basis
 5. The challenge teaches fundamental quantum information concepts (teleportation, Bell pairs, Pauli corrections)
 
 ## Flag

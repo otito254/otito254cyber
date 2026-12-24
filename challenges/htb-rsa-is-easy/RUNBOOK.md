@@ -1,4 +1,4 @@
-# RUNBOOK — RSAisEasy (HTB Crypto)
+# RUNBOOK :  RSAisEasy (HTB Crypto)
 
 ## Environment
 - OS: Parrot Security 7.x
@@ -12,7 +12,7 @@
    ```
    Files: `RSAisEasy.py`, `output.txt`.
 
-2. Read `RSAisEasy.py` — note it generates `p, q, z` primes, `n1 = p*q`, `n2 = q*z`, encrypts two flags with `e = 0x10001`, and prints `n1, c1, c2, (n1*E)+n2` where `E` is 69 random bytes. The shared prime `q` between `n1` and `n2` is the weakness.
+2. Read `RSAisEasy.py` :  note it generates `p, q, z` primes, `n1 = p*q`, `n2 = q*z`, encrypts two flags with `e = 0x10001`, and prints `n1, c1, c2, (n1*E)+n2` where `E` is 69 random bytes. The shared prime `q` between `n1` and `n2` is the weakness.
 
 3. Recover `q` without `n2` by exploiting the shared factor:
    - `gcd(n1, (n1*E)+n2) = gcd(n1, n2) = q`, because `n1*E` is a multiple of `n1`.

@@ -1,4 +1,4 @@
-# Secure Server — Executive Report
+# Secure Server :  Executive Report
 
 **Challenge:** Secure Server (Hack The Box, Easy, 260 XP)  
 **Target:** `154.57.164.82`  
@@ -13,8 +13,8 @@
 
 The "Secure Server" lab simulates a small business web application (a game-development studio portfolio) that was compromised. Two chained weaknesses allowed an unauthenticated attacker to achieve remote code execution on the web server as the `www-data` user:
 
-1. **Local File Inclusion (LFI)** in `our-projects.php` — unsanitized user input passed directly to PHP `include()`.
-2. **Log poisoning** — attacker-controlled data (the `User-Agent` header) written to `/var/log/nginx/access.log`, then executed via the LFI.
+1. **Local File Inclusion (LFI)** in `our-projects.php` :  unsanitized user input passed directly to PHP `include()`.
+2. **Log poisoning** :  attacker-controlled data (the `User-Agent` header) written to `/var/log/nginx/access.log`, then executed via the LFI.
 
 Combined, these let an attacker run arbitrary system commands on the server simply by sending two HTTP requests.
 

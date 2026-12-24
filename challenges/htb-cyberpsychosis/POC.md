@@ -1,4 +1,4 @@
-# HTB Cyberpsychosis — PoC / Solver
+# HTB Cyberpsychosis :  PoC / Solver
 
 ## Goal
 Retrieve the hidden flag from the diamorphine rootkit-implant target
@@ -14,7 +14,7 @@ The `diamorphine` LKM rootkit hides any filesystem entry whose name starts with
 
 ```bash
 #!/bin/bash
-# Cyberpsychosis solver — retrieve flag from target serial console
+# Cyberpsychosis solver :  retrieve flag from target serial console
 HOST=154.57.164.73
 PORT=34653
 

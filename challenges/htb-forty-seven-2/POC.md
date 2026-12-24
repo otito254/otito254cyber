@@ -1,5 +1,5 @@
-# FortySeven-2 — POC.md
-# HTB Sherlock — FortySeven-2 — Proof of Concept / Solver Notes
+# FortySeven-2 :  POC.md
+# HTB Sherlock :  FortySeven-2 :  Proof of Concept / Solver Notes
 
 ## Status
 No local solver script or flag artifact exists for FortySeven-2 on disk. This POC documents the research-based approach for re-deriving answers from the HTB Sherlock evidence archive.

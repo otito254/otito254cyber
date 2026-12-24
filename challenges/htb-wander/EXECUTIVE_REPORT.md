@@ -1,4 +1,4 @@
-# Wander — Executive Report
+# Wander :  Executive Report
 
 ## Summary
 A web-managed HP LaserJet-style printer exposed an unauthenticated Printer Job Language (PJL) command interface. An attacker could traverse the printer's virtual filesystem and read arbitrary files, exposing a stored print job that contained both the printer PIN and the challenge flag.

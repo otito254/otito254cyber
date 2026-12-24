@@ -1,4 +1,4 @@
-# CubeMadness2 — POC.md
+# CubeMadness2 :  POC.md
 
 ## Proof of Concept
 
@@ -7,14 +7,14 @@ The image text is `HTB{O8FUSC473D_4ND_UNKNOWN}` per Tesseract, but the font
 renders `O` and `0` identically, so the exact mix is ambiguous. All-`O` and
 all-`0` were rejected by HTB; the two remaining candidates are:
 
-- `HTB{O8FUSC473D_4ND_UNKN0WN}` (A: first O, second 0) — most likely
+- `HTB{O8FUSC473D_4ND_UNKN0WN}` (A: first O, second 0) :  most likely
 - `HTB{08FUSC473D_4ND_UNKNOWN}` (B: first 0, second O)
 
 `solve.py` prints all four combinations so the correct mix can be submitted.
 
 ### Files
-- `solve.py` — end-to-end solver (Cpp2IL → cctor blob → XOR decode → PNG carve → OCR → O/0 candidate generation)
-- `flag.png` — extracted 1280×720 flag image (14,639 bytes)
+- `solve.py` :  end-to-end solver (Cpp2IL → cctor blob → XOR decode → PNG carve → OCR → O/0 candidate generation)
+- `flag.png` :  extracted 1280×720 flag image (14,639 bytes)
 
 ### Working Exploit
 

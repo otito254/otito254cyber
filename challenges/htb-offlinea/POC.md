@@ -1,4 +1,4 @@
-# Offlinea — POC.md
+# Offlinea :  POC.md
 
 ## Proof of Concept
 
@@ -42,7 +42,7 @@ Each trip submits `url=<crawl-target>&url=<safe>&name=traveller&secret=something
 ```
 
 ## How the Smuggling Works (one-liner)
-PHP checks `$_GET['url']` (last duplicate wins — clean internal URL) but forwards raw `QUERY_STRING` to Flask, where Werkzeug returns the **first** `url` value → a `{}`-laden internal URL bypasses PHP's `preg_match('/[{}]/')` and reaches Flask, whose `is_request_safe()` trusts any IP → headless Chrome crawls internal `:5000` endpoints and PDF-prints the response → our exfil channel.
+PHP checks `$_GET['url']` (last duplicate wins :  clean internal URL) but forwards raw `QUERY_STRING` to Flask, where Werkzeug returns the **first** `url` value → a `{}`-laden internal URL bypasses PHP's `preg_match('/[{}]/')` and reaches Flask, whose `is_request_safe()` trusts any IP → headless Chrome crawls internal `:5000` endpoints and PDF-prints the response → our exfil channel.
 
 ## SSTI Payload (one-liner)
 ```

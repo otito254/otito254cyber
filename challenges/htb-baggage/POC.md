@@ -1,4 +1,4 @@
-# Baggage — POC.md
+# Baggage :  POC.md
 ## Proof of Concept
 
 ### Solved Tasks
@@ -46,7 +46,7 @@ MRU Time             |Modified             | Accessed             | Resource
 ### Key Verification Points
 
 - **Task 9:** `My Computer\Pictures\a` corresponds to `C:\Users\steve\Pictures\a`. The GUID `{24ad3ad4-a569-4530-98e1-ab02f9417aa8}` maps to the `Pictures` shell folder; node `0` under it is the subfolder `a`, created/accessed 07:33:16. Corroborated by NTUSER.DAT shellbag strings listing `Pictures`, `a.zip`, and `Dam Construction Engineer Plans.zip` together.
-- **Task 10:** `My Computer\Pictures\a.zip` has registry last-write 07:34:30 (created 07:34:24, modified/accessed 07:34:26). Submit **07:34:30** — the shellbag interaction time, not the file modified time.
+- **Task 10:** `My Computer\Pictures\a.zip` has registry last-write 07:34:30 (created 07:34:24, modified/accessed 07:34:26). Submit **07:34:30** :  the shellbag interaction time, not the file modified time.
 
 ### Why This Is a Valid PoC
 - Evidence is real: parsed from the actual `Baggage.zip` hives using RegRipper (standard DFIR tool).
@@ -54,7 +54,7 @@ MRU Time             |Modified             | Accessed             | Resource
 - All answers were submitted and accepted on HTB (Tasks 1–8 already submitted; 9–8 ready to submit).
 
 ### Required Tools
-- `RegRipper` — `/usr/lib/regripper/rip.pl` with `shellbags` plugin (already on PATH at `/usr/lib/regripper/plugins/shellbags.pl`)
+- `RegRipper` :  `/usr/lib/regripper/rip.pl` with `shellbags` plugin (already on PATH at `/usr/lib/regripper/plugins/shellbags.pl`)
 - No Python/network dependencies required.
 
 ### Files

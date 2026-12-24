@@ -1,4 +1,4 @@
-# WRITEUP — HTB Honor Among Thieves
+# WRITEUP :  HTB Honor Among Thieves
 
 **Category:** Blockchain  
 **Difficulty:** Easy  
@@ -8,13 +8,13 @@
 
 ## Challenge overview
 
-The scenario: eavesdrop on a rival group and steal the key. Technically, we are given a deployed `Rivals` contract with two private `bytes32` state variables — `encryptedFlag` and `hashedFlag` — and a `talk(bytes32 _key)` function. Calling `talk()` XORs the supplied key with `encryptedFlag`; if `keccak256(result)` equals `hashedFlag`, `msg.sender` becomes `solver`. We must supply the correct key from our funded wallet.
+The scenario: eavesdrop on a rival group and steal the key. Technically, we are given a deployed `Rivals` contract with two private `bytes32` state variables :  `encryptedFlag` and `hashedFlag` :  and a `talk(bytes32 _key)` function. Calling `talk()` XORs the supplied key with `encryptedFlag`; if `keccak256(result)` equals `hashedFlag`, `msg.sender` becomes `solver`. We must supply the correct key from our funded wallet.
 
 The challenge zip contained `Setup.sol` and `Rivals.sol`. The RPC endpoint and wallet credentials are disclosed via `/connection_info` on the challenge web server.
 
 ---
 
-## Step 1 — Recon: get credentials and contract addresses
+## Step 1 :  Recon: get credentials and contract addresses
 
 ```bash
 curl -s http://154.57.164.68:35479/connection_info
@@ -53,7 +53,7 @@ keccak256(key ^ encryptedFlag) == hashedFlag
 
 ---
 
-## Step 2 — Read private storage
+## Step 2 :  Read private storage
 
 Solidity `private` does not hide storage from the node. Storage slot 0 = `encryptedFlag`, slot 1 = `hashedFlag`.
 
@@ -71,7 +71,7 @@ Slot 2 holds `solver` (address), initially zero.
 
 ---
 
-## Step 3 — Recover the key
+## Step 3 :  Recover the key
 
 We need `flag` such that `keccak256(flag) == hashedFlag`, then `key = flag ^ encryptedFlag`.
 
@@ -85,7 +85,7 @@ Sanity check from on-chain logs: the only `talk()` call emitting `Voice(5)` (suc
 
 ---
 
-## Step 4 — Submit `talk(key)`
+## Step 4 :  Submit `talk(key)`
 
 `talk(bytes32)` 4-byte selector = `0x52eab0fa`.  
 Calldata = `0x52eab0fa` + `9ad7b798764d5049fa5107c65b5a599179a61770b676dd0cbed7fb079cb3dd86`.
@@ -105,7 +105,7 @@ Afterwards, storage slot 2 (`solver`) reads back our address:
 
 ---
 
-## Step 5 — Collect the flag
+## Step 5 :  Collect the flag
 
 ```bash
 curl -s http://154.57.164.68:35479/flag
@@ -116,4 +116,4 @@ curl -s http://154.57.164.68:35479/flag
 
 ## Key takeaway
 
-`private` in Solidity is an access-control modifier for the EVM, not encryption. Contract storage is fully readable via the node's JSON-RPC API (`eth_getStorageAt`). Any secret embedded in a deployed contract is recoverable. In this challenge, the "encrypted" flag was only protected by an XOR with a value stored in plaintext in slot 0 — once both slots were read, the key was trivially derived.
+`private` in Solidity is an access-control modifier for the EVM, not encryption. Contract storage is fully readable via the node's JSON-RPC API (`eth_getStorageAt`). Any secret embedded in a deployed contract is recoverable. In this challenge, the "encrypted" flag was only protected by an XOR with a value stored in plaintext in slot 0 :  once both slots were read, the key was trivially derived.

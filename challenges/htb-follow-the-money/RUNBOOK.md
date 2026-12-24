@@ -1,4 +1,4 @@
-# RUNBOOK — HTB "Follow The Money" (OSINT, Easy)
+# RUNBOOK :  HTB "Follow The Money" (OSINT, Easy)
 
 **Challenge:** Follow The Money  
 **Category:** OSINT / Blockchain Forensics  
@@ -69,7 +69,7 @@ jq . session.json
 SID=$(jq -r '.session_id' session.json)
 echo "SESSION: $SID"
 
-# 4.4 Q1 prerequisite — track forensics tools on the suspect address
+# 4.4 Q1 prerequisite :  track forensics tools on the suspect address
 ADDR="bc1q7x4a9m2k8j5p3r9s1t6u8v2w7x4z9a1b2c3d4e5"
 for t in chainalysis blockscout crystal arkham oxt wallet-explorer; do
   curl -s -X POST http://154.57.164.64:39525/api/track-tool-usage \
@@ -77,33 +77,33 @@ for t in chainalysis blockscout crystal arkham oxt wallet-explorer; do
     --data "{\"tool_name\":\"$t\",\"address_searched\":\"$ADDR\"}"
 done
 
-# 4.5 Q1 — primary funding source exchange
+# 4.5 Q1 :  primary funding source exchange
 curl -s -X POST http://154.57.164.64:39525/api/submit-answer \
   -H 'Content-Type: application/json' -b cookies.txt -c cookies.txt \
   --data "{\"session_id\":\"$SID\",\"question_id\":1,\"answer\":\"Binance\"}"
 
-# 4.6 Q2 — total victim payment (sum T1..T7 CHARLIE)
+# 4.6 Q2 :  total victim payment (sum T1..T7 CHARLIE)
 #   0.00234567+0.00189234+0.00345123+0.00278945+0.00156789+0.00298734+0.00387612
 curl -s -X POST http://154.57.164.64:39525/api/submit-answer \
   -H 'Content-Type: application/json' -b cookies.txt -c cookies.txt \
   --data "{\"session_id\":\"$SID\",\"question_id\":2,\"answer\":\"0.01891004\"}"
 
-# 4.7 Q3 — mixing service protocol (OXT tx q7r8s9…)
+# 4.7 Q3 :  mixing service protocol (OXT tx q7r8s9…)
 curl -s -X POST http://154.57.164.64:39525/api/submit-answer \
   -H 'Content-Type: application/json' -b cookies.txt -c cookies.txt \
   --data "{\"session_id\":\"$SID\",\"question_id\":3,\"answer\":\"Wasabi\"}"
 
-# 4.8 Q4 — KYC email address
+# 4.8 Q4 :  KYC email address
 curl -s -X POST http://154.57.164.64:39525/api/submit-answer \
   -H 'Content-Type: application/json' -b cookies.txt -c cookies.txt \
   --data "{\"session_id\":\"$SID\",\"question_id\":4,\"answer\":\"james.crypto.2024@proton.me\"}"
 
-# 4.9 Q5 — suspect real name
+# 4.9 Q5 :  suspect real name
 curl -s -X POST http://154.57.164.64:39525/api/submit-answer \
   -H 'Content-Type: application/json' -b cookies.txt -c cookies.txt \
   --data "{\"session_id\":\"$SID\",\"question_id\":5,\"answer\":\"James Mitchell Chen\"}"
 
-# 4.10 Q6 — operational GPS coordinates
+# 4.10 Q6 :  operational GPS coordinates
 curl -s -X POST http://154.57.164.64:39525/api/submit-answer \
   -H 'Content-Type: application/json' -b cookies.txt -c cookies.txt \
   --data "{\"session_id\":\"$SID\",\"question_id\":6,\"answer\":\"37.774929, -122.419416\"}"

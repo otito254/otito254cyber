@@ -1,4 +1,4 @@
-# POC — HTB Honor Among Thieves
+# POC :  HTB Honor Among Thieves
 
 **Flag:** `HTB{d0n7_741k_11573n_70_3v3n75!}`
 

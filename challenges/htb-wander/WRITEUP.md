@@ -1,4 +1,4 @@
-# Wander — Writeup
+# Wander :  Writeup
 
 ## Challenge
 HTB "Wander" (Easy). A web server manages a printer; recover the PIN needed to unlock it.

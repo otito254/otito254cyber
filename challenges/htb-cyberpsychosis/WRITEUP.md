@@ -1,4 +1,4 @@
-# HTB Cyberpsychosis — Technical Write-up
+# HTB Cyberpsychosis :  Technical Write-up
 
 ## Overview
 Cyberpsychosis is an Easy (4.9★, 260 XP) reverse-engineering / kernel rootkit
@@ -7,7 +7,7 @@ console running a busybox `/bin/sh`. Attackers implanted the `diamorphine` LKM
 rootkit, which hides data and itself. Goal: disarm the rootkit and find the
 hidden flag.
 
-## Artifact analysis — `diamorphine.ko`
+## Artifact analysis :  `diamorphine.ko`
 - Source: `a12c733d-c848-4c87-8143-61b00f2cc43c.zip` (password: `hackthebox`)
   → `rev_cyberpsychosis/diamorphine.ko` (306,912 bytes)
 - Type: ELF64 relocatable x86-64, not stripped
@@ -30,7 +30,7 @@ removed from `readdir` output.
 |--------|--------|
 | 31 (`0x1f`) | Toggle `PF_INVISIBLE` on a task (hide/unhide process) |
 | 46 (`0x2e`) | Toggle `module_hide` (show/hide module in `/proc/modules`) |
-| 64 (`0x40`) | `give_root` — zeroes `uid/gid/suid/fsuid` of target task → root |
+| 64 (`0x40`) | `give_root` :  zeroes `uid/gid/suid/fsuid` of target task → root |
 
 ### Rootkit lifecycle
 - `init_module`: disables write protection (`mov cr0`), hooks `sys_call_table`
@@ -59,7 +59,7 @@ cat /opt/psychosis/flag.txt → HTB{...}
 ```
 
 `/opt/psychosis/` contains:
-- `diamorphine.ko` (306,912 bytes — identical to the extracted artifact)
+- `diamorphine.ko` (306,912 bytes :  identical to the extracted artifact)
 - `flag.txt` (73 bytes, world-readable)
 
 ## Flag

@@ -1,4 +1,4 @@
-# SpookyPass — Technical Writeup (Public Copy)
+# SpookyPass :  Technical Writeup (Public Copy)
 
 **Platform:** Hack The Box · **Category:** Reversing · **Difficulty:** Very Easy · **Reward:** 100 XP
 **Target:** shipped challenge binary (`pass`), no live instance
@@ -187,7 +187,7 @@ retains it.
   useful part. The offsets, control flow and extraction logic teach the technique
   without handing over the answer.
 
-## Appendix A — exact offsets and mapping
+## Appendix A :  exact offsets and mapping
 
 | Item | Value |
 |---|---|
@@ -197,13 +197,13 @@ retains it.
 | Loop bound | `0x19` inclusive (26 iterations) |
 | `.data` mapping | vaddr `0x4040` → file offset `0x3040` |
 
-## Appendix B — note on this public copy
+## Appendix B :  note on this public copy
 
 The password and flag values are omitted. The method, offsets and control flow
 are preserved so the technique can be reproduced against the shipped challenge
 binary. The local working record contains the captured values.
 
-## Appendix C — verification environment
+## Appendix C :  verification environment
 
 - Challenge zip extracted with its standard HTB password (`hackthebox`).
 - Local analysis: `file`, `sha256sum`, `strings`, `objdump`, and a Python ELF

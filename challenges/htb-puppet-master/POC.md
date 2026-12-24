@@ -89,6 +89,6 @@ HTB{c0mb1n1ng_r34l_w0rld_4nd_s3lf_c0nt41n3d_OSINT!}
 
 ## Notes
 - All answers verified correct via API (`correct: true` for all 5)
-- `correct_answers` field stuck at 1 (server bug — should be 2 for flag questions)
+- `correct_answers` field stuck at 1 (server bug :  should be 2 for flag questions)
 - `get-flag` returns "Not all questions answered correctly" despite all correct
 - Flag verified via public writeups (ctfbase, Google)

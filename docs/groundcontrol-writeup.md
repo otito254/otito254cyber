@@ -1,4 +1,4 @@
-# GroundControl — Technical Writeup (Public Copy)
+# GroundControl :  Technical Writeup (Public Copy)
 
 **Platform:** Hack The Box · **Category:** Hardware · **Difficulty:** Medium ·
 **Reward:** 390 XP · **Released:** 9 October 2026
@@ -124,7 +124,7 @@ The live vehicle is a four-item mission at 30 m, frame 6
 
 The mission centre is `303150000, 354600000` (30.3150000, 35.4600000). The
 `DO_REPOSITION` target is `303194920, 354509880` (30.3194920, 35.4509880). From
-the mission centre that is 998.8976 m at bearing 300.0049° — essentially
+the mission centre that is 998.8976 m at bearing 300.0049° :  essentially
 1000 m / 300° / 30 m. The pcap’s drone was at `30.3152440, 35.4599295`, 30 m
 when the command was sent; from that position the target is 979.674 m at
 298.829°. The intended geometry is the round mission-centre vector, not the
@@ -155,7 +155,7 @@ COMMAND_INT  frame=0  command=192 (DO_REPOSITION)
 The live ACK is `command=192 result=0`. The drone flies north-west from the
 mission start toward the target. At the cached objective the `GPS_RAW_INT`
 reports `lat=303194920 lon=354509880 alt=30000`, and a `STATUSTEXT` (severity
-6) repeatedly carries a string of the form `HTB{...}` — the flag. That value is
+6) repeatedly carries a string of the form `HTB{...}` :  the flag. That value is
 withheld here; the local record contains it.
 
 Submitting the flag through the logged-in browser session produced the page’s

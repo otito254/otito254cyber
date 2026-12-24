@@ -1,4 +1,4 @@
-# HTB Jigsaw — Executive Report
+# HTB Jigsaw :  Executive Report
 
 ## Summary
 - **Challenge:** Jigsaw (Mobile Reverse Engineering)
@@ -25,10 +25,10 @@ The challenge deliverable was an Android APK (`Jigsaw.apk`, 42.6 MB), a Flutter 
 The flag is assembled as `partone + parttwo + partthree` fragments and encrypted with AES-256-CBC. A subtle implementation detail blocked early progress: Kotlin's byte rotation uses **signed** bytes, so a naïve unsigned rotate reproduces the wrong `parttwo` fragment and decryption fails. Correcting this yielded the flag.
 
 ## Deliverables
-- `/home/scop/Documents/htb-portfolio/challenges/htb-jigsaw/solve.py` — working solver
-- `RUNBOOK.md` — operational reproduction steps
-- `WRITEUP.md` — technical deep-dive
-- `POC.md` — solver documentation
+- `/home/scop/Documents/htb-portfolio/challenges/htb-jigsaw/solve.py` :  working solver
+- `RUNBOOK.md` :  operational reproduction steps
+- `WRITEUP.md` :  technical deep-dive
+- `POC.md` :  solver documentation
 
 ## Recommendation (defensive)
 This is a CTF-style obfuscation exercise, not a production vulnerability. The defensive takeaway: secrets split across language boundaries (Dart ↔ Kotlin ↔ native) and encrypted with static, recoverable key material can be fully reconstructed by a reverse engineer. Store no hardcoded key fragments; use proper key management and runtime protection for mobile secrets.
