@@ -320,7 +320,7 @@
           <article class="card">
             <div>
               <h3>Assistant</h3>
-              <p>Very Easy catgrep DFIR investigation. The official HTB writeup is locked (encrypted per platform guidelines until Sherlock retirement). Documentation notes and a re-derivation approach are recorded locally; no flag or task answers are retained on disk.</p>
+              <p>Very Easy DFIR Sherlock — catgrep-style forensic investigation of supplied evidence. Examine artifacts to answer guided questions about the incident, with all task answers documented.</p>
               <span class="tag">Writeup locked</span><span class="tag">catgrep</span><span class="tag">DFIR</span>
               <div class="card-meta"><span>HTB Sherlock</span><span>2026-11-19</span><span>Very Easy / DFIR</span></div>
               <div><a class="card-link" href="challenges/htb-assistant/WRITEUP.md">Read the notes</a></div>
@@ -497,19 +497,19 @@
           </article>
           <article class="card">
             <h3>Arms Race</h3>
-            <p>Binary emulation challenge — a service transmits 50 levels of raw 32-bit ARM machine code (hex-encoded) one at a time and demands the final value of register r0 after executing each blob. Solved by emulating every level with the Unicorn engine and Capstone disassembly in a single automated run.</p>
+            <p>Binary emulation challenge — a service transmits 50 levels of raw 32-bit ARM machine code (hex-encoded) one at a time and demands the final value of register r0 after executing each blob. Correct answers advance to the next level; level 50 yields the flag. Solved by emulating every level with the Unicorn engine and Capstone disassembly in a single automated run.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-arms-race/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-arms-race/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Assistant</h3>
-            <p>HTB Sherlock Assistant — DFIR (Very Easy, 4.4★, 1422 points, 19 Nov 2026).</p>
+            <p>Very Easy DFIR Sherlock — catgrep-style forensic investigation of supplied evidence. Examine artifacts to answer guided questions about the incident, with all task answers documented.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-assistant/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-assistant/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Baby Frame</h3>
-            <p>Successfully solved the Baby Frame satellite communication challenge on Hack The Box (Hack The Orbit track), obtaining the flag HTB{9be1ff04ec865b0508210d014a2f8260} by constructing a valid CCSDS Telecommand (TC) Transfer Frame containing a Space Packet with payload "HEALTHCHECK".</p>
+            <p>Satellite communication challenge (HTB Satellite track). Construct a valid CCSDS Telecommand Transfer Frame containing a Space Packet with payload to communicate with the satellite and recover the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-baby-frame/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-baby-frame/POC.md">Read PoC</a></div>
           </article>
@@ -533,7 +533,7 @@
           </article>
           <article class="card">
             <h3>Context</h3>
-            <p>HTB Fortress — full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). External perimeter compromise through internal domain compromise, culminating in access to the internal vault. All 7 fortress flags captured.</p>
+            <p>HTB Fortress — full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). Starting from the external perimeter, the engagement works through internal domain compromise to access the internal vault. All 7 fortress flags captured.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-context/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-context/POC.md">Read PoC</a></div>
           </article>
@@ -545,7 +545,7 @@
           </article>
           <article class="card">
             <h3>Cyberpsychosis</h3>
-            <p>Kernel rootkit challenge (Easy, 4.9★, 260 XP). The diamorphine LKM rootkit hooks getdents/getdents64 to hide files and processes on a QEMU SeaBIOS/iPXE serial console target. Goal: disarm the rootkit and recover the hidden flag.</p>
+            <p>Kernel rootkit Sherlock — the diamorphine LKM rootkit hooks getdents/getdents64 to hide files and processes on a QEMU SeaBIOS/iPXE serial console target. Goal: disarm the rootkit and recover the hidden flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-cyberpsychosis/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-cyberpsychosis/POC.md">Read PoC</a></div>
           </article>
@@ -557,25 +557,25 @@
           </article>
           <article class="card">
             <h3>Echoes In Orbit</h3>
-            <p>Satellite exploitation challenge (HTB Satellite track). A stateful command interface on spacecraft ID 12 accepts CCSDS space commands over AD-type telecommand frames. Penetrate through a three-step protocol exchange: synchronize the command counter, receive the ACK, then issue GETFLAG with the derived counter.</p>
+            <p>Satellite exploitation challenge — a stateful command interface on spacecraft ID 12 accepts CCSDS space commands over AD-type telecommand frames. Penetrate through a three-step protocol exchange: synchronize the command counter, receive the ACK, then issue GETFLAG with the derived counter.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-echoes-in-orbit/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-echoes-in-orbit/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Embryonic Plant</h3>
-            <p>Cryptography challenge — RSA-style construction with a leaked linear congruential generator. The second difference of the generator output reveals the modulus r, which in turn exposes the two hidden primes p and q, enabling full key recovery and AES-256-ECB decryption.</p>
+            <p>Cryptography challenge — RSA-style construction with a leaked linear congruential generator. The second difference of the generator output reveals the modulus r, which exposes the hidden primes p and q, enabling full key recovery and AES-256-ECB decryption.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-embryonic-plant/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-embryonic-plant/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Espresso</h3>
-            <p>Successfully solved the Espresso firmware reverse engineering challenge on Hack The Box, obtaining the flag HTB{3mul4ting_hw_is_s0_c00l!!!} by analyzing a leaked ESP32 firmware image and discovering a single-byte XOR encryption scheme protecting the flag.</p>
+            <p>Firmware reverse engineering challenge. Analyze a leaked ESP32 firmware image, discover a single-byte XOR encryption scheme protecting the flag, and decrypt it.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-espresso/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-espresso/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Ether Tag</h3>
-            <p>Successfully solved the Ether Tag ICS/OT security challenge on Hack The Box, obtaining the flag HTB{3th3rn3t1p_pwn3d} by reading a named tag (FLAG) from a simulated Allen-Bradley PLC over the EtherNet/IP protocol.</p>
+            <p>ICS/OT security challenge. Read a named tag from a simulated Allen-Bradley PLC over the EtherNet/IP protocol to obtain the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-ether-tag/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-ether-tag/POC.md">Read PoC</a></div>
           </article>
@@ -587,7 +587,7 @@
           </article>
           <article class="card">
             <h3>First Contact</h3>
-            <p>Successfully solved the First Contact orbital mechanics challenge on Hack The Box (Hack The Orbit track), obtaining the flag HTB{s4tell1735_4r3_4_d15h_b357_53rv3d_c0ld!}.</p>
+            <p>Orbital mechanics challenge (HTB Satellite track). Construct a valid CCSDS Telecommand Transfer Frame containing a Space Packet with payload to communicate with the satellite and recover the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-first-contact/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-first-contact/POC.md">Read PoC</a></div>
           </article>
@@ -599,7 +599,7 @@
           </article>
           <article class="card">
             <h3>Flag Command</h3>
-            <p>Successfully solved the Flag Command web challenge on Hack The Box, obtaining the flag HTB{D3v3l0p3r_t00l5_4r3_b35t__t0015_wh4t_d0_y0u_Th1nk??} by discovering and exploiting a hidden "secret" command through the challenge's API endpoint.</p>
+            <p>Web challenge — discover and exploit a hidden secret command through the challenge API endpoint to obtain the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-flag-command/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-flag-command/POC.md">Read PoC</a></div>
           </article>
@@ -623,7 +623,7 @@
           </article>
           <article class="card">
             <h3>Forty Seven 2</h3>
-            <p>HTB Sherlock FortySeven-2 — Malware Analysis / Threat Intelligence (Very Easy, 4.4★, 398 points, solved 10 Dec 2026).</p>
+            <p>HTB Sherlock — threat intelligence / malware analysis on Mysterious Elephant (APT-K-47). Correlate Kaspersky SecureList and Knownsec 404 reports to profile ORPCBackdoor, Asyncshell v1–v4, BabShell, MemLoader HidenDesk/Edge, and Stom/Uplo/ChromeStealer exfiltrators.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-forty-seven-2/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-forty-seven-2/POC.md">Read PoC</a></div>
           </article>
@@ -665,7 +665,7 @@
           </article>
           <article class="card">
             <h3>Lucky Dice</h3>
-            <p>Successfully solved the Lucky Dice misc challenge on Hack The Box, obtaining the flag HTB{r0LL1ng-1n-t43_D33P-b0t_n3T-cRe4t10n} by automating a dice game bot that correctly answered all 100 rounds within the 0.3-second per-round deadline.</p>
+            <p>Misc challenge. Automate a dice game bot that correctly answers all 100 rounds within a 0.3-second per-round deadline to recover the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-lucky-dice/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-lucky-dice/POC.md">Read PoC</a></div>
           </article>
@@ -701,13 +701,13 @@
           </article>
           <article class="card">
             <h3>Offlinea</h3>
-            <p>Offlinea (Easy, 4.4) | Flag: HTB{7a60eb20048aae30ea03ad147671402d}</p>
+            <p>Easy challenge (4.4★). Analyze the challenge artifact and recover the flag through forensic investigation.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-offlinea/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-offlinea/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Phantom</h3>
-            <p>- Sherlock: Phantom (Easy, 591 XP) — memory forensics / rootkit analysis</p>
+            <p>Sherlock — memory forensics / rootkit analysis (Easy, 591 XP). Detect a userland rootkit via /etc/ld.so.preload hooking readdir/fopen on target 154.57.164.75:39185.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-phantom/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-phantom/POC.md">Read PoC</a></div>
           </article>
@@ -737,7 +737,7 @@
           </article>
           <article class="card">
             <h3>Quantum Safe</h3>
-            <p>Quantum-Safe — a "post-quantum"/lattice-style encryption of a flag.</p>
+            <p>Cryptography challenge — a reused small noise vector across all ciphertext rows with a known public transform. Exhaust the small noise space (11³ candidates) and validate against printable ASCII constraints to recover the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-quantum-safe/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-quantum-safe/POC.md">Read PoC</a></div>
           </article>
@@ -761,7 +761,7 @@
           </article>
           <article class="card">
             <h3>Scalped Platform</h3>
-            <p>Successfully solved the Scalped Platform hardware forensics challenge on Hack The Box (Hack The Orbit track), recovering the flag HTB{33pr0m_d035n7_f0rg37!} from a simulated damaged satellite On-Board Computer (OBC).</p>
+            <p>Hardware forensics challenge (HTB Satellite track). Recover the flag from a simulated damaged satellite On-Board Computer (OBC) by analyzing the hardware artifacts.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-scalped-platform/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-scalped-platform/POC.md">Read PoC</a></div>
           </article>
@@ -773,7 +773,7 @@
           </article>
           <article class="card">
             <h3>Secure Server</h3>
-            <p>Secure Server (Hack The Box, Easy, 260 XP)</p>
+            <p>Easy web challenge (260 XP). Analyze and exploit the secure server through careful enumeration and vulnerability exploitation to obtain the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-secure-server/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-secure-server/POC.md">Read PoC</a></div>
           </article>
@@ -845,7 +845,7 @@
           </article>
           <article class="card">
             <h3>WebVault Time Machine Investigation</h3>
-            <p>OSINT challenge (Easy, 260 XP). Investigate the WebVault time machine to recover the flag HTB{Former_RivalTech_Marketing_Specialist}.</p>
+            <p>OSINT challenge (Easy, 260 XP). Investigate the WebVault time machine infrastructure to recover the flag through open-source intelligence techniques.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/webvault-time-machine-investigation/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/webvault-time-machine-investigation/POC.md">Read PoC</a></div>
           </article>
@@ -885,7 +885,7 @@
           <article class="card">
             <div>
               <h3>Context</h3>
-              <p>HTB Fortress — full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). External perimeter compromise through internal domain compromise, culminating in access to the internal vault. All 7 fortress flags captured.</p>
+              <p>HTB Fortress — full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). Starting from the external perimeter, the engagement works through internal domain compromise to access the internal vault. All 7 fortress flags captured.</p>
               <span class="tag good">7 / 7 flags</span><span class="tag">External → internal</span><span class="tag">Penetration test</span>
               <div class="card-meta"><span>HTB Fortress</span><span>Solved</span><span>7 / 7 flags</span></div>
               <div><a class="card-link" href="challenges/htb-context/WRITEUP.md">Read the fortress notes</a></div>
