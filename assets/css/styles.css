@@ -136,63 +136,7 @@ section + section { border-top: 1px solid var(--color-border); }
 .card-link {
     font-weight: 600;
     font-size: .92rem;
-    cursor: pointer;
-    display: inline-block;
-    padding: .45rem .9rem;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-background);
-    color: var(--color-primary);
-    transition: all 200ms ease;
 }
-.card-link:hover {
-    background: rgba(0,255,65,.08);
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    text-decoration: none;
-}
-.card-link:active {
-    transform: translateY(-1px);
-}
-.card-link + .card-link {
-    margin-left: .5rem;
-}
-
-.card > div > div:last-child {
-    margin-top: .75rem;
-    display: flex;
-    gap: .5rem;
-    flex-wrap: wrap;
-}
-
-.card > div > span.tag + div {
-    margin-top: .75rem;
-    display: flex;
-    gap: .5rem;
-    flex-wrap: wrap;
-}
-
-.card > div > span.tag + div .card-link {
-    margin: 0;
-}
-
-/* Challenge docs cards - equal height, links aligned at bottom */
-#challenges-docs .card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-#challenges-docs .card > div {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-#challenges-docs .card > div > p {
-    flex: 1;
-}
-
 .card-meta { display: flex; flex-wrap: wrap; gap: .5rem .8rem; font-family: var(--font-mono); font-size: .82rem; color: var(--color-muted-foreground); margin-top: .75rem; }
 .card-meta span { border: 1px solid var(--color-border); border-radius: 6px; padding: .15rem .5rem; }
 
