@@ -1,5 +1,5 @@
-# Restaurant — WRITEUP.md
-# HTB Easy pwn — Stack Buffer Overflow → ret2libc → shell
+# Restaurant :  WRITEUP.md
+# HTB Easy pwn :  Stack Buffer Overflow → ret2libc → shell
 
 **Target:** `154.57.164.81:37726`
 **Binary:** `restaurant` (non-PIE, x86-64, dynamically linked)
@@ -51,7 +51,7 @@ Key properties that shape the exploit:
 
 `fill` zeroes 4 qwords at `[rbp-0x20..rbp-0x8]` (a 32-byte buffer `buf`), then `read(0, buf, 0x400)` overflows it. The **return address is at offset 40** from the start of `buf` (`buf` = `[rbp-0x20]`, return = `[rbp+8]`, difference `0x28`).
 
-There is **no format-string vulnerability** — every `printf`/`color` uses a fixed literal. The bug is purely the stack overflow in `fill`.
+There is **no format-string vulnerability**: every `printf`/`color` uses a fixed literal. The bug is purely the stack overflow in `fill`.
 
 ---
 
@@ -69,7 +69,7 @@ read(0, buf, 0x400)  ->  attacker sends 72+ bytes:
     [48..]    -> stack (ROP chain follows)
 ```
 
-We control the return address and everything after it — perfect for a ROP chain.
+We control the return address and everything after it: perfect for a ROP chain.
 
 ---
 
@@ -96,19 +96,19 @@ Provided libc offsets (`libc.so.6`):
 - `system` = 0x4f550
 - `/bin/sh` string = 0x1b3e1a
 
-(For local testing on the host libc the offsets differ: `puts`=0x801a0, `system`=0x530b0, `/bin/sh`=0x1a5ea4 — the exploit selects them per target.)
+(For local testing on the host libc the offsets differ: `puts`=0x801a0, `system`=0x530b0, `/bin/sh`=0x1a5ea4; the exploit selects them per target.)
 
 ---
 
-## 4. Exploit Strategy — ret2libc (two-stage)
+## 4. Exploit Strategy: ret2libc (two-stage)
 
 Because the binary only needs the libc base (it's non-PIE with a fixed GOT), we do a classic **two-stage ret2libc** over a single TCP connection:
 
-### Stage 1 — leak `puts` from the GOT
+### Stage 1: leak `puts` from the GOT
 1. Overflow `fill` with a ROP chain that calls `puts(puts@got)` to print the resolved `puts` address (6 bytes, ending in `0x7f` under this libc/ASLR layout), then `ret`s back into `fill` so we get another overflow.
-2. Read the leaked 6 bytes. The "Enjoy your %s" line is printed first and coalesces with the `puts` output in the pipe — the leak is the 6 bytes ending in `0x7f` immediately after `"Enjoy your " + 40 padding + "\xa3\x10@"` (i.e. after `pop rdi;ret`'s first 3 bytes and the GOT address's null terminator).
+2. Read the leaked 6 bytes. The "Enjoy your %s" line is printed first and coalesces with the `puts` output in the pipe: the leak is the 6 bytes ending in `0x7f` immediately after `"Enjoy your " + 40 padding + "\xa3\x10@"` (i.e. after `pop rdi;ret`'s first 3 bytes and the GOT address's null terminator).
 
-### Stage 2 — return to libc
+### Stage 2: return to libc
 Compute libc base = leaked `puts` − `puts_offset`. Then overflow `fill` again with:
 
 ```
@@ -137,9 +137,9 @@ We obtain a shell as `ctf` (`uid=999`) and read the flag.
 
 ## 6. Key Takeaways
 
-1. A stack overflow into a fixed-format `printf` gives full control of the return address — check the read length vs. buffer size first.
+1. A stack overflow into a fixed-format `printf` gives full control of the return address; check the read length vs. buffer size first.
 2. With **no PIE + Full RELRO + NX**, the standard path is: leak a libc pointer via the GOT (`puts`), then ret2libc `system("/bin/sh")`.
-3. **Stack alignment** (`movaps` in `system`) can silently kill a working-looking ROP chain — include a `ret` gadget and verify with a live shell, not just "no crash".
+3. **Stack alignment** (`movaps` in `system`) can silently kill a working-looking ROP chain; include a `ret` gadget and verify with a live shell, not just "no crash".
 4. The re-entrant `fill` (call its address again) lets you leak and then ret2libc over one connection, avoiding the need for `exit` handlers.
 
 **Flag:** `HTB{r3turn_2_th3_r3st4ur4nt!}`

@@ -1,17 +1,17 @@
-# Restaurant — RUNBOOK.md
-# HTB Easy pwn — Stack Buffer Overflow → ret2libc → shell
+# Restaurant :  RUNBOOK.md
+# HTB Easy pwn :  Stack Buffer Overflow → ret2libc → shell
 
 **Target:** `154.57.164.81:37726`
 **Binary:** `restaurant` (non-PIE, NX, no canary, Full RELRO, not stripped)
 **Provided libc:** `libc.so.6`
 **Flag:** `HTB{r3turn_2_th3_r3st4ur4nt!}`
-**Status:** SOLVED — shell as `ctf`, flag captured
+**Status:** SOLVED: shell as `ctf`, flag captured
 
 ---
 
 ## 1. Situation
 
-A small restaurant ordering binary (`restaurant`). The `fill` function reads 0x400 bytes into a 32-byte stack buffer, then calls `printf("Enjoy your %s\n", buf)` and returns — giving a stack buffer overflow with a fixed format string (no format-string bug). Non-PIE + Full RELRO + NX: leak libc via the GOT, then ret2libc `system("/bin/sh")`.
+A small restaurant ordering binary (`restaurant`). The `fill` function reads 0x400 bytes into a 32-byte stack buffer, then calls `printf("Enjoy your %s\n", buf)` and returns, giving a stack buffer overflow with a fixed format string (no format-string bug). Non-PIE + Full RELRO + NX: leak libc via the GOT, then ret2libc `system("/bin/sh")`.
 
 ---
 
@@ -35,7 +35,7 @@ python3 solve.py local         # local run (needs ./restaurant in the same dir)
 python3 solve.py remote        # default: 154.57.164.81:37726
 ```
 
-`solve.py` drops an interactive shell after `id` — type commands there. For a
+`solve.py` drops an interactive shell after `id`: type commands there. For a
 non-interactive capture it sends `id` and a few `cat /flag*` and prints the output.
 
 ---
@@ -95,7 +95,7 @@ The exploit only uses a throwaway connection; nothing is persisted on the target
 ## 7. Lessons
 
 - Overflow first, then determine which protection you must bypass (here: NX → ROP/ret2libc; Full RELRO → leak GOT rather than overwrite it).
-- Always verify a ROP chain with a **live shell** and the correct libc — alignment bugs and wrong offsets look like "no shell".
+- Always verify a ROP chain with a **live shell** and the correct libc: alignment bugs and wrong offsets look like "no shell".
 - Re-entering a function (`fill`) is a clean way to do multi-stage leaks + ret2libc on one connection.
 
 **Flag:** `HTB{r3turn_2_th3_r3st4ur4nt!}`

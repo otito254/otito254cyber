@@ -56,7 +56,7 @@
           <div class="status-row"><span>flags captured</span><span>38</span></div>
           <div class="status-row"><span>fortress flags</span><span>15 / 15</span></div>
           <div class="status-row"><span>misc flags</span><span>1</span></div>
-          <div class="status-row"><span>challenges documented</span><span>63</span></div>
+          <div class="status-row"><span>challenges documented</span><span>64</span></div>
           <div class="status-row"><span>current focus</span><span>Fortress chains</span></div>
           <div class="status-row"><span>scope</span><span>lab only</span></div>
         </aside>
@@ -468,7 +468,7 @@
         <div class="section-head">
           <p class="eyebrow">09 / Challenge documentation</p>
           <h2>Challenge documentation</h2>
-          <p>Sixty-three completed Hack The Box challenges, each documented with a runbook, executive report, technical writeup and proof of concept. Source files live in the <code>challenges/</code> directory of the site repository.</p>
+          <p>Sixty-four completed Hack The Box challenges, each documented with a runbook, executive report, technical writeup and proof of concept. Source files live in the <code>challenges/</code> directory of the site repository.</p>
         </div>
         <div class="grid grid-3">
           <article class="card">
@@ -746,6 +746,12 @@
             <p>Successfully solved the ReactOOPS web challenge on Hack The Box, exploiting CVE-2025-55182 (React2Shell) to achieve unauthenticated Remote Code Execution (RCE) as root on a vulnerable Next.js 16.0.6 server.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-reactoops/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-reactoops/POC.md">Read PoC</a></div>
+          </article>
+          <article class="card">
+            <h3>Restaurant</h3>
+            <p>Pwn challenge. The fill() function reads 0x400 bytes into a 32-byte stack buffer with no stack canary. Because the binary is non-PIE with NX and Full RELRO, we leak the resolved puts address from the GOT, compute the libc base, and return into system("/bin/sh") to spawn a shell.</p>
+            <span class="tag">HTB Challenge</span>
+            <div><a class="card-link" href="challenges/htb-restaurant/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-restaurant/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Rhome</h3>
