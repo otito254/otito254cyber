@@ -79,10 +79,14 @@ a:hover { text-decoration: underline; }
 .brand svg { width: 22px; height: 22px; color: var(--color-primary); }
 .brand:hover { text-decoration: none; }
 .brand .accent { color: var(--color-primary); }
-.nav-links { display: flex; align-items: center; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
-.nav-links a { color: var(--color-muted-foreground); font-size: .92rem; font-weight: 500; }
+.nav-links { display: flex; align-items: center; gap: 1.2rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav-links li { margin: 0; }
+.nav-links a { color: var(--color-muted-foreground); font-size: .92rem; font-weight: 500; padding: .55rem .9rem; border-radius: 8px; border: 1px solid transparent; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--color-primary); text-decoration: none; }
-.nav-toggle { display: none; background: transparent; border: 1px solid var(--color-border); color: var(--color-primary); border-radius: 8px; padding: .45rem .7rem; cursor: pointer; }
+.nav-links a[aria-current="page"] { background: rgba(0,255,65,.1); border-color: rgba(0,255,65,.3); }
+.nav-links a:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 2px; color: var(--color-primary); }
+.nav-toggle { display: none; background: transparent; border: 1px solid var(--color-border); color: var(--color-primary); border-radius: 8px; padding: .55rem .85rem; cursor: pointer; min-height: 44px; min-width: 44px; }
+.nav-toggle:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 2px; }
 
 .hero { padding: var(--space-3xl) 0 var(--space-2xl); border-bottom: 1px solid var(--color-border); }
 .eyebrow { color: var(--color-primary); font-family: var(--font-mono); font-size: .86rem; letter-spacing: .04em; margin: 0 0 1rem; }
@@ -109,7 +113,7 @@ h3 { font-size: 1.15rem; }
 .btn-secondary { background: transparent; color: var(--color-primary); border: 1px solid var(--color-primary); }
 .btn-secondary:hover { background: rgba(0,255,65,.08); text-decoration: none; }
 
-section { padding: var(--space-2xl) 0; }
+section { padding: var(--space-2xl) 0; scroll-margin-top: 110px; }
 section + section { border-top: 1px solid var(--color-border); }
 .section-head { margin-bottom: var(--space-xl); }
 .section-head p { color: var(--color-muted-foreground); max-width: 65ch; }
