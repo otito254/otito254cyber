@@ -19,15 +19,15 @@
         <span>ktito254<span class="accent">//</span>lab</span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links">Menu</button>
-      <ul class="nav-links" id="nav-links" role="menubar" aria-label="Main navigation">
-        <li role="none"><a href="index.html" aria-current="page" role="menuitem">Home</a></li>
-        <li role="none"><a href="#work" role="menuitem">Machines Solved</a></li>
-        <li role="none"><a href="#sherlocks" role="menuitem">Sherlocks</a></li>
-        <li role="none"><a href="#challenges-docs" role="menuitem">Challenges</a></li>
-        <li role="none"><a href="#hackathons" role="menuitem">Hackathons</a></li>
-        <li role="none"><a href="#fortresses" role="menuitem">Fortresses</a></li>
-        <li role="none"><a href="#badges" role="menuitem">Badges</a></li>
-        <li role="none"><a href="#approach" role="menuitem">Approach</a></li>
+      <ul class="nav-links" id="nav-links" aria-label="Main navigation">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="#work">Machines Solved</a></li>
+        <li><a href="#sherlocks">Sherlocks</a></li>
+        <li><a href="#challenges-docs">Challenges</a></li>
+        <li><a href="#hackathons">Hackathons</a></li>
+        <li><a href="#fortresses">Fortresses</a></li>
+        <li><a href="#badges">Badges</a></li>
+        <li><a href="#approach">Approach</a></li>
       </ul>
     </div>
   </header>
@@ -333,7 +333,7 @@
     <section id="ctf">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01b / CTF arena</p>
+          <p class="eyebrow">03 / CTF arena</p>
           <h2>CTF Try Out 1434</h2>
           <p>Thirty-eight scenarios solved as a solo team: 35825 points, rank 1, 38 of 38 flags. This track is separate from the machine portfolio.</p>
         </div>
@@ -352,7 +352,7 @@
     <section id="challenges">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01c / Challenges</p>
+          <p class="eyebrow">04 / Web challenges</p>
           <h2>Web challenges</h2>
           <p>Single-challenge work is tracked separately from the machine portfolio. XO XO Exploit and Dark Embargo are two web flags, so the machine and user/root counters do not move.</p>
         </div>
@@ -380,7 +380,7 @@
     <section id="reversing">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01d / Reversing</p>
+          <p class="eyebrow">05 / Reversing challenges</p>
           <h2>Reversing challenges</h2>
           <p>Single-challenge work is tracked separately from the machine portfolio. SpookyPass is one Very Easy reversing flag, so the machine and user/root counters do not move. The password was recoverable from the shipped binary, and the flag was stored as an integer array rather than plaintext.</p>
         </div>
@@ -399,7 +399,7 @@
     <section id="pwn">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01e / Pwn</p>
+          <p class="eyebrow">06 / Pwn challenges</p>
           <h2>Pwn challenges</h2>
           <p>True Length is a single Medium pwn challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The bug is a length mismatch: <code>recv(..., MSG_TRUNC)</code> reports the true packet length while storing only 256 bytes, the preview leaks PIE/libc pointers, and <code>normalize</code> memcpy's 512 bytes into a 128-byte stack buffer; a ROP chain gave a shell as <code>ctf</code>.</p>
         </div>
@@ -418,7 +418,7 @@
     <section id="hardware">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01f / Hardware</p>
+          <p class="eyebrow">07 / Hardware challenges</p>
           <h2>Hardware challenges</h2>
           <p>GroundControl is a single Medium Hardware challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The pcap of an earlier operator session reveals a <code>DO_REPOSITION</code> to a cached objective; the live drone emits the flag in a <code>STATUSTEXT</code> only after that objective is commanded.</p>
         </div>
@@ -437,7 +437,7 @@
     <section id="misc">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01g / Misc</p>
+          <p class="eyebrow">08 / Misc challenges</p>
           <h2>Misc challenges</h2>
           <p>Phosphor Ghost is a single Medium Misc challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The 683-byte PHOS VRAM snapshot contains a 64-entry 8×8 glyph table and two index strings; the first decodes to SIGNAL LOST, and the second is XORed with 0x10 to a flag.</p>
         </div>
@@ -456,7 +456,7 @@
     <section id="challenges-docs">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01h / Challenges</p>
+          <p class="eyebrow">09 / Challenge documentation</p>
           <h2>Challenge documentation</h2>
           <p>Fifty-six completed Hack The Box challenges, each documented with a runbook, executive report, technical writeup and proof of concept. Source files live in the <code>challenges/</code> directory of the site repository.</p>
         </div>
@@ -752,11 +752,6 @@
             <div><a class="card-link" href="challenges/htb-wander/WRITEUP.md">Read writeup</a></div>
           </article>
           <article class="card">
-            <h3>Protein Cookies</h3>
-            <span class="tag">HTB Challenge</span>
-            <div><a class="card-link" href="challenges/htb-protein-cookies/WRITEUP.md">Read writeup</a></div>
-          </article>
-          <article class="card">
             <h3>FortySeven-2</h3>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-forty-seven-2/WRITEUP.md">Read writeup</a></div>
@@ -783,7 +778,7 @@
     <section id="hackathons">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">04 / Hackathons</p>
+          <p class="eyebrow">10 / Hackathons</p>
           <h2>Hackathons</h2>
           <p>CTF marathon and arena results from solo hackathon participations.</p>
         </div>
@@ -804,7 +799,7 @@
     <section id="fortresses">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">05 / Fortresses</p>
+          <p class="eyebrow">11 / Fortresses Conquered</p>
           <h2>Fortresses Conquered</h2>
           <p>HTB Fortresses: multi-flag lab engagements with no user/root pair. Each fortress is tracked as its own set of flags, separate from the machine counter.</p>
         </div>
@@ -834,7 +829,7 @@
     <section id="badges">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">06 / Badges</p>
+          <p class="eyebrow">12 / Badges</p>
           <h2>Hack The Box Badges</h2>
           <p>Rank, machine, challenge, and fortress badges earned on HTB as ktito254. Rarity shows the share of HTB users who hold each badge.</p>
         </div>
@@ -992,7 +987,7 @@
     <section id="badges-sherlocks">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Sherlocks</p>
+          <p class="eyebrow">13 / Sherlock badges</p>
           <h3>Sherlock badges</h3>
         </div>
         <div class="grid grid-3">
@@ -1011,7 +1006,7 @@
     <section id="approach">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">02 / Method</p>
+          <p class="eyebrow">14 / Method</p>
           <h2>How I work</h2>
           <p>A repeatable process matters more than a single clever command. Every engagement, even a lab box, ends with evidence and a remediation plan.</p>
         </div>
@@ -1048,13 +1043,13 @@
           </article>
         </div>
         <div class="section-head" style="margin-top:2.75rem">
-          <p class="eyebrow">02b / Tooling by phase</p>
+          <p class="eyebrow">15 / Tooling by phase</p>
           <h3>What I reach for, and when</h3>
           <p>The tool follows the phase. Recon tools answer questions about reachability and surface, identity tools answer questions about who trusts whom, and reporting tools exist so a finding survives the engagement that produced it.</p>
         </div>
         <div class="table-wrap">
         <table>
-          <thead><tr><th>Phase</th><th>Tooling</th><th>Why it earns a slot</th></tr></thead>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Tooling</th><th scope="col">Why it earns a slot</th></tr></thead>
           <tbody>
             <tr><td>Reachability and reconnaissance</td><td>nmap, curl, tshark, OpenVPN</td><td>Prove the tunnel answers and the host is alive before trusting a single scan result.</td></tr>
             <tr><td>Web and API surface</td><td>ffuf, gobuster, Nikto, curl</td><td>Map routes and vhosts, then re-read the responses by hand rather than trusting a scanner verdict.</td></tr>
@@ -1146,7 +1141,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>ktito254 // offensive security lab portfolio</span>
-      <span><a href="https://github.com/otito254/otito254cyber">site source</a> · <a href="https://github.com/otito254/otito254">github profile</a></span>
+      <span><a href="https://github.com/otito254/otito254cyber" rel="noopener">site source</a> · <a href="https://github.com/otito254/otito254" rel="noopener">github profile</a></span>
       <span>Authorized lab work only · © <span id="year">2026</span></span>
     </div>
   </footer>
