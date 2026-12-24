@@ -497,7 +497,7 @@
           </article>
           <article class="card">
             <h3>Arms Race</h3>
-            <p>Method: Unicorn-based ARM emulation + Capstone disassembly</p>
+            <p>Binary emulation challenge — a service transmits 50 levels of raw 32-bit ARM machine code (hex-encoded) one at a time and demands the final value of register r0 after executing each blob. Solved by emulating every level with the Unicorn engine and Capstone disassembly in a single automated run.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-arms-race/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-arms-race/POC.md">Read PoC</a></div>
           </article>
@@ -527,25 +527,25 @@
           </article>
           <article class="card">
             <h3>Cincodetiburon</h3>
-            <p>During review of network telemetry (CincoDeTiburon.pcapng, 78,102 packets) for</p>
+            <p>Network forensics Sherlock built around a PCAP (78,102 packets) from a Windows 10 endpoint. Evidence of malware intrusion: a malicious executable downloaded and launched, beaconing to an internal C2, migrating into explorer.exe, and exfiltrating a secret journal via PowerShell with repeating-key XOR encryption. All 11 tasks answered.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-cincodetiburon/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-cincodetiburon/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Context</h3>
-            <p>HTB Fortress Context — 7 / 7 flags solved.</p>
+            <p>HTB Fortress — full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). External perimeter compromise through internal domain compromise, culminating in access to the internal vault. All 7 fortress flags captured.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-context/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-context/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Cubemadness2</h3>
-            <p>- Flag (candidate A): HTB{O8FUSC473D_4ND_UNKN0WN} — most likely;</p>
+            <p>Unity IL2CPP reverse engineering challenge. The flag is hidden in an obfuscated static array inside global-metadata.dat, decoded at runtime with a position-dependent XOR into a base64-encoded PNG image containing the flag text.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-cubemadness2/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-cubemadness2/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Cyberpsychosis</h3>
-            <p>- Result: SOLVED — flag retrieved</p>
+            <p>Kernel rootkit challenge (Easy, 4.9★, 260 XP). The diamorphine LKM rootkit hooks getdents/getdents64 to hide files and processes on a QEMU SeaBIOS/iPXE serial console target. Goal: disarm the rootkit and recover the hidden flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-cyberpsychosis/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-cyberpsychosis/POC.md">Read PoC</a></div>
           </article>
@@ -557,13 +557,13 @@
           </article>
           <article class="card">
             <h3>Echoes In Orbit</h3>
-            <p>Echoes in Orbit (HTB Satellite Exploitation Track)</p>
+            <p>Satellite exploitation challenge (HTB Satellite track). A stateful command interface on spacecraft ID 12 accepts CCSDS space commands over AD-type telecommand frames. Penetrate through a three-step protocol exchange: synchronize the command counter, receive the ACK, then issue GETFLAG with the derived counter.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-echoes-in-orbit/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-echoes-in-orbit/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Embryonic Plant</h3>
-            <p>Challenge solved. The flag was recovered without factoring the RSA modulus.</p>
+            <p>Cryptography challenge — RSA-style construction with a leaked linear congruential generator. The second difference of the generator output reveals the modulus r, which in turn exposes the two hidden primes p and q, enabling full key recovery and AES-256-ECB decryption.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-embryonic-plant/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-embryonic-plant/POC.md">Read PoC</a></div>
           </article>
@@ -611,7 +611,7 @@
           </article>
           <article class="card">
             <h3>Follow The Money</h3>
-            <p>Classification: Internal — Management Summary</p>
+            <p>OSINT / blockchain forensics challenge. Trace cryptocurrency payments funding a fake-review campaign: identify the primary funding wallet, track funds from Binance through Wasabi CoinJoin to Kraken cash-out, and attribute the operation to a suspect in the San Francisco Bay Area.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-follow-the-money/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-follow-the-money/POC.md">Read PoC</a></div>
           </article>
@@ -719,7 +719,7 @@
           </article>
           <article class="card">
             <h3>Powergrid</h3>
-            <p>Classification: Internal — Management Summary</p>
+            <p>Web challenge — legacy power-grid control system. A self-service registration flaw allows newline injection into a line-based user database, letting any unauthenticated visitor mint their own administrator account. Patch the vulnerability and verify the fix to release the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-powergrid/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-powergrid/POC.md">Read PoC</a></div>
           </article>
@@ -749,7 +749,7 @@
           </article>
           <article class="card">
             <h3>Rhome</h3>
-            <p>The Rhome challenge is solved. The flag has been recovered and submitted-ready:</p>
+            <p>Cryptography challenge — Diffie-Hellman key exchange with a structured prime p = 2*q*r + 1 where q is only 42 bits. Break the small prime via discrete log, derive the shared secret, and decrypt the AES-ECB-encrypted flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-rhome/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-rhome/POC.md">Read PoC</a></div>
           </article>
@@ -779,13 +779,13 @@
           </article>
           <article class="card">
             <h3>Shellforsell</h3>
-            <p>admsrv01.htb — internal multi-purpose server (Apache2 + nginx + PHP + MySQL + WordPress)</p>
+            <p>HTB Sherlock — WordPress wp2shell compromise. Two chained WordPress core vulnerabilities let an unauthenticated attacker create an administrator account, upload a PHP webshell, achieve OS-level RCE, dump databases, and pivot to root via password reuse. All 14 Sherlock tasks answered from a UAC triage image.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-shellforsell/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-shellforsell/POC.md">Read PoC</a></div>
           </article>
           <article class="card">
             <h3>Shinyhunter</h3>
-            <p>ShinyHunter (HTB, Easy, 4.6 difficulty, 260 XP)</p>
+            <p>Pokémon-themed TCP service with a predictable RNG seeded from formatted time + MAC address. Time your name submission to force the starter Pokémon to be shiny and receive the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-shinyhunter/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-shinyhunter/POC.md">Read PoC</a></div>
           </article>
@@ -803,7 +803,7 @@
           </article>
           <article class="card">
             <h3>Treportal</h3>
-            <p>TreaPortal (Easy, 4.6) | Flag: HTB{a547b3b7113c9923a911b9e611f8d7b0}</p>
+            <p>API security challenge — Fastify/TypeScript app with an XPath injection in the user lookup endpoint. Type coercion bypasses the cross-user 403 guard, letting an employee read the administrator's confidential data including the flag.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/htb-treportal/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/htb-treportal/POC.md">Read PoC</a></div>
           </article>
@@ -845,7 +845,7 @@
           </article>
           <article class="card">
             <h3>WebVault Time Machine Investigation</h3>
-            <p>WebVault Time Machine Investigation (Easy, OSINT) | Flag: HTB{Former_RivalTech_Marketing_Specialist}</p>
+            <p>OSINT challenge (Easy, 260 XP). Investigate the WebVault time machine to recover the flag HTB{Former_RivalTech_Marketing_Specialist}.</p>
             <span class="tag">HTB Challenge</span>
             <div><a class="card-link" href="challenges/webvault-time-machine-investigation/WRITEUP.md">Read writeup</a> <a class="card-link" href="challenges/webvault-time-machine-investigation/POC.md">Read PoC</a></div>
           </article>
@@ -885,7 +885,7 @@
           <article class="card">
             <div>
               <h3>Context</h3>
-              <p>Full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). Starting from the external perimeter, the engagement worked through internal domain compromise to access the internal vault. All seven fortress flags captured.</p>
+              <p>HTB Fortress — full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). External perimeter compromise through internal domain compromise, culminating in access to the internal vault. All 7 fortress flags captured.</p>
               <span class="tag good">7 / 7 flags</span><span class="tag">External → internal</span><span class="tag">Penetration test</span>
               <div class="card-meta"><span>HTB Fortress</span><span>Solved</span><span>7 / 7 flags</span></div>
               <div><a class="card-link" href="challenges/htb-context/WRITEUP.md">Read the fortress notes</a></div>
