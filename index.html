@@ -386,15 +386,17 @@
           <h2>Reversing challenges</h2>
           <p>Single-challenge work is tracked separately from the machine portfolio. SpookyPass is one Very Easy reversing flag, so the machine and user/root counters do not move. The password was recoverable from the shipped binary, and the flag was stored as an integer array rather than plaintext.</p>
         </div>
-        <article class="card case-card">
-          <div>
-            <h3>SpookyPass: Very Easy Reversing</h3>
-            <p>A small ELF password checker stores its password in plaintext in <code>.rodata</code> and, after a successful <code>strcmp</code>, assembles the flag from 26 little-endian <code>uint32</code> values in <code>.data</code>. <code>strings</code> recovers the password; a short ELF parser recovers the flag without executing the binary.</p>
-            <span class="tag good">1 flag</span><span class="tag">ELF</span><span class="tag">static analysis</span><span class="tag">integer array</span>
-            <div><a class="card-link" href="case-studies/spookypass.html">Read the full case study</a></div>
-          </div>
-          <div class="case-meta">HTB Challenge<br>2026-12-09<br>Very Easy / Reversing</div>
-        </article>
+        <div class="grid grid-1">
+          <article class="card">
+            <div>
+              <h3>SpookyPass: Very Easy Reversing</h3>
+              <p>A small ELF password checker stores its password in plaintext in <code>.rodata</code> and, after a successful <code>strcmp</code>, assembles the flag from 26 little-endian <code>uint32</code> values in <code>.data</code>. <code>strings</code> recovers the password; a short ELF parser recovers the flag without executing the binary.</p>
+              <span class="tag good">1 flag</span><span class="tag">ELF</span><span class="tag">static analysis</span><span class="tag">integer array</span>
+              <div class="card-meta"><span>HTB Challenge</span><span>2026-12-09</span><span>Very Easy / Reversing</span></div>
+              <div><a class="card-link" href="case-studies/spookypass.html">Read the full case study</a></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -405,15 +407,17 @@
           <h2>Pwn challenges</h2>
           <p>True Length is a single Medium pwn challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The bug is a length mismatch: <code>recv(..., MSG_TRUNC)</code> reports the true packet length while storing only 256 bytes, the preview leaks PIE/libc pointers, and <code>normalize</code> memcpy's 512 bytes into a 128-byte stack buffer; a ROP chain gave a shell as <code>ctf</code>.</p>
         </div>
-        <article class="card case-card">
-          <div>
-            <h3>True Length: Medium Pwn</h3>
-            <p>The relay stored one packet length and reported another. A 512-byte packet leaked <code>pie_anchor</code> and <code>libc_anchor</code> past the 256-byte buffer; the same reported length overflowed a 128-byte stack buffer in <code>normalize_packet</code>. The ROP chain used <code>pop rdi; ret</code>, <code>/bin/sh</code>, an alignment <code>ret</code>, and <code>system</code>.</p>
-            <span class="tag good">1 flag</span><span class="tag">MSG_TRUNC</span><span class="tag">stack overflow</span><span class="tag">ROP</span>
-            <div><a class="card-link" href="case-studies/true-length.html">Read the full case study</a></div>
-          </div>
-          <div class="case-meta">HTB Challenge<br>2026-12-10<br>Medium / Pwn</div>
-        </article>
+        <div class="grid grid-1">
+          <article class="card">
+            <div>
+              <h3>True Length: Medium Pwn</h3>
+              <p>The relay stored one packet length and reported another. A 512-byte packet leaked <code>pie_anchor</code> and <code>libc_anchor</code> past the 256-byte buffer; the same reported length overflowed a 128-byte stack buffer in <code>normalize_packet</code>. The ROP chain used <code>pop rdi; ret</code>, <code>/bin/sh</code>, an alignment <code>ret</code>, and <code>system</code>.</p>
+              <span class="tag good">1 flag</span><span class="tag">MSG_TRUNC</span><span class="tag">stack overflow</span><span class="tag">ROP</span>
+              <div class="card-meta"><span>HTB Challenge</span><span>2026-12-10</span><span>Medium / Pwn</span></div>
+              <div><a class="card-link" href="case-studies/true-length.html">Read the full case study</a></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -424,15 +428,17 @@
           <h2>Hardware challenges</h2>
           <p>GroundControl is a single Medium Hardware challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The pcap of an earlier operator session reveals a <code>DO_REPOSITION</code> to a cached objective; the live drone emits the flag in a <code>STATUSTEXT</code> only after that objective is commanded.</p>
         </div>
-        <article class="card case-card">
-          <div>
-            <h3>GroundControl: Medium Hardware</h3>
-            <p>A pcap of an earlier MAVLink operator session contains a <code>DO_REPOSITION</code> to a point 1 km at 300 degrees from a four-waypoint square. The live telemetry gives no waypoint, fence, or hint; replaying the command on the live drone reaches the cached objective, where a <code>STATUSTEXT</code> carries the flag.</p>
-            <span class="tag good">1 flag</span><span class="tag">MAVLink</span><span class="tag">pcap</span><span class="tag">DO_REPOSITION</span><span class="tag">ArduPilot</span>
-            <div><a class="card-link" href="case-studies/groundcontrol.html">Read the full case study</a></div>
-          </div>
-          <div class="case-meta">HTB Challenge<br>2026-12-10<br>Medium / Hardware</div>
-        </article>
+        <div class="grid grid-1">
+          <article class="card">
+            <div>
+              <h3>GroundControl: Medium Hardware</h3>
+              <p>A pcap of an earlier MAVLink operator session contains a <code>DO_REPOSITION</code> to a point 1 km at 300 degrees from a four-waypoint square. The live telemetry gives no waypoint, fence, or hint; replaying the command on the live drone reaches the cached objective, where a <code>STATUSTEXT</code> carries the flag.</p>
+              <span class="tag good">1 flag</span><span class="tag">MAVLink</span><span class="tag">pcap</span><span class="tag">DO_REPOSITION</span><span class="tag">ArduPilot</span>
+              <div class="card-meta"><span>HTB Challenge</span><span>2026-12-10</span><span>Medium / Hardware</span></div>
+              <div><a class="card-link" href="case-studies/groundcontrol.html">Read the full case study</a></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -443,15 +449,17 @@
           <h2>Misc challenges</h2>
           <p>Phosphor Ghost is a single Medium Misc challenge, not a machine, so it has its own case study and status row: one flag, no user/root pair, and no machine or flag-counter bump. The 683-byte PHOS VRAM snapshot contains a 64-entry 8×8 glyph table and two index strings; the first decodes to SIGNAL LOST, and the second is XORed with 0x10 to a flag.</p>
         </div>
-        <article class="card case-card">
-          <div>
-            <h3>Phosphor Ghost: Medium Misc</h3>
-            <p>A <code>PHOS</code> VRAM snapshot packs a 64-entry 8×8 glyph table and two index strings. The first string decodes to <code>SIGNAL LOST</code>; the second is XORed with <code>0x10</code> to a flag. The public case study redacts the flag value.</p>
-            <span class="tag good">1 flag</span><span class="tag">PHOS</span><span class="tag">bitmap font</span><span class="tag">XOR</span>
-            <div><a class="card-link" href="case-studies/phosphor-ghost.html">Read the full case study</a></div>
-          </div>
-          <div class="case-meta">HTB Challenge<br>2026-12-10<br>Medium / Misc</div>
-        </article>
+        <div class="grid grid-1">
+          <article class="card">
+            <div>
+              <h3>Phosphor Ghost: Medium Misc</h3>
+              <p>A <code>PHOS</code> VRAM snapshot packs a 64-entry 8×8 glyph table and two index strings. The first string decodes to <code>SIGNAL LOST</code>; the second is XORed with <code>0x10</code> to a flag. The public case study redacts the flag value.</p>
+              <span class="tag good">1 flag</span><span class="tag">PHOS</span><span class="tag">bitmap font</span><span class="tag">XOR</span>
+              <div class="card-meta"><span>HTB Challenge</span><span>2026-12-10</span><span>Medium / Misc</span></div>
+              <div><a class="card-link" href="case-studies/phosphor-ghost.html">Read the full case study</a></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
