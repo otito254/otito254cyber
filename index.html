@@ -25,6 +25,7 @@
         <li role="none"><a href="#sherlocks" role="menuitem">Sherlocks</a></li>
         <li role="none"><a href="#challenges-docs" role="menuitem">Challenges</a></li>
         <li role="none"><a href="#hackathons" role="menuitem">Hackathons</a></li>
+        <li role="none"><a href="#fortresses" role="menuitem">Fortresses</a></li>
         <li role="none"><a href="#approach" role="menuitem">Approach</a></li>
       </ul>
     </div>
@@ -52,7 +53,7 @@
           <div class="status-row"><span>operator</span><span>ktito254</span></div>
           <div class="status-row"><span>machines pwned</span><span>19</span></div>
           <div class="status-row"><span>flags captured</span><span>38</span></div>
-          <div class="status-row"><span>fortress flags</span><span>8 / 8</span></div>
+          <div class="status-row"><span>fortress flags</span><span>15 / 15</span></div>
           <div class="status-row"><span>misc flags</span><span>1</span></div>
           <div class="status-row"><span>challenges documented</span><span>61</span></div>
           <div class="status-row"><span>current focus</span><span>Fortress chains</span></div>
@@ -784,6 +785,36 @@
               <div><a class="card-link" href="case-studies/ctf-try-out-1434.html">Read the CTF case study</a></div>
             </div>
             <div class="case-meta">HTB CTF Arena<br>2026-11-28<br>38 / 38 scenarios</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fortresses">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">05 / Fortresses</p>
+          <h2>Fortresses Conquered</h2>
+          <p>HTB Fortresses: multi-flag lab engagements with no user/root pair. Each fortress is tracked as its own set of flags, separate from the machine counter.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card case-card">
+            <div>
+              <h3>Context</h3>
+              <p>Full penetration test engagement for Teignton Safes, performed by Context (now part of Accenture Security). Starting from the external perimeter, the engagement worked through to internal domain compromise and access to the internal vault. All seven fortress flags captured.</p>
+              <span class="tag good">7 / 7 flags</span><span class="tag">External → internal</span><span class="tag">Penetration test</span>
+              <div><a class="card-link" href="challenges/htb-context/WRITEUP.md">Read the fortress notes</a></div>
+            </div>
+            <div class="case-meta">HTB Fortress<br>Solved<br>7 / 7 flags</div>
+          </article>
+          <article class="card case-card">
+            <div>
+              <h3>Akerva</h3>
+              <p>Eight-flag fortress chain: HTML comment flag, default SNMP community returning the process table, HTTP verb tampering, predictable backup archive, unvalidated file-read parameter, exposed Werkzeug debug console (PIN derived from disclosed machine values), and sudo CVE-2019-18634 privilege escalation. All eight flags captured.</p>
+              <span class="tag good">8 / 8 flags</span><span class="tag">SNMP default community</span><span class="tag">HTTP verb tampering</span><span class="tag">Predictable backups</span><span class="tag">Werkzeug console</span><span class="tag">sudo CVE-2019-18634</span>
+              <div><a class="card-link" href="case-studies/akerva.html">Read the full case study</a></div>
+            </div>
+            <div class="case-meta">HTB Fortress<br>Solved<br>8 / 8 flags</div>
           </article>
         </div>
       </div>
