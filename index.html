@@ -356,24 +356,26 @@
           <h2>Web challenges</h2>
           <p>Single-challenge work is tracked separately from the machine portfolio. XO XO Exploit and Dark Embargo are two web flags, so the machine and user/root counters do not move.</p>
         </div>
-        <article class="card case-card">
-          <div>
-            <h3>XO XO Exploit: Very Easy Web</h3>
-            <p>A song-card service built XML from user input with external entities enabled, and a validation loop removed Drake/drizzy songs with <code>splice(i, 1)</code> and continued, so the next song was never sanitized. The blocklist was skipped, not bypassed, and the resulting XXE read <code>/flag.txt</code> with a self-registered account.</p>
-            <span class="tag good">1 flag</span><span class="tag">XXE</span><span class="tag">validation loop</span><span class="tag">Node.js</span>
-            <div><a class="card-link" href="case-studies/xo-xo-exploit.html">Read the full case study</a></div>
-          </div>
-          <div class="case-meta">HTB Challenge<br>2026-12-09<br>Very Easy / Web</div>
-        </article>
-        <article class="card case-card">
-          <div>
-            <h3>Dark Embargo: Medium Web</h3>
-            <p>A static maintenance brochure with no PHP code is still processed by Apache <code>mod_php</code>. The <code>session.upload_progress</code> bugs CVE-2026-109618/109619 are chained through 149-worker saturation, a 600 KB <code>Set-Cookie</code> leak, and a fake <code>HashTable</code> destructor that calls <code>system()</code> as <code>www-data</code>.</p>
-            <span class="tag good">1 flag</span><span class="tag">PHP2Shell</span><span class="tag">session.upload_progress</span><span class="tag">system()</span>
-            <div><a class="card-link" href="case-studies/dark-embergo.html">Read the full case study</a></div>
-          </div>
-          <div class="case-meta">HTB Challenge<br>2026-12-10<br>Medium / Web</div>
-        </article>
+        <div class="grid grid-1">
+          <article class="card">
+            <div>
+              <h3>XO XO Exploit: Very Easy Web</h3>
+              <p>A song-card service built XML from user input with external entities enabled, and a validation loop removed Drake/drizzy songs with <code>splice(i, 1)</code> and continued, so the next song was never sanitized. The blocklist was skipped, not bypassed, and the resulting XXE read <code>/flag.txt</code> with a self-registered account.</p>
+              <span class="tag good">1 flag</span><span class="tag">XXE</span><span class="tag">validation loop</span><span class="tag">Node.js</span>
+              <div class="card-meta"><span>HTB Challenge</span><span>2026-12-09</span><span>Very Easy / Web</span></div>
+              <div><a class="card-link" href="case-studies/xo-xo-exploit.html">Read the full case study</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Dark Embargo: Medium Web</h3>
+              <p>A static maintenance brochure with no PHP code is still processed by Apache <code>mod_php</code>. The <code>session.upload_progress</code> bugs CVE-2026-109618/109619 are chained through 149-worker saturation, a 600 KB <code>Set-Cookie</code> leak, and a fake <code>HashTable</code> destructor that calls <code>system()</code> as <code>www-data</code>.</p>
+              <span class="tag good">1 flag</span><span class="tag">PHP2Shell</span><span class="tag">session.upload_progress</span><span class="tag">system()</span>
+              <div class="card-meta"><span>HTB Challenge</span><span>2026-12-10</span><span>Medium / Web</span></div>
+              <div><a class="card-link" href="case-studies/dark-embergo.html">Read the full case study</a></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
