@@ -260,71 +260,71 @@
         <div class="section-head">
           <p class="eyebrow">02 / Sherlocks</p>
           <h2>Sherlocks Solved</h2>
-          <p>HTB Sherlock labs solved end-to-end. Each entry links to the full writeup (WRITEUP.md) in the <code>challenges/</code> directory.</p>
+          <p>HTB Sherlock labs solved end to end. Each entry links to the full writeup (WRITEUP.md) in the <code>challenges/</code> directory.</p>
         </div>
-        <div class="grid grid-3">
-          <article class="card case-card">
+        <div class="grid grid-1">
+          <article class="card">
             <div>
               <h3>Baggage</h3>
-              <p>Windows registry-forensics exercise. A compromised workstation's KAPE registry hives (NTUSER.DAT, UsrClass.dat, DEFAULT) revealed an attacker's sensitive-data searches, network-share access, and file staging for exfiltration.</p>
+              <p>Windows registry-forensics exercise built around a KAPE collection from a compromised employee workstation. The NTUSER.DAT, UsrClass.dat, and DEFAULT hives showed the attacker's sensitive-data searches, local folder browsing, production-network share access, and file staging for exfiltration. All ten registry tasks were answered and submitted.</p>
               <span class="tag good">10 / 10 tasks</span><span class="tag">Registry forensics</span><span class="tag">KAPE</span>
+              <div class="card-meta"><span>HTB Sherlock</span><span>2026-08-13</span><span>Very Easy / DFIR</span></div>
               <div><a class="card-link" href="challenges/htb-baggage/WRITEUP.md">Read the writeup</a></div>
             </div>
-            <div class="case-meta">HTB Sherlock<br>2026-08-13<br>Very Easy / DFIR</div>
           </article>
-          <article class="card case-card">
+          <article class="card">
             <div>
               <h3>CincoDeTiburon</h3>
-              <p>Network forensics lab built around a PCAP. Traffic analysis reconstructed the attacker's path through the network, exposing credentials and exfiltrated data hidden in the capture.</p>
+              <p>Network forensics lab built around a single PCAP. Traffic analysis reconstructed the attacker's path through the network, exposed credentials in transit, and uncovered data exfiltration hidden inside the capture.</p>
               <span class="tag good">Completed</span><span class="tag">PCAP analysis</span><span class="tag">Network forensics</span>
+              <div class="card-meta"><span>HTB Sherlock</span><span>2026-12-17</span><span>Very Easy / DFIR</span></div>
               <div><a class="card-link" href="challenges/htb-cincodetiburon/WRITEUP.md">Read the writeup</a></div>
             </div>
-            <div class="case-meta">HTB Sherlock<br>2026-12-17<br>Very Easy / DFIR</div>
           </article>
-          <article class="card case-card">
+          <article class="card">
             <div>
               <h3>Phantom</h3>
-              <p>Memory forensics and rootkit analysis. A userland rootkit via <code>/etc/ld.so.preload</code> hooked <code>readdir</code>/<code>fopen</code> to hide itself; the flag was recovered using raw <code>getdents64</code>/<code>open</code>/<code>read</code> syscalls.</p>
+              <p>Memory forensics and rootkit analysis. A userland rootkit was installed through <code>/etc/ld.so.preload</code> preloading <code>libc.hook.so.6</code>, which hooked <code>readdir</code> and <code>fopen</code> to hide itself and the preload file. The flag was recovered by bypassing the hooks entirely with raw <code>getdents64</code>, <code>open</code>, and <code>read</code> syscalls.</p>
               <span class="tag good">Completed</span><span class="tag">Memory forensics</span><span class="tag">Rootkit</span><span class="tag">Syscalls</span>
+              <div class="card-meta"><span>HTB Sherlock</span><span>2026-08-06</span><span>Easy / DFIR</span></div>
               <div><a class="card-link" href="challenges/htb-phantom/WRITEUP.md">Read the writeup</a></div>
             </div>
-            <div class="case-meta">HTB Sherlock<br>2026-08-06<br>Easy / DFIR</div>
           </article>
-          <article class="card case-card">
+          <article class="card">
             <div>
               <h3>ShellForSell</h3>
-              <p>WordPress wp2shell compromise. Two chained WordPress core vulnerabilities enabled unauthenticated RCE, database exfiltration, and root persistence. All 14 Sherlock task answers were re-derived programmatically from the triage image artifacts.</p>
+              <p>WordPress wp2shell compromise. Two chained WordPress core vulnerabilities let an unauthenticated attacker reach OS-level RCE, exfiltrate the database, and establish root persistence. All fourteen Sherlock task answers were re-derived programmatically from the offline triage image artifacts.</p>
               <span class="tag good">14 / 14 tasks</span><span class="tag">WordPress</span><span class="tag">RCE</span><span class="tag">Privilege escalation</span>
+              <div class="card-meta"><span>HTB Sherlock</span><span>2026-10-22</span><span>Easy / DFIR</span></div>
               <div><a class="card-link" href="challenges/htb-shellforsell/WRITEUP.md">Read the writeup</a></div>
             </div>
-            <div class="case-meta">HTB Sherlock<br>2026-10-22<br>Easy / DFIR</div>
           </article>
-          <article class="card case-card">
+          <article class="card">
             <div>
               <h3>Wander</h3>
-              <p>HP LaserJet-style printer web management exposed an unauthenticated PJL command interface. Path traversal via <code>FSDIRLIST</code>/<code>FSUPLOAD</code> with <code>../</code> sequences read the stored job file <code>readyjob</code>, disclosing the printer PIN and flag.</p>
+              <p>HP LaserJet-style printer web management exposed an unauthenticated Printer Job Language command interface. Path traversal through <code>FSDIRLIST</code> and <code>FSUPLOAD</code> using <code>../</code> sequences escaped the virtual root and read the stored job file <code>readyjob</code>, which disclosed the printer PIN and the flag.</p>
               <span class="tag good">Completed</span><span class="tag">PJL injection</span><span class="tag">Path traversal</span><span class="tag">Printer</span>
+              <div class="card-meta"><span>HTB Sherlock</span><span>2026-12-24</span><span>Easy / DFIR</span></div>
               <div><a class="card-link" href="challenges/htb-wander/WRITEUP.md">Read the writeup</a></div>
             </div>
-            <div class="case-meta">HTB Sherlock<br>2026-12-24<br>Easy / DFIR</div>
           </article>
-          <article class="card case-card">
+          <article class="card">
             <div>
               <h3>FortySeven-2</h3>
-              <p>Threat-intelligence / malware-analysis Sherlock on Mysterious Elephant (APT-K-47): Hajj-themed phishing lures targeting government and diplomatic officials to steal WhatsApp data. Correlated Kaspersky SecureList and Knownsec 404 reports to profile ORPCBackdoor, Asyncshell v1–v4, BabShell, MemLoader HidenDesk/Edge, and Stom/Uplo/ChromeStealer exfiltrators.</p>
+              <p>Threat-intelligence Sherlock on Mysterious Elephant (APT-K-47), an APT group using Hajj-themed phishing lures against government and diplomatic officials to steal WhatsApp data. Correlated Kaspersky SecureList and Knownsec 404 reports to profile ORPCBackdoor, Asyncshell v1–v4, BabShell, MemLoader HidenDesk/Edge, and Stom/Uplo/ChromeStealer exfiltrators.</p>
               <span class="tag good">Completed</span><span class="tag">Threat intelligence</span><span class="tag">Malware analysis</span><span class="tag">APT profiling</span>
+              <div class="card-meta"><span>HTB Sherlock</span><span>2026-12-10</span><span>Very Easy / Malware Analysis</span></div>
               <div><a class="card-link" href="challenges/htb-forty-seven-2/WRITEUP.md">Read the writeup</a></div>
             </div>
-            <div class="case-meta">HTB Sherlock<br>2026-12-10<br>Very Easy / Malware Analysis</div>
           </article>
-          <article class="card case-card">
+          <article class="card">
             <div>
               <h3>Assistant</h3>
-              <p>Very Easy catgrep DFIR investigation. Official HTB writeup is locked (encrypted per platform guidelines until Sherlock retirement). Documentation notes and re-derivation approach recorded locally; no flag or task answers retained on disk.</p>
+              <p>Very Easy catgrep DFIR investigation. The official HTB writeup is locked (encrypted per platform guidelines until Sherlock retirement). Documentation notes and a re-derivation approach are recorded locally; no flag or task answers are retained on disk.</p>
               <span class="tag">Writeup locked</span><span class="tag">catgrep</span><span class="tag">DFIR</span>
+              <div class="card-meta"><span>HTB Sherlock</span><span>2026-11-19</span><span>Very Easy / DFIR</span></div>
               <div><a class="card-link" href="challenges/htb-assistant/WRITEUP.md">Read the notes</a></div>
             </div>
-            <div class="case-meta">HTB Sherlock<br>2026-11-19<br>Very Easy / DFIR</div>
           </article>
         </div>
       </div>
